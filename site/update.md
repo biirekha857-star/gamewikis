@@ -1,7 +1,7 @@
 ---
 versionCode: 3
 versionName: 0.3.0
-apkUrl: https://github.com/miguan443/GameWIKIS/releases/latest
+apkUrl: https://github.com/biirekha857-star/gamewikis/releases/download/v0.3.0-beta/GameWIKIS-0.3.0-beta.apk
 forceUpdate: false
 minSupportedVersionCode: 1
 publishedAt: 2026-12-20

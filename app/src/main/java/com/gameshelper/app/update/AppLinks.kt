@@ -26,7 +26,7 @@ object AppLinks {
     const val UPDATE_MANIFEST_JSON = "${SITE_BASE}update.json"
 
     /** 清单里 apkUrl 为空时的兜底下载页。 */
-    const val DOWNLOAD_FALLBACK_URL = "https://github.com/miguan443/GameWIKIS/releases/latest"
+    const val DOWNLOAD_FALLBACK_URL = "https://github.com/biirekha857-star/gamewikis/releases"
 
     const val FEEDBACK_EMAIL = "miguan443@outlook.com"
     const val QQ_GROUP_NUMBER = "1076860738"

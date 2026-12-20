@@ -1,7 +1,7 @@
 {
   "versionCode": 3,
   "versionName": "0.3.0",
-  "apkUrl": "https://github.com/miguan443/GameWIKIS/releases/latest",
+  "apkUrl": "https://github.com/biirekha857-star/gamewikis/releases/download/v0.3.0-beta/GameWIKIS-0.3.0-beta.apk",
   "changelog": "**0.3.0**：品牌升级、抽卡归档、工具整理与遗器修复\n\n**应用与界面**\n\n- 应用更名为 **GameWIKIS**\n- 首页标题显示当前数据包适配的游戏名，旁边新增「切换」按钮\n- 设置页改为卡片分区排版，新增作者、反馈邮箱、QQ 群与「数据来源与版权」\n\n**抽卡分析**\n\n- 抽卡记录按 **UID** 自动本地归档，多次获取按记录 ID 去重合并后统计\n- 修正星铁联动卡池（21 / 22）识别、常驻五星名单与五星分类汇总\n\n**我的角色与工具**\n\n- 「米游社导入」移入「我的角色」页内\n- 移除工具箱独立「光锥」入口与悬浮窗光锥库\n- 工具箱清理冗余入口\n\n**遗器编辑**\n\n- 修复生命 / 攻击 / 防御百分比主词条显示为 0\n- 新增副词条自动避开主词条类型，冲突主词条不可选\n- 「保存」按钮始终显示，不合法时置灰\n\n**新增**\n\n- 公告与更新检查（静态文件机制）",
   "forceUpdate": false,
   "minSupportedVersionCode": 1,
