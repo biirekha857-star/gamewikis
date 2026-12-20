@@ -1,0 +1,5659 @@
+{
+ "statIcons": {
+  "CriticalDamage": "/modules/honkai-star-rail/assets/traces/critDmg.png",
+  "CriticalDamageBase": "/modules/honkai-star-rail/assets/traces/critDmg.png",
+  "CriticalChance": "/modules/honkai-star-rail/assets/traces/critRate.png",
+  "CriticalChanceBase": "/modules/honkai-star-rail/assets/traces/critRate.png",
+  "SpeedDelta": "/modules/honkai-star-rail/assets/traces/spd.png",
+  "SpeedAddedRatio": "/modules/honkai-star-rail/assets/traces/spd.png",
+  "DefenceDelta": "/modules/honkai-star-rail/assets/traces/def.png",
+  "DefenceAddedRatio": "/modules/honkai-star-rail/assets/traces/def.png",
+  "StatusResistance": "/modules/honkai-star-rail/assets/traces/effectRes.png",
+  "StatusResistanceBase": "/modules/honkai-star-rail/assets/traces/effectRes.png",
+  "ElationDamageAddedRatio": "/modules/honkai-star-rail/assets/traces/elation.png",
+  "ElationDamageAddedRatioBase": "/modules/honkai-star-rail/assets/traces/elation.png",
+  "FireAddedRatio": "/modules/honkai-star-rail/assets/traces/fire.png",
+  "HPDelta": "/modules/honkai-star-rail/assets/traces/hp.png",
+  "HPAddedRatio": "/modules/honkai-star-rail/assets/traces/hp.png",
+  "ThunderAddedRatio": "/modules/honkai-star-rail/assets/traces/lightning.png",
+  "AttackDelta": "/modules/honkai-star-rail/assets/traces/atk.png",
+  "AttackAddedRatio": "/modules/honkai-star-rail/assets/traces/atk.png",
+  "QuantumAddedRatio": "/modules/honkai-star-rail/assets/traces/quantum.png",
+  "WindAddedRatio": "/modules/honkai-star-rail/assets/traces/wind.png",
+  "ImaginaryAddedRatio": "/modules/honkai-star-rail/assets/traces/imaginary.png",
+  "BreakDamageAddedRatio": "/modules/honkai-star-rail/assets/traces/break.png",
+  "BreakDamageAddedRatioBase": "/modules/honkai-star-rail/assets/traces/break.png",
+  "StatusProbability": "/modules/honkai-star-rail/assets/traces/ehr.png",
+  "StatusProbabilityBase": "/modules/honkai-star-rail/assets/traces/ehr.png",
+  "IceAddedRatio": "/modules/honkai-star-rail/assets/traces/ice.png",
+  "PhysicalAddedRatio": "/modules/honkai-star-rail/assets/traces/physical.png"
+ },
+ "characters": {
+  "1001": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "极寒的弓矢",
+     "text": "对指定敌方单体造成等同于三月七50%/100%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1001-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "可爱即是正义",
+     "text": "为指定我方单体提供能够抵消等同于三月七38%/57%防御力+190/760伤害的护盾，持续3回合。\n若该目标当前生命值百分比大于等于30%，被敌方攻击的概率大幅提高。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1001-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "冰刻箭雨之时",
+     "text": "对敌方全体造成等同于三月七90%/150%攻击力的冰属性伤害。受到攻击的敌方目标有50%基础概率陷入冻结状态，持续1回合。\n冻结状态下，敌方目标不能行动同时每回合开始时受到等同于三月七30%/60%攻击力的冰属性附加伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1001-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "少女的特权",
+     "text": "当持有护盾的我方目标受到敌方目标攻击后，三月七立即向攻击者发起反击，对其造成等同于三月七50%/100%攻击力的冰属性伤害，该效果每回合可触发2次。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1001-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "冻人的瞬间",
+     "text": "立即攻击敌人，进入战斗后有100%的基础概率使随机敌方单体陷入冻结状态，持续1回合。\n冻结状态下，敌方目标不能行动同时每回合开始时受到等同于三月七50%攻击力的冰属性附加伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1001-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "纯洁",
+     "text": "施放战技时，解除指定我方单体的1个负面效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1001-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "加护",
+     "text": "战技提供的护盾持续时间增加1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1001-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "冰咒",
+     "text": "施放终结技时，冻结敌方目标的基础概率提高15%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1001-major3.png"
+    }
+   ]
+  },
+  "1002": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "云骑枪术•朔风",
+     "text": "对指定敌方单体造成等同于丹恒50%/100%攻击力的风属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1002-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "云骑枪术•疾雨",
+     "text": "对指定敌方单体造成等同于丹恒130%/260%攻击力的风属性伤害。\n战技造成的伤害触发暴击时，有100%的基础概率使受到攻击的敌方目标速度降低12%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1002-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "洞天幻化，长梦一觉",
+     "text": "对指定敌方单体造成等同于丹恒240%/400%攻击力的风属性伤害。当受到攻击的敌方目标处于减速状态时，终结技造成的伤害倍率提高72%/120%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1002-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "寸长寸强",
+     "text": "当丹恒成为我方技能的施放目标时，下一次攻击的风属性抗性穿透提高18%/36%。该效果在2回合后可再次触发。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1002-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "破敌锋芒",
+     "text": "使用秘技后，下一次战斗开始时丹恒攻击力提高40%，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1002-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "潜龙",
+     "text": "若当前生命值百分比小于等于50%，则被敌方目标攻击的概率降低。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1002-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "绝影",
+     "text": "施放攻击后有50%的固定概率使自身速度提高20%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1002-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "罡风",
+     "text": "普攻对减速状态下的敌方目标造成的伤害提高40%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1002-major3.png"
+    }
+   ]
+  },
+  "1003": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "武装调律",
+     "text": "对指定敌方单体造成等同于姬子50%/100%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1003-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "熔核爆裂",
+     "text": "对指定敌方单体造成等同于姬子100%/200%攻击力的火属性伤害，同时对其相邻目标造成等同于姬子40%/80%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1003-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "天坠之火",
+     "text": "对敌方全体造成等同于姬子138%/230%攻击力的火属性伤害，每消灭1个敌方目标额外恢复姬子5点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1003-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "乘胜追击",
+     "text": "当有敌方目标的弱点被击破时，姬子获得充能，上限3点。\n当我方目标施放攻击后，若姬子的充能达到上限则立即发动1次追加攻击，对敌方全体目标造成等同于姬子70%/140%攻击力的火属性伤害，并消耗全部充能。\n战斗开始时获得1点充能。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1003-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "不完全燃烧",
+     "text": "使用秘技后，制造1片持续15秒的特殊领域。与处于特殊领域内的敌人进入战斗后，有100%的基础概率使敌方目标受到的火属性伤害提高10%，持续2回合。我方制造的领域效果最多存在1个。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1003-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "星火",
+     "text": "施放攻击后，有50%的基础概率使敌方目标陷入灼烧状态，持续2回合。\n灼烧状态下，敌方目标每回合开始时受到等同于姬子30%攻击力的火属性持续伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1003-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "灼热",
+     "text": "战技对灼烧状态下的敌方目标造成的伤害提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1003-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "道标",
+     "text": "若当前生命值百分比大于等于80%，则暴击率提高15%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1003-major3.png"
+    }
+   ]
+  },
+  "1004": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "重力压制",
+     "text": "对指定敌方单体造成等同于瓦尔特50%/100%攻击力的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1004-basic.png",
+     "enhancedText": "对指定敌方单体造成等同于瓦尔特50%/100%攻击力的虚数属性伤害。"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "虚空断界",
+     "text": "对指定敌方单体造成等同于瓦尔特36%/72%攻击力的虚数属性伤害，并额外造成2次伤害。每次伤害对敌方随机单体造成等同于瓦尔特36%/72%攻击力的虚数属性伤害。攻击命中时有65%/75%的基础概率使受到攻击的敌方目标速度降低10%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1004-skill.png",
+     "enhancedText": "对指定敌方单体造成等同于瓦尔特36%/72%攻击力的虚数属性伤害，并额外造成4次伤害。每次伤害对敌方随机单体造成等同于瓦尔特36%/72%攻击力的虚数属性伤害。攻击命中时有65%/75%的基础概率使受到攻击的敌方目标速度降低10%，持续2回合。"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "拟似黑洞",
+     "text": "对敌方全体造成等同于瓦尔特90%/150%攻击力的虚数属性伤害，有100%的基础概率使受到攻击的敌方目标陷入禁锢状态，持续1回合。\n禁锢状态下，敌方目标行动延后32.0%/40.0%，速度降低10%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1004-ultimate.png",
+     "enhancedText": "对敌方全体造成等同于瓦尔特90%/150%攻击力的虚数属性伤害，有100%的基础概率使受到攻击的敌方目标陷入禁锢状态，持续1回合。\n禁锢状态下，敌方目标行动延后6.0%/12.0%，速度降低10%。施放终结技后使敌方全体陷入【失重】状态，【失重】状态下的敌方目标受到攻击时行动延后4.0%，该效果每个目标每回合内最多触发8次，【失重】状态持续2回合。"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "时空扭曲",
+     "text": "击中处于减速状态的敌方目标时，额外造成1次等同于瓦尔特30%/60%攻击力的虚数属性附加伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1004-talent.png",
+     "enhancedText": "处于【失重】状态下的敌方目标防御力降低40%，速度降低5%。瓦尔特击中处于减速状态的敌方目标时，额外造成1次等同于瓦尔特50%/100%攻击力的虚数属性附加伤害。"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "画地为牢",
+     "text": "使用秘技后，制造1片持续15秒的特殊领域。处于特殊领域内的敌人移动速度降低50%。与处于特殊领域内的敌人进入战斗后，有100%的基础概率使敌方目标陷入禁锢状态，持续1回合。\n禁锢状态下，敌方目标行动延后20%，速度降低10%。我方制造的领域效果最多存在1个。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1004-secret.png",
+     "enhancedText": "使用秘技后，制造1片持续15秒的特殊领域。处于特殊领域内的敌人移动速度降低50%。与处于特殊领域内的敌人进入战斗后，有100%的基础概率使敌方目标陷入禁锢状态，持续1回合。\n禁锢状态下，敌方目标行动延后20%，速度降低10%。我方制造的领域效果最多存在1个。"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "惩戒",
+     "text": "施放终结技时，有100%基础概率使目标受到的伤害提高12%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1004-major1.png",
+     "enhancedText": "我方目标攻击【失重】状态下的目标时，造成的伤害提高10%，该效果最多叠加10层，持续2回合。战斗开始时瓦尔特恢复30点能量。"
+    },
+    {
+     "key": "major2",
+     "name": "审判",
+     "text": "施放终结技时，额外恢复10点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1004-major2.png",
+     "enhancedText": "施放普攻或战技时额外对敌方目标造成1次附加伤害。施放普攻造成的附加伤害等同于普攻伤害倍率的80%，施放战技造成的附加伤害等同于战技伤害倍率的120%。"
+    },
+    {
+     "key": "major3",
+     "name": "裁决",
+     "text": "对被弱点击破的敌方目标造成的伤害提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1004-major3.png",
+     "enhancedText": "瓦尔特的效果命中大于40%时，每超过10%，则攻击力提高20%，最多提高80%。施放终结技时，额外恢复5点能量。"
+    }
+   ]
+  },
+  "1005": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "夜间喧嚣不止",
+     "text": "对指定敌方单体造成等同于卡芙卡50%/100%攻击力的雷属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1005-basic.png",
+     "enhancedText": "对指定敌方单体造成等同于卡芙卡50%/100%攻击力的雷属性伤害。"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "月光摩挲连绵",
+     "text": "对指定敌方单体造成等同于卡芙卡80%/160%攻击力的雷属性伤害，同时对其相邻目标造成等同于卡芙卡30%/60%攻击力的雷属性伤害。\n若指定敌方单体处于持续伤害状态，其当前承受的所有持续伤害立即产生相当于原伤害60%/75%的伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1005-skill.png",
+     "enhancedText": "对指定敌方单体造成等同于卡芙卡80%/160%攻击力的雷属性伤害，同时对其相邻目标造成等同于卡芙卡30%/60%攻击力的雷属性伤害。\n若指定敌方单体或相邻目标处于持续伤害状态，其当前承受的所有持续伤害立即产生相当于原伤害60%/75%或40%/50%的伤害。"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "悲剧尽头的颤音",
+     "text": "对敌方全体造成等同于卡芙卡48%/80%攻击力的雷属性伤害，有100%的基础概率使受到攻击的敌方目标陷入触电状态，并使其当前承受的触电状态立即产生相当于原伤害80%/100%的伤害。触电状态持续2回合。\n触电状态下，敌方目标每回合开始时受到等同于卡芙卡116%/290%攻击力的雷属性持续伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1005-ultimate.png",
+     "enhancedText": "对敌方全体造成等同于卡芙卡48%/80%攻击力的雷属性伤害，有100%的基础概率使受到攻击的敌方目标陷入触电状态，并使其当前承受的持续伤害类负面状态立即产生相当于原伤害100%/120%的伤害。触电状态持续2回合。\n触电状态下，敌方目标每回合开始时受到等同于卡芙卡116%/290%攻击力的雷属性持续伤害。"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "温柔亦同残酷",
+     "text": "当卡芙卡的队友对敌方目标施放普攻后，卡芙卡立即发动追加攻击，对该目标造成等同于卡芙卡42%/140%攻击力的雷属性伤害，并有100%的基础概率使受到攻击的敌方目标陷入与终结技相同的触电状态，持续2回合，该效果每回合只能触发1次。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1005-talent.png",
+     "enhancedText": "当卡芙卡的队友对敌方目标施放攻击后，卡芙卡立即发动追加攻击，对主目标造成等同于卡芙卡42%/140%攻击力的雷属性伤害，并有100%的基础概率使受到攻击的敌方目标陷入与终结技相同的触电状态，持续2回合。该效果最多可触发2次，卡芙卡回合结束时恢复1次。"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "宽恕无关慈悲",
+     "text": "立即攻击一定范围内的所有敌人，进入战斗后对敌方全体造成等同于卡芙卡50%攻击力的雷属性伤害，同时有100%的基础概率使敌方每个单体目标陷入与终结技相同的触电状态，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1005-secret.png",
+     "enhancedText": "立即攻击一定范围内的所有敌人，进入战斗后对敌方全体造成等同于卡芙卡50%攻击力的雷属性伤害，同时有100%的基础概率使敌方每个单体目标陷入与终结技相同的触电状态，持续2回合。"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "折磨",
+     "text": "施放终结技时，敌方目标由「其当前承受的触电状态立即产生伤害」变更为「其当前承受的所有持续伤害类负面状态立即产生伤害」。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1005-major1.png",
+     "enhancedText": "我方目标效果命中大于等于75%时，卡芙卡使该目标的攻击力提高100%。"
+    },
+    {
+     "key": "major2",
+     "name": "掠夺",
+     "text": "触电状态下的敌方目标被消灭时，卡芙卡额外恢复5点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1005-major2.png",
+     "enhancedText": "触电状态下的敌方目标被消灭时，卡芙卡额外恢复5点能量。"
+    },
+    {
+     "key": "major3",
+     "name": "荆棘",
+     "text": "终结技、秘技与天赋触发的追加攻击使敌方目标陷入的触电状态的基础概率提高30%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1005-major3.png",
+     "enhancedText": "施放终结技后恢复1次天赋的追加攻击可触发次数，且天赋的追加攻击可以使目标当前承受的所有持续伤害类负面状态立即产生相当于原伤害80%的伤害。"
+    }
+   ]
+  },
+  "1006": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "系统警告",
+     "text": "对指定敌方单体造成等同于银狼50%/100%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1006-basic.png",
+     "enhancedText": "对指定敌方单体造成等同于银狼50%/100%攻击力的量子属性伤害。"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "是否允许更改？",
+     "text": "有75%/85%的基础概率为指定敌方单体目标添加1个场上我方目标持有属性的弱点，且该弱点对应属性的抗性降低20%，持续2回合。若添加的是敌方目标原有属性的弱点，则不会触发对应属性的抗性降低效果。\n单个敌方目标仅能被银狼添加1个弱点，当银狼对其再次添加弱点时，仅保留最新添加的弱点。\n有100%的基础概率额外使该目标的全属性抗性降低7.5%/10.0%，持续2回合。\n对该目标造成等同于银狼98%/196%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1006-skill.png",
+     "enhancedText": "有80%/120%的基础概率为指定敌方单体目标添加1个场上我方目标持有属性的弱点（优先添加我方编队中的第一位角色持有属性的弱点），且该弱点对应属性的抗性降低20%，持续3回合。若添加的是敌方目标原有属性的弱点，则不会触发对应属性的抗性降低效果。\n单个敌方目标仅能被银狼添加1个弱点，当银狼对其再次添加弱点时，仅保留最新添加的弱点。\n有100%的基础概率额外使该目标的全属性抗性降低10.5%/13.0%，持续2回合。\n对该目标造成等同于银狼98%/196%攻击力的量子属性伤害。"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "账号已封禁",
+     "text": "有85%/100%的基础概率使指定敌方单体防御力降低36.0%/45.0%，持续3回合，同时对该目标造成等同于银狼228%/380%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1006-ultimate.png",
+     "enhancedText": "有80%/120%的基础概率使敌方全体防御力降低36.0%/45.0%，持续3回合，同时对敌方全体造成等同于银狼228%/380%攻击力的量子属性伤害。"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "等待程序响应…",
+     "text": "银狼能够制造：攻击力降低5.0%/10.0%、防御力降低4.0%/8.0%、速度降低3.0%/6.0%3种【缺陷】。\n银狼每次施放攻击后有60%/72%的基础概率给受到攻击的敌方目标植入1个随机【缺陷】，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1006-talent.png",
+     "enhancedText": "银狼能够制造：攻击力降低5.0%/10.0%、防御力降低6.0%/12.0%、速度降低3.0%/6.0%3种【缺陷】。\n银狼每次施放攻击后有60%/100%的基础概率给受到攻击的敌方目标植入1个随机【缺陷】，持续3回合。\n敌方目标被消灭时，银狼对其添加的弱点会转移给场上存活的未被银狼添加弱点的敌人，优先转移给精英级别及以上的目标。"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "强制结束进程",
+     "text": "立即攻击敌人，进入战斗后对敌方全体造成等同于银狼80%攻击力的量子属性伤害，并无视弱点属性削减敌方全体的韧性，击破弱点时，触发量子属性的弱点击破效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1006-secret.png",
+     "enhancedText": "立即攻击敌人，进入战斗后对敌方全体造成等同于银狼80%攻击力的量子属性伤害，并无视弱点属性削减敌方全体的韧性，击破弱点时，触发量子属性的弱点击破效果。"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "生成",
+     "text": "【缺陷】的持续时间增加1回合。每当有敌方目标的弱点被击破时，银狼有65%的基础概率对该目标植入1个随机【缺陷】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1006-major1.png",
+     "enhancedText": "【缺陷】的持续时间增加1回合。每当有敌方目标的弱点被击破时，银狼有100%的基础概率对该目标植入1个随机【缺陷】。"
+    },
+    {
+     "key": "major2",
+     "name": "注入",
+     "text": "施放战技时，为敌方目标添加的弱点持续时间增加1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1006-major2.png",
+     "enhancedText": "战斗开始时，立即恢复20点能量。银狼的回合开始时，自身恢复5点能量。"
+    },
+    {
+     "key": "major3",
+     "name": "旁注",
+     "text": "施放战技时，若敌方目标的负面效果数量大于等于3个，则战技使目标全属性抗性降低的效果额外降低3%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1006-major3.png",
+     "enhancedText": "银狼每拥有10%效果命中，则额外提高10%攻击力，最高不超过50%。"
+    }
+   ]
+  },
+  "1008": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "如雷疾行",
+     "text": "对指定敌方单体造成等同于阿兰50%/100%攻击力的雷属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1008-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "禁锢解除",
+     "text": "消耗等同于阿兰生命上限15%的生命值对指定敌方单体造成等同于阿兰120%/240%攻击力的雷属性伤害。若当前生命值不足，施放战技时阿兰的当前生命值降至1点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1008-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "狂者制裁",
+     "text": "对指定敌方单体造成等同于阿兰192%/320%攻击力的雷属性伤害，同时对其相邻目标造成等同于阿兰96%/160%攻击力的雷属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1008-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "至痛至怒",
+     "text": "根据阿兰当前损失的生命值百分比获得伤害加成，最多使阿兰造成的伤害提高36%/72%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1008-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "极速收割",
+     "text": "立即攻击敌人，进入战斗后对敌方全体造成等同于阿兰80%攻击力的雷属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1008-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "苏生",
+     "text": "消灭敌方目标时，若当前生命值百分比小于等于30%，则立即回复等同于自身生命上限20%的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1008-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "坚忍",
+     "text": "抵抗持续伤害类负面状态的概率提高50%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1008-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "抗御",
+     "text": "进入战斗时，若当前生命值百分比小于等于50%，阿兰可以抵抗除持续伤害外的所有伤害。当阿兰受到攻击后，该效果解除。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1008-major3.png"
+    }
+   ]
+  },
+  "1009": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "光谱射线",
+     "text": "对指定敌方单体造成等同于艾丝妲50%/100%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1009-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "流星群落",
+     "text": "对指定敌方单体造成等同于艾丝妲25%/50%攻击力的火属性伤害，并额外造成4次伤害。每次伤害对随机敌方单体造成等同于艾丝妲25%/50%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1009-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "星空祝言",
+     "text": "使我方全体速度提高36/50点，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1009-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "天象学",
+     "text": "每击中1名不同的敌方目标获得1层蓄能，若受到攻击的敌方目标弱点为火属性，则额外获得1层蓄能。\n艾丝妲每拥有1层蓄能，会使我方全体攻击力提高7.0%/14.0%，该效果最多叠加5层。\n从自身的第2回合开始，艾丝妲每回合开始时蓄能层数减少3层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1009-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "灵光一现",
+     "text": "立即攻击敌人，进入战斗后对敌方全体目标造成等同于艾丝妲50%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1009-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "火花",
+     "text": "施放普攻时，有80%的基础概率使敌方目标陷入灼烧状态，持续3回合。\n灼烧状态下，敌方目标每回合开始时受到等同于艾丝妲普攻50%的火属性持续伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1009-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "点燃",
+     "text": "艾丝妲在场时，我方全体的火属性伤害提高18%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1009-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "星座",
+     "text": "艾丝妲每拥有1层蓄能，自身防御力提高6%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1009-major3.png"
+    }
+   ]
+  },
+  "1013": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "看什么看",
+     "text": "对指定敌方单体造成等同于黑塔50%/100%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1013-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "一锤子买卖",
+     "text": "对敌方全体造成等同于黑塔50%/100%攻击力的冰属性伤害。若敌方目标当前生命值百分比大于等于50%，则对该目标造成的伤害提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1013-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "是魔法，我加了魔法",
+     "text": "对敌方全体造成等同于黑塔120%/200%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1013-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "还是我来吧",
+     "text": "当任意我方目标的攻击使敌方目标的当前生命值百分比小于等于50%时，黑塔发动追加攻击，对敌方全体造成等同于黑塔25%/40%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1013-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "可以优化一下",
+     "text": "使用秘技后，下一次战斗开始时黑塔攻击力提高40%，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1013-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "效率",
+     "text": "施放战技时，对目标造成的伤害提高效果额外再提高25%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1013-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "人偶",
+     "text": "抵抗控制类负面状态的概率提高35%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1013-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "冰结",
+     "text": "施放终结技时，对冻结状态下的敌人造成的伤害提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1013-major3.png"
+    }
+   ]
+  },
+  "1014": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "风王结界",
+     "text": "对指定敌方单体造成等同于Saber50%/100%攻击力的风属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1014-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "风王铁槌",
+     "text": "对指定敌方单体造成等同于Saber75%/150%攻击力的风属性伤害，对相邻目标造成等同于 Saber37.5%/75%攻击力的风属性伤害。若当前持有【炉心共鸣】，且本次战技攻击后消耗【炉心共鸣】可为Saber恢复满能量，则使本次战技倍率提高，每有1点【炉心共鸣】使本次战技的伤害倍率提高7%/14%，并在攻击后消耗所有【炉心共鸣】为Saber恢复能量，否则立即获得3点【炉心共鸣】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1014-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "誓约胜利之剑",
+     "text": "对敌方全体造成等同于Saber140%/280%攻击力的风属性伤害。并额外造成10次伤害，每次伤害对随机敌方单体造成等同于Saber55%/110%攻击力的风属性伤害。施放终结技后下次普攻会被替换为【解放的金色王权】且仅能施放【解放的金色王权】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1014-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "龙之炉心",
+     "text": "进入战斗时，获得1点【炉心共鸣】。我方任意目标施放终结技时，Saber造成的伤害提高30%/60%，持续2回合，并获得3点【炉心共鸣】。每消耗1点【炉心共鸣】为Saber固定恢复8点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1014-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "骑士王的登场",
+     "text": "使用秘技后，下一次战斗开始时Saber攻击力提高35%，持续2回合，并获得2点【炉心共鸣】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1014-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "龙之骑士",
+     "text": "Saber的暴击率提高20%。进入战斗和施放强化普攻时，获得【魔力放出】效果，该效果下，若Saber持有【炉心共鸣】，且施放战技并消耗【炉心共鸣】可为Saber恢复满能量，则消耗【魔力放出】为我方恢复1个战技点并使Saber立即行动。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1014-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "湖之祝福",
+     "text": "Saber可积攒最多120点溢出能量，施放终结技后清空并恢复相应的能量值。战斗开始时若能量不足60%则使其恢复至60%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1014-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "星之冠冕",
+     "text": "施放战技时，使Saber的暴击伤害提高50%，持续2回合。本场战斗中每获得1点【炉心共鸣】，使Saber的暴击伤害提高4%，该效果最多叠加8层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1014-major3.png"
+    }
+   ]
+  },
+  "1015": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "干将•莫邪",
+     "text": "对指定敌方单体造成等同于Archer50%/100%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1015-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "伪•螺旋剑",
+     "text": "进入【回路连接】状态。对指定敌方单体造成等同于Archer180%/360%攻击力的量子属性伤害。【回路连接】状态下施放战技后，本回合不会结束，并使Archer战技造成的伤害提高60%/100%，该效果可以叠加2层，持续至退出【回路连接】状态。主动施放5次战技后或战技点不足以再次施放战技则退出【回路连接】状态。每个波次中的所有敌方目标被消灭后会退出【回路连接】状态。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1015-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "无限剑制",
+     "text": "对指定敌方单体造成等同于Archer600%/1000%攻击力的量子属性伤害，并获得2点充能，最多可拥有4点充能。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1015-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "心眼（真）",
+     "text": "当Archer的队友对敌方目标施放攻击后，Archer消耗1点充能，立即对主目标发动追加攻击，造成等同于Archer100%/200%攻击力的量子属性伤害，并恢复1个战技点。若本次追加攻击施放前目标被消灭则对敌方随机单体发动追加攻击。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1015-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "千里眼",
+     "text": "立即攻击敌人，进入战斗后对敌方全体造成等同于Archer200%攻击力的量子属性伤害，并获得1点充能。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1015-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "投影魔术",
+     "text": "Archer在场时，战技点上限额外增加2点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1015-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "正义伙伴",
+     "text": "Archer进入战斗时获得1点充能。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1015-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "守护者",
+     "text": "我方获得战技点后，若战技点大于等于4点，Archer的暴击伤害提高120%，持续1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1015-major3.png"
+    }
+   ]
+  },
+  "1101": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "驭风的子弹",
+     "text": "对指定敌方单体造成等同于布洛妮娅50%/100%攻击力的风属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1101-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "作战再部署",
+     "text": "解除指定我方单体的1个负面效果，并使该目标立即行动，造成的伤害提高33%/66%，持续1回合。\n当对自身施放该技能时，无法触发立即行动效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1101-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "贝洛伯格进行曲",
+     "text": "使我方全体攻击力提高33%/55%，同时提高等同于布洛妮娅12.0%/16.0%暴击伤害+12.0%/20.0%的暴击伤害，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1101-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "先人一步",
+     "text": "施放普攻后，布洛妮娅的下一次行动提前15%/30%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1101-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "在旗帜下",
+     "text": "使用秘技后，下一次战斗开始时使我方全体攻击力提高15%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1101-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "号令",
+     "text": "普攻的暴击率提高至100%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1101-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "阵地",
+     "text": "战斗开始时，我方全体的防御力提高20%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1101-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "军势",
+     "text": "布洛妮娅在场时，我方全体造成的伤害提高10%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1101-major3.png"
+    }
+   ]
+  },
+  "1102": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "强袭",
+     "text": "对指定敌方单体造成等同于希儿50%/100%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1102-basic.png",
+     "enhancedText": "对指定敌方单体造成等同于希儿50%/100%攻击力的量子属性伤害。"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "归刃",
+     "text": "使希儿的速度提高25%，并对指定敌方单体造成等同于希儿110%/220%攻击力的量子属性伤害，速度提高效果持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1102-skill.png",
+     "enhancedText": "使希儿的速度提高25%，并对指定敌方单体造成等同于希儿180%/360%攻击力的量子属性伤害，速度提高效果持续3回合。\n我方目标攻击后，被攻击目标当前生命值百分比小于等于50%，则希儿自动对其施放1次战技，此次战技不消耗战技点且不恢复能量，该效果每个回合最多触发1次，希儿回合开始时重置可触发次数。若不存在可攻击的目标，则攻击生命值最低的敌方单体目标。"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "乱蝶",
+     "text": "立即进入增幅状态，并对指定敌方单体造成等同于希儿255%/425%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1102-ultimate.png",
+     "enhancedText": "立即进入增幅状态，并对指定敌方单体造成等同于希儿360%/720%攻击力的量子属性伤害。"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "再现",
+     "text": "施放普攻、战技、终结技消灭敌方目标时立即获得1个额外回合并进入增幅状态，增幅状态下希儿施放攻击造成的伤害提高40%/80%，持续1回合。\n若希儿在因天赋【再现】获得的额外回合中消灭敌方目标，此天赋不会生效。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1102-talent.png",
+     "enhancedText": "施放普攻、战技、终结技消灭敌方目标时立即获得1个额外回合并进入增幅状态，增幅状态下希儿造成的伤害提高40%/80%，持续3回合。\n若希儿在因天赋【再现】获得的额外回合中消灭敌方目标，此天赋不会生效。"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "幻身",
+     "text": "使用秘技后进入持续20秒的隐身状态。隐身状态下不会被敌人发现，且主动攻击敌人进入战斗时，希儿立即进入增幅状态。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1102-secret.png",
+     "enhancedText": "使用秘技后进入持续20秒的隐身状态。隐身状态下不会被敌人发现，主动攻击敌人进入战斗时，希儿立即进入增幅状态且对随机敌方目标造成1次等同于希儿战技伤害倍率的量子属性伤害，该伤害必定暴击。"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "夜行",
+     "text": "若当前生命值百分比小于等于50%，则被敌方目标攻击的概率降低。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1102-major1.png",
+     "enhancedText": "消灭敌方目标时，使自身造成的伤害提高50%，该效果最多叠加3层，持续3回合。"
+    },
+    {
+     "key": "major2",
+     "name": "割裂",
+     "text": "增幅状态下希儿的量子属性抗性穿透提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1102-major2.png",
+     "enhancedText": "增幅状态下希儿的量子属性抗性穿透提高25%。"
+    },
+    {
+     "key": "major3",
+     "name": "涟漪",
+     "text": "施放普攻后，希儿的下一次行动提前20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1102-major3.png",
+     "enhancedText": "施放普攻后，希儿的下一次行动提前20%。"
+    }
+   ]
+  },
+  "1103": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "雷鸣音阶",
+     "text": "对指定敌方单体造成等同于希露瓦50%/100%攻击力的雷属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1103-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "电光石火间",
+     "text": "对指定敌方单体造成等同于希露瓦70%/140%攻击力的雷属性伤害，同时对其相邻目标造成等同于希露瓦30%/60%攻击力的雷属性伤害，此外有80%的基础概率使受到攻击的敌方目标陷入触电状态，持续2回合。\n触电状态下，敌方目标每回合开始时受到等同于希露瓦40%/104%攻击力的雷属性持续伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1103-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "机械热潮登场！",
+     "text": "对敌方全体造成等同于希露瓦108%/180%攻击力的雷属性伤害，并使触电状态下的敌方目标延长2回合的触电状态。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1103-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "燃情和弦",
+     "text": "施放攻击后，对所有触电状态下的敌方目标造成等同于希露瓦36%/72%攻击力的雷属性附加伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1103-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "晚安，贝洛伯格",
+     "text": "立即攻击敌人，进入战斗后对敌方随机单体造成等同于希露瓦50%攻击力的雷属性伤害，同时有100%的基础概率使敌方每个单体目标陷入触电状态，持续3回合。\n触电状态下，敌方目标每回合开始时受到等同于希露瓦50%攻击力的雷属性持续伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1103-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "摇滚",
+     "text": "施放战技时，使受到攻击的敌方目标陷入触电状态的基础概率提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1103-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "电音",
+     "text": "战斗开始时，立即恢复15点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1103-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "狂热",
+     "text": "消灭敌方目标后，攻击力提高20%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1103-major3.png"
+    }
+   ]
+  },
+  "1104": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "一意之拳",
+     "text": "对指定敌方单体造成等同于杰帕德50%/100%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1104-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "震慑之击",
+     "text": "对指定敌方单体造成等同于杰帕德100%/200%攻击力的冰属性伤害，同时有65%的基础概率使受到攻击的敌方目标陷入冻结状态，持续1回合。\n冻结状态下，敌方目标不能行动同时每回合开始时受到等同于杰帕德30%/60%攻击力的冰属性附加伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1104-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "永屹之壁",
+     "text": "为我方全体提供能够抵消等同于杰帕德30%/45%防御力+150/600伤害的护盾，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1104-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "不屈之身",
+     "text": "受到致命攻击时杰帕德不会陷入无法战斗状态，并立即回复等同于自身生命上限25%/50%的生命值。该效果单场战斗中只能触发1次。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1104-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "有情之证",
+     "text": "使用秘技后，下一次战斗开始时为我方全体提供能够抵消等同于杰帕德24%防御力+150伤害的护盾，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1104-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "刚正",
+     "text": "杰帕德被敌方攻击的概率提高。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1104-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "统领",
+     "text": "【不屈之身】触发后，杰帕德的能量立即恢复至100%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1104-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "战意",
+     "text": "杰帕德提高等同于自身当前防御力35%的攻击力，每回合开始时刷新。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1104-major3.png"
+    }
+   ]
+  },
+  "1105": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "仁慈的背面",
+     "text": "对指定敌方单体造成等同于娜塔莎50%/100%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1105-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "爱，救护与抉择",
+     "text": "立即为指定我方单体回复等同于娜塔莎7.0%/10.5%生命上限+70/280的生命值，同时目标每回合开始时为其回复等同于娜塔莎4.8%/7.2%生命上限+48/192的生命值，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1105-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "新生之礼",
+     "text": "立即为我方全体回复等同于娜塔莎9.2%/13.8%生命上限+92/368的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1105-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "生机焕发",
+     "text": "为当前生命值百分比小于等于30%的我方目标提供治疗时，娜塔莎的治疗量提高25%/50%，该效果对持续治疗效果也会生效。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1105-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "催眠研习",
+     "text": "立即攻击敌人，进入战斗后对敌方随机单体造成等同于娜塔莎80%攻击力的物理属性伤害，并有100%的基础概率使敌方每个单体目标陷入虚弱状态。\n虚弱状态下的敌方目标对我方造成的伤害降低30%，持续1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1105-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "舒缓",
+     "text": "施放战技时，解除指定我方单体的1个负面效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1105-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "医者",
+     "text": "娜塔莎提供的治疗量提高10%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1105-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "调理",
+     "text": "施放战技产生的持续回复效果延长1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1105-major3.png"
+    }
+   ]
+  },
+  "1106": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "冰点射击",
+     "text": "对指定敌方单体造成等同于佩拉50%/100%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1106-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "低温妨害",
+     "text": "解除指定敌方单体的1个增益效果，同时造成等同于佩拉105%/210%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1106-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "领域压制",
+     "text": "有100%的基础概率使敌方每个单体目标陷入【通解】状态，同时对敌方全体造成等同于佩拉60%/100%攻击力的冰属性伤害。\n【通解】状态下，敌方目标防御力降低30%/40%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1106-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "数据采集",
+     "text": "施放攻击后若敌方目标处于负面效果状态，则佩拉额外恢复5.0/10.0点能量。该效果每次攻击只能触发1次。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1106-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "先发制人",
+     "text": "立即攻击敌人，进入战斗后对敌方随机单体造成等同于佩拉80%攻击力的冰属性伤害，同时有100%的基础概率使敌方每个单体目标防御力降低20%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1106-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "痛击",
+     "text": "对处于负面效果的敌方目标造成的伤害提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1106-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "秘策",
+     "text": "佩拉在场时，我方全体的效果命中提高10%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1106-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "追歼",
+     "text": "施放战技解除增益效果时，下一次攻击造成的伤害提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1106-major3.png"
+    }
+   ]
+  },
+  "1107": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "我也想帮上忙",
+     "text": "对指定敌方单体造成等同于克拉拉50%/100%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1107-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "史瓦罗在看着你",
+     "text": "对敌方全体造成等同于克拉拉60%/120%攻击力的物理属性伤害，并对所有被史瓦罗标上【反击标记】的敌方目标额外造成等同于克拉拉60%/120%攻击力物理属性伤害。\n战技施放后所有【反击标记】失效。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1107-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "是约定不是命令",
+     "text": "施放终结技后克拉拉受到的伤害额外降低15%/25%且被敌方目标攻击的概率大幅提高，持续2回合。\n同时史瓦罗的反击得到强化，当任意我方目标受到攻击后史瓦罗立即施放反击，对敌方目标造成的伤害倍率提高96%/160%，并对其相邻目标造成相当于主目标50%的伤害。强化效果可生效2次。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1107-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "因为我们是家人",
+     "text": "克拉拉在史瓦罗的保护下受到敌方目标攻击的伤害降低10%。攻击克拉拉的敌方目标会被史瓦罗标上【反击标记】，并遭到史瓦罗的反击，对其造成等同于克拉拉80%/160%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1107-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "胜利的小小代价",
+     "text": "立即攻击敌人，进入战斗后克拉拉受到敌方攻击的概率提高，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1107-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "家人",
+     "text": "受到攻击时有35%的固定概率解除自身1个负面效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1107-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "守护",
+     "text": "抵抗控制类负面状态的概率提高35%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1107-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "复仇",
+     "text": "史瓦罗的反击造成的伤害提高30%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1107-major3.png"
+    }
+   ]
+  },
+  "1108": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "酷炫的刀花",
+     "text": "对指定敌方单体造成等同于桑博50%/100%攻击力的风属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1108-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "反复横跳的爱",
+     "text": "对指定敌方单体造成等同于桑博28%/56%攻击力的风属性伤害，并额外造成4次伤害，每次伤害对敌方随机单体造成等同于桑博28%/56%攻击力的风属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1108-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "惊喜礼盒",
+     "text": "对敌方全体造成等同于桑博96%/160%攻击力的风属性伤害，同时有100%的基础概率使被攻击的敌方目标受到的持续伤害提高20%/30%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1108-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "撕风的匕首",
+     "text": "桑博击中敌方目标后有65%的基础概率使目标陷入风化状态，持续3回合。\n风化状态下，敌方目标每回合开始时受到等同于桑博20%/52%攻击力的风属性持续伤害。风化状态最多叠加5层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1108-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "你最闪亮",
+     "text": "使用秘技后使一定区域内的敌人陷入10秒的目盲状态，目盲状态下的敌人无法发现我方目标。\n若主动攻击陷入目盲状态的敌人，进入战斗时有100%固定概率使敌方每个单体目标行动延后25%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1108-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "圈套",
+     "text": "天赋使敌方陷入风化状态的持续时间延长1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1108-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "后手",
+     "text": "施放终结技时，额外恢复10点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1108-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "加料",
+     "text": "风化状态下的敌方目标对桑博造成的伤害降低15%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1108-major3.png"
+    }
+   ]
+  },
+  "1109": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "喂！小心火烛",
+     "text": "对指定敌方单体造成等同于虎克50%/100%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1109-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "嘿！记得虎克吗",
+     "text": "对指定敌方单体造成等同于虎克120%/240%攻击力的火属性伤害，同时有100%的基础概率使其陷入灼烧状态，持续2回合。\n灼烧状态下，敌方目标每回合开始时受到等同于虎克25%/65%攻击力的火属性持续伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1109-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "轰！飞来焰火",
+     "text": "对指定敌方单体造成等同于虎克240%/400%攻击力的火属性伤害。\n施放终结技后，下一次施放的战技得到强化，强化后的战技能够同时对指定敌方单体及其相邻目标造成伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1109-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "哈！火上浇油",
+     "text": "攻击处于灼烧状态的敌方目标时，追加1次等同于虎克50%/100%攻击力的火属性附加伤害，并额外恢复5点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1109-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "哎！瞧这一团糟",
+     "text": "立即攻击敌人，进入战斗后对敌方随机单体造成等同于虎克50%攻击力的火属性伤害，同时有100%的基础概率使敌方每个单体目标陷入灼烧状态，持续3回合。\n灼烧状态下，敌方目标每回合开始时受到等同于虎克50%攻击力的火属性持续伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1109-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "童真",
+     "text": "触发天赋时，回复等同于虎克生命上限5%的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1109-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "无邪",
+     "text": "抵抗控制类负面状态的概率提高35%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1109-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "玩火",
+     "text": "施放终结技后，虎克的行动提前20%并额外恢复5点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1109-major3.png"
+    }
+   ]
+  },
+  "1110": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "冰攀前齿技术",
+     "text": "对指定敌方单体造成等同于自身25%/50%生命上限的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1110-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "盐渍野营罐头",
+     "text": "为指定我方单体附上【求生反应】，提高等同于玲可5.0%/7.5%生命上限+50/200的生命上限，若该目标为「毁灭」或「存护」命途，被敌方攻击的概率大幅提高，【求生反应】持续2回合。\n使该目标回复等同于玲可8.0%/12.0%生命上限+80/320的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1110-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "雪原急救方案",
+     "text": "解除我方全体的1个负面效果，立即为我方全体回复等同于玲可9.0%/13.5%生命上限+90/360的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1110-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "户外生存经验",
+     "text": "施放战技或终结技时，使我方目标获得2回合的持续治疗效果，目标每回合开始时回复等同于玲可2.4%/3.6%生命上限+24/96的生命值。若该目标持有【求生反应】，则持续治疗效果额外回复等同于玲可3.0%/4.5%生命上限+30/120的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1110-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "巧克力能量棒",
+     "text": "使用秘技后，下一次战斗开始时为我方全体附加玲可天赋的持续治疗效果，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1110-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "提前勘测",
+     "text": "当持有【求生反应】的目标受到攻击后，玲可立即恢复2点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1110-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "探险技术",
+     "text": "抵抗控制类负面状态的概率提高35%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1110-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "极境求生",
+     "text": "天赋产生的持续回复效果延长1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1110-major3.png"
+    }
+   ]
+  },
+  "1111": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "直冲拳",
+     "text": "对指定敌方单体造成等同于卢卡50%/100%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1111-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "裂伤拳",
+     "text": "对指定敌方单体造成等同于卢卡60%/120%攻击力的物理属性伤害，随后有100%的基础概率使目标陷入裂伤状态，持续3回合。\n裂伤状态下，敌方目标每回合开始时受到等同于自身24.0%生命上限的物理属性持续伤害，最多不超过卢卡攻击力的130%/338%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1111-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "制胜一击",
+     "text": "获得2层【斗志】，并有100%的基础概率使指定敌方单体受到的伤害提高12.0%/20.0%，持续3回合，随后对该目标造成等同于卢卡198%/330%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1111-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "火花四溅",
+     "text": "卢卡在施放普攻【直冲拳】和战技【裂伤拳】后，获得1层【斗志】，最多可持有4层【斗志】。当持有的【斗志】大于等于2层时，普攻【直冲拳】强化为【直冲碎天拳】。当强化普攻的【碎天拳】击中陷入裂伤状态下的敌方目标后，则使其当前承受的裂伤状态立即产生1次相当于原伤害68%/85%的伤害。战斗开始时，卢卡持有1层【斗志】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1111-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "抢先者",
+     "text": "立即攻击敌人，进入战斗后对敌方随机单体造成等同于卢卡50%攻击力的物理属性伤害，并有100%的基础概率使目标陷入与战技相同的裂伤状态。随后卢卡额外获得1层【斗志】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1111-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "动能过载",
+     "text": "施放战技时，立即解除敌方目标1个增益效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1111-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "循环制动",
+     "text": "每获得1层【斗志】，额外恢复3点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1111-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "粉碎斗志",
+     "text": "施放强化普攻时，【直冲拳】的每1段攻击都有50%的固定概率使卢卡额外施放1段攻击。此效果对额外施放的攻击不会生效。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1111-major3.png"
+    }
+   ]
+  },
+  "1112": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "赤字…",
+     "text": "对指定敌方单体造成等同于托帕50%/100%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1112-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "支付困难？",
+     "text": "使指定敌方单体陷入【负债证明】状态，使其受到的追加攻击伤害提高25%/50%。【负债证明】仅对最新被施加的目标生效，我方目标回合开始或行动时，若场上不存在陷入【负债证明】状态的敌方目标，托帕使随机敌方目标陷入【负债证明】状态。\n使账账对该目标造成等同于托帕75%/150%攻击力的火属性伤害。施放此战技造成伤害时，被视为发动了追加攻击。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1112-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "扭亏为盈！",
+     "text": "使账账进入【涨幅惊人！】状态，伤害倍率提高75%/150%，暴击伤害提高12%/25%，且当陷入【负债证明】状态下的敌方目标受到我方的普攻、战技或终结技的攻击时，账账行动提前50%。账账施放2次攻击后退出【涨幅惊人！】状态。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1112-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "猪市？！",
+     "text": "战斗开始时召唤账账。账账初始拥有80点速度，行动时发动追加攻击，对陷入【负债证明】状态下的敌方单体造成等同于托帕75%/150%攻击力的火属性伤害。\n陷入【负债证明】状态下的敌方目标受到我方的追加攻击时，账账行动提前50%。在账账自身回合内，无法触发行动提前效果。\n当托帕陷入无法战斗状态时账账消失。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1112-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "明补",
+     "text": "托帕入场时召唤账账，账账会自动搜寻一定范围内的普通战利品与扑满。\n主动施放秘技使下一场战斗中账账施放首次攻击后，托帕恢复60点能量。\n主动施放秘技与大地图内的敌人战斗胜利后，若托帕仍在队伍中，则在获取信用点时额外获取少量信用点，每个地球日内最多额外获取10,000点。\n主动施放秘技与模拟宇宙、差分宇宙内的敌人战斗胜利后，额外获取少量宇宙碎片并有小概率获得1个随机奇物。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1112-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "透支",
+     "text": "托帕施放普攻造成伤害时，被视为发动了追加攻击。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1112-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "金融动荡",
+     "text": "托帕和账账对拥有火属性弱点的敌方目标造成的伤害提高15%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1112-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "技术性调整",
+     "text": "当账账处于【涨幅惊人！】状态施放攻击后，额外使托帕恢复10点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1112-major3.png"
+    }
+   ]
+  },
+  "1201": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "门前清",
+     "text": "使用1张当前花色最少的琼玉牌，对指定敌方单体造成等同于青雀50%/100%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1201-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "海底捞月",
+     "text": "立即抽取2张琼玉牌，使自身造成的伤害提高14%/28%，持续至本回合结束。该效果可以叠加4层。施放该战技后，本回合不会结束。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1201-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "四幺暗刻？和！",
+     "text": "对敌方全体造成等同于青雀120%/200%攻击力的量子属性伤害，并获得4张相同花色的琼玉牌。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1201-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "帝垣琼玉",
+     "text": "我方目标回合开始时，青雀会从3种不同花色的琼玉牌中随机抽取1张，最多持有4张琼玉牌。\n青雀回合开始时，若持有的琼玉牌数为4且花色相同，青雀消耗所有琼玉牌进入【暗杠】状态。\n处于【暗杠】状态时无法再次施放战技，同时使自身攻击力提高36%/72%，普攻【门前清】强化为【杠上开花！】，【暗杠】状态会在施放【杠上开花！】后结束。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1201-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "独弈之乐",
+     "text": "使用秘技后，进入战斗时青雀会抽取2张琼玉牌。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1201-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "争番",
+     "text": "施放战技时，恢复1个战技点。该效果单场战斗中只能触发1次。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1201-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "听牌",
+     "text": "战技使自身造成的伤害提高效果额外提高10%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1201-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "抢杠",
+     "text": "施放强化普攻后，青雀的速度提高10%，持续1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1201-major3.png"
+    }
+   ]
+  },
+  "1202": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "逐客令",
+     "text": "对指定敌方单体造成等同于停云50%/100%攻击力的雷属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1202-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "祥音和韵",
+     "text": "为指定我方单体提供【赐福】，使其攻击力提高25%/50%，最高不超过停云当前攻击力的15%/25%。\n获得【赐福】的目标施放攻击后，会额外造成1次等同于其自身20%/40%攻击力的雷属性附加伤害。\n【赐福】持续3回合且仅对停云战技最新的施放目标生效。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1202-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "庆云光覆仪祷",
+     "text": "为指定我方单体恢复50点能量，同时使目标造成的伤害提高20%/50%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1202-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "紫电扶摇",
+     "text": "敌方目标受到停云攻击后，获得【赐福】的目标立即对其造成等同于自身30%/60%攻击力的雷属性附加伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1202-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "惠风和畅",
+     "text": "使用秘技后立即为自身恢复50点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1202-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "驻晴",
+     "text": "施放战技时，停云自身速度提高20%，持续1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1202-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "止厄",
+     "text": "普攻造成的伤害提高40%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1202-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "亨通",
+     "text": "停云的回合开始时，自身立即恢复5点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1202-major3.png"
+    }
+   ]
+  },
+  "1203": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "黑渊的棘刺",
+     "text": "对指定敌方单体造成等同于罗刹50%/100%攻击力的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1203-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "白花的祈望",
+     "text": "施放战技后立即为指定我方单体回复等同于罗刹40%/60%攻击力+200/800的生命值，并使罗刹获得1层【白花之刻】。\n当我方任意单体当前生命值百分比小于等于50%时，罗刹会立即对其触发1次等同于战技的效果，此次触发不消耗战技点。该效果在2回合后可再次触发。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1203-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "归葬的遂愿",
+     "text": "解除敌方全体1个增益效果，并对敌方全体造成等同于罗刹120%/200%攻击力的虚数属性伤害，同时使罗刹获得1层【白花之刻】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1203-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "生息的轮转",
+     "text": "当【白花之刻】达到2层时，罗刹会消耗全部【白花之刻】展开结界。\n处于结界中的任意敌方目标受到攻击后，施放攻击的我方目标立即回复等同于罗刹12.0%/18.0%攻击力+60/240的生命值。\n结界效果持续2回合。当罗刹陷入无法战斗状态时，结界也会被解除。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1203-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "愚者的悲悯",
+     "text": "使用秘技后，下一次战斗开始时立即触发天赋。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1203-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "浸池苏生",
+     "text": "触发战技效果时，解除指定我方单体的1个负面效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1203-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "浇灌尘身",
+     "text": "处于结界中的任意敌方目标受到我方攻击后，除攻击者外的我方目标也会回复等同于罗刹7.0%攻击力+93的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1203-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "行过幽谷",
+     "text": "抵抗控制类负面状态的概率提高70%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1203-major3.png"
+    }
+   ]
+  },
+  "1204": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "石火流光",
+     "text": "对指定敌方单体造成等同于景元50%/100%攻击力的雷属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1204-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "紫霄震曜",
+     "text": "对敌方全体造成等同于景元50%/100%攻击力的雷属性伤害，同时增加2段【神君】下回合的攻击段数。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1204-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "吾身光明",
+     "text": "对敌方全体造成等同于景元120%/200%攻击力的雷属性伤害。同时增加3段【神君】下回合的攻击段数。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1204-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "斩勘神形",
+     "text": "战斗开始时召唤【神君】。【神君】初始拥有60点速度以及3段攻击段数，行动时发动追加攻击，每段攻击对随机敌方单体造成等同于景元攻击力33%/66%的雷属性伤害，同时对其相邻目标造成等同于主目标25%的雷属性伤害。\n【神君】最多累计10段攻击段数且每增加1段攻击段数，速度提高10点，行动结束后速度和攻击段数恢复至初始状态。\n当景元陷入无法战斗状态时【神君】消失。\n当景元受到控制类负面状态影响时【神君】也无法行动。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1204-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "摄召威灵",
+     "text": "使用秘技后，下一次战斗开始时【神君】第1回合的攻击段数增加3段。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1204-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "破阵",
+     "text": "若【神君】下回合的攻击段数大于等于6段，则其下回合的暴击伤害提高25%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1204-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "绸缪",
+     "text": "战斗开始时，立即恢复15点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1204-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "遣将",
+     "text": "施放战技后，暴击率提升10%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1204-major3.png"
+    }
+   ]
+  },
+  "1205": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "支离剑",
+     "text": "对指定敌方单体造成等同于刃50%/100%攻击力的风属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1205-basic.png",
+     "enhancedText": "对指定敌方单体造成等同于刃25%/50%生命上限的风属性伤害。\n【强化普攻 · 无间剑树】\n消耗等同于刃生命上限10%的生命值，对指定敌方单体造成等同于刃65%/130%生命上限的风属性伤害，同时对其相邻目标造成等同于刃26%/52%生命上限的风属性伤害。\n若当前生命值不足，施放【无间剑树】时刃的当前生命值降低至1点。\n【无间剑树】无法恢复战技点。"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "地狱变",
+     "text": "消耗等同于刃生命上限30%的生命值，进入【地狱变】状态。\n处于【地狱变】状态时无法施放战技，同时使自身造成的伤害提高12%/40%，普攻【支离剑】强化为【无间剑树】，持续3回合。\n若当前生命值不足，施放战技时刃的当前生命值降低至1点。\n该战技无法恢复能量。施放该战技后，本回合不会结束。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1205-skill.png",
+     "enhancedText": "消耗等同于刃生命上限30%的生命值，进入【地狱变】状态。\n处于【地狱变】状态时无法施放战技，同时使自身造成的伤害提高12%/40%，被敌方目标攻击的概率大幅提高，普攻【支离剑】强化为【无间剑树】，持续3回合。\n若当前生命值不足，施放战技时刃的当前生命值降低至1点。\n该战技无法恢复能量。施放该战技后，本回合不会结束。"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "大辟万死",
+     "text": "将刃的当前生命值转化为生命上限的50%，并对敌方单体造成等同于刃24%/40%攻击力+60%/100%生命上限+60%/100%本场战斗中累计已损失生命值的风属性伤害，同时对其相邻目标造成等同于刃9.6%/16.0%攻击力+24%/40%生命上限+24%/40%本场战斗中累计已损失生命值的风属性伤害。\n本场战斗中累计已损失生命值最高不超过刃生命上限的90%，施放终结技后会清空并进行重新累计。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1205-ultimate.png",
+     "enhancedText": "将刃的当前生命值转化为生命上限的50%，并对敌方单体造成等同于刃90%/150%生命上限+72%/120%本场战斗中累计已损失生命值的风属性伤害，同时对其相邻目标造成等同于刃36.0%/60.0%生命上限+36%/60%本场战斗中累计已损失生命值的风属性伤害。\n本场战斗中累计已损失生命值最高不超过刃生命上限的90%，施放终结技后会清空并进行重新累计。"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "倏忽恩赐",
+     "text": "刃受到伤害或消耗生命值时，获得1层充能，最多叠加5层。该效果每次受到攻击最多叠加1层。\n当充能叠加至上限时，立即对敌方全体施放1次追加攻击，造成等同于刃22%/44%攻击力+55%/110%生命上限的风属性伤害并回复等同于刃生命上限25%的生命值，施放追加攻击后，消耗所有充能。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1205-talent.png",
+     "enhancedText": "刃受到伤害或消耗生命值时，获得1层充能，最多叠加5层。该效果每次受到攻击最多叠加1层。\n当充能叠加至上限时，立即对敌方全体施放1次追加攻击，造成等同于刃65%/130%生命上限的风属性伤害并回复等同于刃生命上限25%的生命值，施放追加攻击后，消耗所有充能。"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "业途风",
+     "text": "立即攻击敌人，进入战斗后消耗等同于刃生命上限20%的生命值，同时对敌方全体造成等同于刃生命上限40%的风属性伤害。\n若当前生命值不足，施放秘技时刃的当前生命值降低至1点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1205-secret.png",
+     "enhancedText": "立即攻击敌人，进入战斗后消耗等同于刃生命上限20%的生命值，同时对敌方全体造成等同于刃生命上限40%的风属性伤害。\n若当前生命值不足，施放秘技时刃的当前生命值降低至1点。"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "无尽形寿",
+     "text": "刃的当前生命值百分比小于等于生命上限的50%时，受到治疗时的回复量提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1205-major1.png",
+     "enhancedText": "刃施放终结技清空的累计已损失生命值改为50%。"
+    },
+    {
+     "key": "major2",
+     "name": "吞忍百死",
+     "text": "施放【无间剑树】后，若击中处于弱点击破状态的敌方目标，刃回复等同于自身5%生命上限+100的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1205-major2.png",
+     "enhancedText": "受到治疗时的回复量提高20%。接受治疗后会将25%的治疗数值转化为终结技的累计已损失生命值。"
+    },
+    {
+     "key": "major3",
+     "name": "坏劫隳亡",
+     "text": "天赋施放的追加攻击伤害提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1205-major3.png",
+     "enhancedText": "天赋施放的追加攻击伤害提高20%，并额外恢复15点能量。"
+    }
+   ]
+  },
+  "1206": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "云骑剑经•素霓",
+     "text": "对指定敌方单体造成等同于素裳50%/100%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1206-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "云骑剑经•山倾",
+     "text": "对指定敌方单体造成等同于素裳105%/210%攻击力的物理属性伤害。同时最后一击后有33%概率发动【剑势】，对目标造成等同于素裳50%/100%攻击力的物理属性附加伤害。\n若该目标处于弱点击破状态，则【剑势】必定发动。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1206-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "太虚形蕴•烛夜",
+     "text": "对指定敌方单体造成等同于素裳192%/320%攻击力的物理属性伤害，并使素裳立即行动。同时使其攻击力提高18%/30%，且施放战技时额外增加2次【剑势】的发动判定，持续2回合。\n通过额外判定发动的【剑势】伤害为原伤害的50%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1206-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "游刃若水",
+     "text": "当场上有敌方目标的弱点被击破，素裳的速度提高15.00%/20.00%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1206-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "云骑剑经•叩阵",
+     "text": "立即攻击敌人，进入战斗后对敌方全体造成等同于素裳80%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1206-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "赤子",
+     "text": "若当前生命值百分比小于等于50%，则被敌方目标攻击的概率降低。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1206-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "逐寇",
+     "text": "每发动1次【剑势】，【剑势】造成的伤害提高2%，该效果最多叠加10层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1206-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "破敌",
+     "text": "施放普攻或战技后，若场上有敌方目标处于弱点击破状态，则素裳的行动提前15%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1206-major3.png"
+    }
+   ]
+  },
+  "1207": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "流镝",
+     "text": "对指定敌方单体造成等同于驭空50%/100%攻击力的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1207-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "天阙鸣弦",
+     "text": "获得2层【鸣弦号令】，最多持有不超过2层。当驭空持有【鸣弦号令】时，我方全体攻击力提高40%/80%，且每次我方目标回合结束时，移除驭空1层【鸣弦号令】。\n驭空施放战技获得【鸣弦号令】的回合，不会移除【鸣弦号令】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1207-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "贯云饮羽",
+     "text": "施放终结技时，若驭空持有【鸣弦号令】，则额外使我方全体暴击率提高21.0%/28.0%，暴击伤害提高39%/65%。同时对指定敌方单体造成等同于驭空228%/380%攻击力的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1207-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "箭彻七札",
+     "text": "施放普攻可额外造成等同于驭空40%/80%攻击力的虚数属性伤害，并使本次攻击的削韧值提高100%，该效果在1回合后可再次触发。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1207-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "云鸢逐风",
+     "text": "使用秘技后进入持续20秒的冲刺状态。冲刺状态下自身移动速度提高35%，且主动攻击敌人进入战斗时，驭空获得2层【鸣弦号令】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1207-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "襄尺",
+     "text": "驭空被施加负面效果时可抵抗1次负面效果，该效果在2回合后可再次触发。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1207-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "迟彝",
+     "text": "驭空在场时，我方全体造成的虚数属性伤害提高12%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1207-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "气壮",
+     "text": "持有【鸣弦号令】时，每当我方目标行动后，驭空将额外恢复2点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1207-major3.png"
+    }
+   ]
+  },
+  "1208": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "始击岁星",
+     "text": "对指定敌方单体造成等同于符玄25%/50%生命上限的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1208-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "太微行棋，灵台示影",
+     "text": "开启【穷观阵】，使符玄队友所承受的未受护盾抵挡之前的伤害的65%分摊给符玄，持续3回合。\n处于【穷观阵】的我方全体获得【鉴知】。【鉴知】状态下的我方目标生命上限提高，提高数值等同于符玄生命上限的3.0%/6.0%，暴击率提高6.0%/12.0%。\n当符玄陷入无法战斗状态时，【穷观阵】也会被解除。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1208-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "天律大衍，历劫归一",
+     "text": "对敌方全体造成等同于符玄60%/100%生命上限的量子属性伤害，并获得1次符玄天赋生命回复的触发次数。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1208-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "乾清坤夷，否极泰来",
+     "text": "当符玄处于可战斗状态时，为我方全体附加【避厄】。【避厄】状态下的我方目标受到的伤害降低10.0%/18.0%。\n当符玄当前生命值百分比小于等于50%时触发生命回复，使自身回复等同于已损失生命值80%/90%的生命值，受到致命攻击时无法触发该效果。该效果初始拥有1次触发次数，最多可拥有2次触发次数。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1208-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "岁记否泰，固守四郭",
+     "text": "使用秘技后，我方全体获得持续20秒的屏障。该屏障可抵挡敌人的所有攻击，不会进入战斗。屏障持续期间进入战斗时符玄自动开启【穷观阵】，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1208-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "太乙式盘",
+     "text": "【穷观阵】开启时，符玄施放战技将额外恢复20点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1208-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "遁甲星舆",
+     "text": "施放终结技时为我方其他目标回复等同于符玄5%生命上限+133的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1208-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "六壬兆堪",
+     "text": "【穷观阵】开启时，若敌方目标对我方施加了控制类负面状态，则我方全体抵抗本次行动中敌方目标施加的所有控制类负面状态。该效果可以触发1次。再次开启【穷观阵】后将刷新效果可触发次数。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1208-major3.png"
+    }
+   ]
+  },
+  "1209": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "霜锋点寒芒",
+     "text": "对指定敌方单体造成等同于彦卿50%/100%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1209-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "遥击三尺水",
+     "text": "对指定敌方单体造成等同于彦卿110%/220%攻击力的冰属性伤害，并为彦卿附加【智剑连心】，持续1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1209-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "快雨燕相逐",
+     "text": "提高自身60%暴击率，若彦卿处于【智剑连心】效果，则使其暴击伤害额外提高30%/50%，增益效果持续1回合。随后对指定敌方单体造成等同于彦卿210%/350%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1209-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "呼剑如影",
+     "text": "彦卿处于【智剑连心】效果时，受到攻击的概率降低，并为自身提高15.0%/20.0%暴击率和15%/30%暴击伤害。对敌方目标施放攻击后，有50%/60%的固定概率发动追加攻击，对目标造成等同于彦卿25%/50%攻击力的冰属性伤害，并有65%的基础概率使其陷入冻结状态，持续1回合。\n冻结状态下，敌方目标不能行动，同时每回合开始时受到等同于彦卿25%/50%攻击力的冰属性附加伤害。\n当彦卿受到伤害后，【智剑连心】将会消失。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1209-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "御剑真诀",
+     "text": "使用秘技后，下一次战斗开始时彦卿对当前生命值百分比大于等于50%的敌方目标造成的伤害提高30%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1209-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "颁冰",
+     "text": "施放攻击后，对携带冰属性弱点的敌方目标造成等同于彦卿30%攻击力的冰属性附加伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1209-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "凌霜",
+     "text": "处于【智剑连心】效果时，效果抵抗提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1209-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "轻吕",
+     "text": "触发暴击时，速度提高10%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1209-major3.png"
+    }
+   ]
+  },
+  "1210": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "劈头满堂彩",
+     "text": "对指定敌方单体造成等同于桂乃芬50%/100%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1210-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "迎面开门红",
+     "text": "对指定敌方单体造成等同于桂乃芬60%/120%攻击力的火属性伤害，并对相邻目标造成等同于桂乃芬20%/40%攻击力的火属性伤害，有100%的基础概率使目标与相邻目标陷入灼烧状态。灼烧状态下，敌方目标每回合开始时受到等同于桂乃芬83%/218%攻击力的火属性持续伤害，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1210-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "给您来段看家戏",
+     "text": "对敌方全体造成等同于桂乃芬72.0%/120.0%攻击力的火属性伤害，若目标处于灼烧状态，使其当前承受的灼烧状态立即产生相当于原伤害72%/92%的伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1210-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "古来君子养艺人",
+     "text": "桂乃芬在场时，敌方受到的灼烧状态触发伤害后，有100%的基础概率陷入【吞火】状态，【吞火】状态下敌方目标受到的伤害提高4.0%/7.0%，持续3回合，最多叠加3层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1210-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "耍耍把式卖卖艺",
+     "text": "立即攻击敌人，进入战斗后造成4次伤害，每次伤害对敌方随机单体造成等同于桂乃芬50%攻击力的火属性伤害并有100%的基础概率使目标陷入【吞火】状态。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1210-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "缘竿",
+     "text": "普攻有80%的基础概率使敌方目标陷入与战技相同的灼烧状态。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1210-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "投狭",
+     "text": "战斗开始时，桂乃芬的行动提前25%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1210-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "逾锋",
+     "text": "对陷入灼烧状态的敌方目标造成的伤害提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1210-major3.png"
+    }
+   ]
+  },
+  "1211": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "望、闻、问…蹴！",
+     "text": "对指定敌方单体造成等同于白露50%/100%攻击力的雷属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1211-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "云吟乍涌坠珠露",
+     "text": "立即为指定我方单体回复等同于白露7.8%/11.7%生命上限+78/312的生命值，然后白露随机为我方单体进行2次治疗，每提供1次治疗，下一次治疗回复的生命值会降低15%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1211-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "匏蛟跃渊先雷音",
+     "text": "立即为我方全体回复等同于白露9.0%/13.5%生命上限+90/360的生命值。\n对于没有【生息】的我方目标，白露使其附上【生息】，对于已拥有【生息】的我方目标，白露使其已有的【生息】持续时间延长1回合。\n【生息】可持续2回合，该效果不可叠加。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1211-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "奔走悬壶济世长",
+     "text": "拥有【生息】的我方目标，在受到攻击后会回复等同于白露3.6%/5.4%生命上限+36/144的生命值，该效果可以触发2次。\n当白露的队友受到致命攻击时，不会陷入无法战斗状态，白露会立即为其提供治疗，回复等同于白露12.0%/18.0%生命上限+120/480的生命值。该效果单场战斗中可以触发1次。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1211-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "徜徉灵泽病恙短",
+     "text": "使用秘技后，下一次战斗开始时为我方全体附上【生息】，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1211-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "岐黄精义",
+     "text": "白露对我方目标造成过量治疗时会提高目标10%的生命上限，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1211-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "持明龙脉",
+     "text": "【生息】效果的触发次数增加1次。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1211-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "鳞渊福泽",
+     "text": "拥有【生息】的角色受到的伤害降低10%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1211-major3.png"
+    }
+   ]
+  },
+  "1212": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "流影方晖",
+     "text": "对指定敌方单体造成等同于镜流50%/100%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1212-basic.png",
+     "enhancedText": "对指定敌方单体造成等同于镜流25%/50%生命上限的冰属性伤害。"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "无罅飞光",
+     "text": "对指定敌方单体造成等同于镜流100%/200%攻击力的冰属性伤害，并获得1层【朔望】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1212-skill.png",
+     "enhancedText": "对指定敌方单体造成等同于镜流75%/150%生命上限的冰属性伤害，并获得1层【朔望】。\n【强化战技 · 寒川映月】\n对指定敌方单体造成等同于镜流75%/150%生命上限的冰属性伤害，并对其相邻目标造成等同于镜流37.5%/75%生命上限的冰属性伤害。消耗1层【朔望】。施放本技能不消耗战技点。"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "昙华生灭，天河泻梦",
+     "text": "对指定敌方单体造成等同于镜流180%/300%攻击力的冰属性伤害，并对其相邻目标造成等同于镜流90%/150%攻击力的冰属性伤害。攻击结束后获得1层【朔望】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1212-ultimate.png",
+     "enhancedText": "对指定敌方单体造成等同于镜流90%/180%生命上限的冰属性伤害，并对其相邻目标造成等同于镜流45%/90%生命上限的冰属性伤害。攻击结束后获得1层【朔望】。"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "澹月转魄",
+     "text": "当拥有2层【朔望】时，镜流将进入【转魄】状态，并使行动提前100%、暴击率提高40%/50%，随后战技【无罅飞光】强化为【寒川映月】且仅能使用该战技。【转魄】状态下施放攻击时，消耗队友4%生命上限的生命值（最多消耗到每位队友生命值等于1）。根据本次我方全体生命值消耗总量的540%提高镜流攻击力，最高不超过镜流基础攻击力的90%/180%，持续至本次攻击结束。【转魄】状态结束前无法再次进入【转魄】状态。【朔望】最多可累计3层，当【朔望】层数为0时，退出【转魄】状态。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1212-talent.png",
+     "enhancedText": "当拥有2层【朔望】时，镜流将进入【转魄】状态，额外获得1层【朔望】并使行动提前100%、暴击率提高40%/50%，随后战技【无罅飞光】强化为【寒川映月】且仅能使用该战技。【转魄】状态下施放攻击时，消耗队友5%生命上限的生命值（最多消耗到每位队友生命值等于1）。【转魄】状态内，我方目标受到伤害或消耗生命值时，镜流会获得1层【月色】，每层【月色】使镜流造成的暴击伤害提高22%/44%，最多拥有5层。【转魄】状态结束前无法再次进入【转魄】状态。【朔望】最多可累计4层，当【朔望】层数为0时，退出【转魄】状态并移除所有的【月色】。我方目标累计受到伤害或消耗生命值20次后，镜流获得1层【朔望】，每个目标每次受到攻击最多计算1次。"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "古镜照神",
+     "text": "使用秘技后，在自身周围制造1片持续20秒的特殊领域，处于特殊领域内的敌人陷入冻结状态。与处于特殊领域内的敌人进入战斗后，立即为自身恢复15点能量、获得1层【朔望】并有100%的基础概率使敌方目标陷入冻结状态，持续1回合。冻结状态下，敌方目标无法行动，且每回合开始时受到等同于镜流80%攻击力的冰属性附加伤害。我方制造的领域效果最多存在1个。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1212-secret.png",
+     "enhancedText": "使用秘技后，在自身周围制造1片持续20秒的特殊领域，处于特殊领域内的敌人陷入冻结状态。与处于特殊领域内的敌人进入战斗后，立即为自身恢复15点能量、获得1层【朔望】并有100%的基础概率使敌方目标陷入冻结状态，持续1回合。冻结状态下，敌方目标无法行动，且每回合开始时受到等同于镜流80%生命上限的冰属性附加伤害。我方制造的领域效果最多存在1个。"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "死境",
+     "text": "【转魄】状态下，效果抵抗提高35%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1212-major1.png",
+     "enhancedText": "【转魄】状态下，效果抵抗提高35%，造成的终结技伤害提高20%。"
+    },
+    {
+     "key": "major2",
+     "name": "剑首",
+     "text": "施放【无罅飞光】后，下次行动提前10%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1212-major2.png",
+     "enhancedText": "施放【无罅飞光】后，额外恢复15点能量，施放【寒川映月】后，额外恢复8点能量。"
+    },
+    {
+     "key": "major3",
+     "name": "霜魄",
+     "text": "【转魄】状态下，终结技造成的伤害提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1212-major3.png",
+     "enhancedText": "获得【朔望】时若已达到上限，镜流下一次攻击无视目标25%的防御力。"
+    }
+   ]
+  },
+  "1213": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "泽芝",
+     "text": "施放2段攻击对指定敌方单体造成等同于丹恒•饮月50%/100%攻击力的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1213-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "龙力自在",
+     "text": "使普攻的效果得到强化，最多可连续强化3次，施放本技能不消耗战技点且不视为使用战技。\n强化1次，【泽芝】变为【瞬华】。\n强化2次，【泽芝】变为【天矢阴】。\n强化3次，【泽芝】变为【盘拏耀跃】。\n施放【天矢阴】或【盘拏耀跃】时，从第4段攻击开始每段攻击前获得1层【叱咤】，使丹恒•饮月的暴击伤害提高6.0%/12.0%，该效果最多叠加4层，持续至自身回合结束。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1213-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "苍龙傲睨，劫水濯世",
+     "text": "施放3段攻击对指定敌方单体造成等同于丹恒•饮月180%/300%攻击力的虚数属性伤害，同时对其相邻目标造成等同于丹恒•饮月84%/140%攻击力的虚数属性伤害。并使自身获得2个【逆鳞】。\n【逆鳞】最多持有3个，可用来抵扣丹恒•饮月的战技点消耗。消耗【逆鳞】视为消耗战技点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1213-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "亢心",
+     "text": "丹恒•饮月施放每段攻击后获得1层【亢心】，使自身造成的伤害提高5.0%/10.0%，该效果可以叠加6层，持续至自身回合结束。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1213-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "掣空如虹",
+     "text": "使用秘技后进入持续20秒的【蟠跃】状态。【蟠跃】状态下使用攻击会快速向前移动一段距离并攻击接触到的敌人，在快速移动的过程中可抵挡敌人的所有攻击。【蟠跃】状态下主动攻击敌人进入战斗后，对敌方全体造成等同于丹恒•饮月120%攻击力的虚数属性伤害，并使自身获得1个【逆鳞】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1213-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "伏辰",
+     "text": "战斗开始时，立即恢复15点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1213-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "修禹",
+     "text": "抵抗控制类负面状态的概率提高35%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1213-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "起蛰",
+     "text": "对拥有虚数属性弱点的敌方目标造成伤害时，暴击伤害提高24%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1213-major3.png"
+    }
+   ]
+  },
+  "1214": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "破魔锥",
+     "text": "对指定敌方单体造成等同于雪衣50%/100%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1214-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "摄伏诸恶",
+     "text": "对指定敌方单体造成等同于雪衣70%/140%攻击力的量子属性伤害，同时对其相邻目标造成等同于雪衣35%/70%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1214-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "天罚贯身",
+     "text": "对指定敌方单体造成等同于雪衣150%/250%攻击力的量子属性伤害，本次攻击无视弱点属性削减敌方单体的韧性。击破弱点时，触发量子属性的弱点击破效果。\n在本次攻击中，削减的韧性越多，造成的伤害越高，最多提高36.0%/60.0%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1214-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "十王圣断，业报恒常",
+     "text": "雪衣施放攻击削减敌方韧性时，会叠加【恶报】层数，削减的韧性越多叠加【恶报】层数越多，可以叠加8层。\n当雪衣的队友施放攻击削减敌方韧性后，雪衣叠加1层【恶报】。\n当【恶报】叠加至上限时消耗当前所有【恶报】，立即对敌方目标发动追加攻击，造成3次伤害，每次伤害对敌方随机单体造成等同于雪衣45%/90%攻击力的量子属性伤害。本次追加攻击无法叠加【恶报】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1214-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "斩立决",
+     "text": "立即攻击敌人，进入战斗后对敌方全体造成等同于雪衣80%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1214-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "预兆机杼",
+     "text": "使自身造成的伤害提高，提高数值等同于击破特攻的100%，最多使造成的伤害提高240%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1214-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "摧锋轴承",
+     "text": "如果敌方目标当前韧性大于等于其自身韧性上限的50%，施放终结技时造成的伤害提高10%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1214-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "伺观中枢",
+     "text": "雪衣会累计溢出的【恶报】层数，最多累计6层。雪衣触发天赋后，获得相应溢出层数的【恶报】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1214-major3.png"
+    }
+   ]
+  },
+  "1215": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "冥谶天笔",
+     "text": "对指定敌方单体造成等同于寒鸦50%/100%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1215-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "生灭系缚",
+     "text": "对指定敌方单体造成等同于寒鸦120%/240%攻击力的物理属性伤害，并使其陷入【承负】状态。\n每当我方目标对【承负】状态下的敌方目标施放2次普攻、战技、终结技后，立即为我方恢复1个战技点。【承负】仅对最新被施加的目标生效，并会在触发2次战技点恢复效果后自动解除。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1215-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "十王敕令，遍土遵行",
+     "text": "使指定我方单体速度提高，提高数值等同于寒鸦速度的15.0%/20.0%，并使该目标攻击力提高36%/60%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1215-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "罚恶",
+     "text": "我方目标对陷入【承负】状态下的敌方目标施放普攻、战技、终结技时，造成的伤害提高15%/30%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1215-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "判冥",
+     "text": "立即攻击敌人，进入战斗后对敌方随机单体附上等同于战技效果的【承负】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1215-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "录事",
+     "text": "触发【承负】战技点回复效果的我方单位攻击力提高10%，持续1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1215-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "幽府",
+     "text": "持有【承负】的敌方目标被消灭时，如果【承负】为全队回复战技点的触发次数小于等于1，则额外回复1点战技点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1215-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "还阳",
+     "text": "当【承负】战技点恢复效果被触发时，自身恢复2点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1215-major3.png"
+    }
+   ]
+  },
+  "1217": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "令旗•征风召雨",
+     "text": "对指定敌方单体造成等同于藿藿25%/50%生命上限的风属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1217-basic.png",
+     "enhancedText": "对指定敌方单体造成等同于藿藿25%/50%生命上限的风属性伤害。"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "灵符•保命护身",
+     "text": "解除指定我方单体的1个负面效果，立即为指定我方单体回复等同于藿藿14.0%/21.0%生命上限+140/560的生命值，同时为其相邻目标回复等同于藿藿11.2%/16.8%生命上限+112/448的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1217-skill.png",
+     "enhancedText": "解除指定我方单体的1个负面效果，立即为指定我方单体回复等同于藿藿16.0%/24.0%生命上限+160/640的生命值，同时为其相邻目标回复等同于藿藿12.8%/19.2%生命上限+128/512的生命值。"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "尾巴•遣神役鬼",
+     "text": "为除自身以外的队友恢复等同于各自15.0%/20.0%能量上限的能量，同时使其攻击力提高24.0%/40.0%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1217-ultimate.png",
+     "enhancedText": "为除自身以外的队友恢复等同于各自15.0%/20.0%能量上限的能量，同时使其攻击力提高24.0%/40.0%，持续2回合。"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "凭附•气通天真",
+     "text": "施放战技后藿藿获得【禳命】，持续2回合，藿藿每回合开始时持续回合数减1。当藿藿拥有【禳命】时，我方目标回合开始或施放终结技时回复自身等同于藿藿3.0%/4.5%生命上限+30/120的生命值，同时对每个当前生命值百分比小于等于50%的我方目标各产生1次回复效果。\n触发【禳命】为我方目标提供治疗时，解除该目标1个负面效果，该效果可以触发6次，再次施放战技后将刷新效果可触发次数。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1217-talent.png",
+     "enhancedText": "施放战技或终结技后藿藿获得【禳命】，持续3回合，藿藿每回合开始时持续回合数减1。当藿藿拥有【禳命】时，我方目标回合开始或施放终结技时回复自身和生命值百分比最低的我方目标等同于藿藿3.0%/4.5%生命上限+30/120的生命值，随后使每个当前生命值百分比小于等于50%的我方目标回复等同于藿藿3.0%/4.5%生命上限+30/120的生命值。\n触发【禳命】为我方目标提供治疗时，解除该目标1个负面效果，该效果可以触发6次，再次获得【禳命】后将刷新效果可触发次数。"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "凶煞•劾压鬼物",
+     "text": "藿藿恐吓周围的敌人，使其陷入【魄散】状态。【魄散】状态下的敌人会向远离藿藿的方向逃跑，持续10秒。与陷入【魄散】状态的敌人进入战斗后，有100%的基础概率使敌方每个单体目标攻击力降低25%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1217-secret.png",
+     "enhancedText": "藿藿恐吓周围的敌人，使其陷入【魄散】状态。【魄散】状态下的敌人会向远离藿藿的方向逃跑，持续10秒。与陷入【魄散】状态的敌人进入战斗后，有100%的基础概率使敌方每个单体目标攻击力降低25%，持续2回合。"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "不敢自专",
+     "text": "战斗开始时，藿藿获得【禳命】，持续1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1217-major1.png",
+     "enhancedText": "战斗开始时，藿藿恢复30点能量并获得【禳命】，持续2回合。"
+    },
+    {
+     "key": "major2",
+     "name": "贞凶之命",
+     "text": "抵抗控制类负面状态的概率提高35%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1217-major2.png",
+     "enhancedText": "抵抗控制类负面状态的概率提高35%。施放终结技时，若我方目标能量上限大于等于160，使其攻击力额外提高24%。"
+    },
+    {
+     "key": "major3",
+     "name": "怯惧应激",
+     "text": "触发天赋为我方目标提供治疗时，藿藿恢复1点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1217-major3.png",
+     "enhancedText": "触发天赋为我方目标提供治疗时，藿藿恢复1点能量。"
+    }
+   ]
+  },
+  "1218": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "仁火攻心",
+     "text": "对指定敌方单体造成等同于椒丘50%/100%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1218-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "燔燎急袭",
+     "text": "对指定敌方单体造成等同于椒丘75%/150%攻击力的火属性伤害，同时对其相邻目标造成等同于椒丘45%/90%攻击力的火属性伤害，有100%的基础概率对主目标施加1层【烬煨】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1218-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "鼎阵妙法，奇正相生",
+     "text": "将敌方目标具有的【烬煨】层数统一设置为场上【烬煨】层数的最高值，随后开启结界并对敌方全体造成等同于椒丘60%/100%攻击力的火属性伤害。\n处于结界中时，敌方目标受到的终结技伤害提高9.0%/15.0%，且行动时有50%/60%的基础概率被施加1层【烬煨】，结界存在期间该效果最多触发6次，且每个敌方目标每回合只能触发1次。椒丘每次施放终结技时重置触发次数。\n结界持续3回合，自身每回合开始时结界持续回合数减1。当椒丘陷入无法战斗状态时，结界也会被解除。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1218-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "四示八权，纤滋精味",
+     "text": "椒丘使用普攻、战技、终结技击中敌人时，有100%的基础概率对其施加1层【烬煨】，1层时使敌人受到的伤害提高7.5%/15.0%，此后每叠加1层提高2.5%/5.0%。\n【烬煨】最多叠加5层，持续2回合。\n当敌方目标处于【烬煨】状态时，也会被视为同时陷入了灼烧状态，每回合开始时受到等同于椒丘90%/180%攻击力的火属性持续伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1218-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "旺火却乱",
+     "text": "使用秘技后，制造1片持续15秒的特殊领域。与处于特殊领域内的敌人进入战斗后，对敌方全体造成等同于椒丘100%攻击力的火属性伤害，并有100%的基础概率施加1层【烬煨】。我方制造的领域效果最多存在1个。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1218-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "爟火",
+     "text": "战斗开始时，立即恢复15点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1218-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "举炊",
+     "text": "椒丘效果命中大于80%时，每超过15%，则额外提高60%攻击力，最高不超过240%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1218-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "炙香",
+     "text": "结界存在时，敌方目标进入战斗时，会被施加【烬煨】，层数与结界展开期间【烬煨】层数最高者相同，最低为1层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1218-major3.png"
+    }
+   ]
+  },
+  "1220": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "闪裂",
+     "text": "对指定敌方单体造成等同于飞霄50%/100%攻击力的风属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1220-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "钺贯",
+     "text": "对指定敌方单体造成等同于飞霄100%/200%攻击力的风属性伤害，随后立即对该目标额外发动1次天赋的追加攻击。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1220-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "凿破大荒",
+     "text": "对指定敌方单体造成最多等同于飞霄402%/700%攻击力的风属性伤害，期间可无视弱点属性削减目标韧性，目标未处于弱点击破状态时飞霄的弱点击破效率提高100%。\n其中，飞霄先对该目标发动【闪裂刃舞】或【钺贯天冲】，总计6次。最后对该目标造成等同于飞霄96%/160%攻击力的风属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1220-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "雷狩",
+     "text": "【飞黄】达到6点时可激活终结技，最多累计12点。我方目标每施放2次攻击，飞霄获得1点【飞黄】，飞霄的终结技攻击不计入次数。\n当飞霄的队友对敌方目标施放攻击后，飞霄立即对主目标发动追加攻击，造成等同于飞霄55%/110%攻击力的风属性伤害。若不存在可攻击的主目标，则攻击敌方随机单体。该效果每回合最多触发1次，飞霄回合开始时重置可触发次数。发动此攻击时使自身造成的伤害提高30%/60%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1220-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "岚身",
+     "text": "使用秘技后进入持续20秒的【陷锋】状态。【陷锋】状态下会牵引一定范围内的敌人，并且自身移动速度提高50%，进入战斗后获得1点【飞黄】。\n【陷锋】状态下主动攻击会使所有牵引的敌人进入战斗。进入战斗后，每个波次开始时对敌方全体造成等同于飞霄200%攻击力的风属性伤害，该伤害必定造成暴击。若牵引了超过1个敌人，每超过1个敌人，该伤害的倍率提高100%，最多提高至1,000%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1220-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "天通",
+     "text": "战斗开始时，获得3点【飞黄】。\n回合开始时，若上回合未通过天赋发动追加攻击，计入1次获得【飞黄】所需的攻击次数。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1220-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "解形",
+     "text": "施放终结技对敌方目标造成伤害时，被视为发动了追加攻击。追加攻击的暴击伤害提高36%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1220-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "电举",
+     "text": "施放战技时，攻击力提高48%，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1220-major3.png"
+    }
+   ]
+  },
+  "1221": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "翻风转日",
+     "text": "对指定敌方单体造成等同于云璃50%/100%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1221-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "飞铗震赫",
+     "text": "回复等同于云璃20.0%/30.0%攻击力+50/200的生命值，并对指定敌方单体造成等同于云璃60%/120%攻击力的物理属性伤害，对其相邻目标造成等同于云璃30%/60%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1221-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "剑为地纪，刃惊天宗",
+     "text": "消耗120点能量，云璃获得【格挡】并使敌方全体陷入嘲讽状态，持续至下一个我方或敌方回合结束时。并使云璃下一次反击造成的暴击伤害提高60%/100%。触发天赋的反击效果时，将替换为发动反击【勘破•灭】同时移除【格挡】效果。若【格挡】状态期间没有触发反击，状态结束时云璃立即对随机敌方目标发动反击【勘破•斩】。\n云璃通过此技能造成伤害时，被视为造成了终结技伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1221-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "闪铄",
+     "text": "当云璃受到敌方目标攻击后，额外恢复15点能量，并立即向攻击者发起反击，对其造成等同于云璃60%/120%攻击力的物理属性伤害，对其相邻目标造成等同于云璃30%/60%攻击力的物理属性伤害。\n若不存在可反击的目标，则反击敌方随机目标。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1221-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "后发先至",
+     "text": "使自身获得【招架】效果，持续20秒，期间攻击敌人或受到攻击进入战斗后，立即对随机敌方单体施放【勘破•灭】，并使本次攻击造成的伤害提高80%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1221-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "灼毂",
+     "text": "每发动1次【勘破•斩】后，下一次【勘破•斩】将替换为【勘破•灭】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1221-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "却邪",
+     "text": "【格挡】状态下抵抗受到的控制类负面效果，并使受到的伤害降低20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1221-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "真刚",
+     "text": "施放反击时，云璃的攻击力提高30%，持续1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1221-major3.png"
+    }
+   ]
+  },
+  "1222": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "肃香",
+     "text": "对指定敌方单体造成等同于灵砂50%/100%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1222-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "识烟飞彩",
+     "text": "对敌方全体造成等同于灵砂40%/80%攻击力的火属性伤害，同时为我方全体回复等同于灵砂10.0%/14.0%攻击力+105/420的生命值，使【浮元】行动提前20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1222-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "幔亭缭霞",
+     "text": "使敌方全体陷入【醇醉】状态，【醇醉】状态下，使目标受到的击破伤害提高15%/25%，持续2回合。\n对敌方全体造成等同于灵砂90%/150%攻击力的火属性伤害，同时为我方全体回复等同于灵砂8.0%/12.0%攻击力+90/360的生命值，使【浮元】行动提前100%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1222-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "烟斜雾横，氛氲化生",
+     "text": "施放战技时召唤【浮元】，初始拥有90点速度以及3次行动次数。\n【浮元】行动时发动追加攻击，对敌方全体造成等同于灵砂37%/75%攻击力的火属性伤害。额外对随机敌方单体造成等同于灵砂37%/75%攻击力的火属性伤害，本次伤害优先选择韧性值大于0且有火属性弱点的目标。解除我方全体的1个负面效果，并回复等同于灵砂8.0%/12.0%攻击力+90/360的生命值。\n【浮元】最多累计5次行动次数，当次数为0或灵砂陷入无法战斗状态时【浮元】消失。\n【浮元】在场时，施放战技会增加3次【浮元】的行动次数。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1222-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "流翠散云",
+     "text": "使用秘技后，下一次战斗开始时立即召唤【浮元】，并使敌方全体陷入【醇醉】状态，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1222-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "朱燎",
+     "text": "使自身攻击力/治疗量提高，提高数值等同于击破特攻的25%/10%，最多使攻击力/治疗量提高50%/20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1222-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "兰烟",
+     "text": "施放普攻时额外恢复10点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1222-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "遗爇",
+     "text": "【浮元】在场时，我方任意角色受到伤害或消耗生命值时，若队伍中有存在当前生命值百分比小于等于60%的角色，【浮元】会立即对敌人发动天赋的追加攻击，此次触发不消耗【浮元】行动次数，该效果在2回合后可再次触发。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1222-major3.png"
+    }
+   ]
+  },
+  "1223": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "飞铙",
+     "text": "对指定敌方单体造成等同于貊泽50%/100%攻击力的雷属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1223-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "迅羽掠袭",
+     "text": "使指定敌方单体目标成为【猎物】，并对其造成等同于貊泽75%/150%攻击力的雷属性伤害，并获得9点充能。\n当场上没有可以战斗的其他角色时，貊泽无法使用战技，并解除敌人的【猎物】状态。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1223-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "锋入幽渺，影出凌厉",
+     "text": "对指定敌方单体造成等同于貊泽162%/270%攻击力的雷属性伤害，并对该目标发动天赋的追加攻击。若本次追加攻击施放前目标被消灭则对敌方随机单体发动追加攻击。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1223-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "伸天卑飞，折翅为芒",
+     "text": "场上存在【猎物】时，貊泽会进入离场状态。\n我方目标攻击【猎物】后，貊泽会额外造成1次等同于自身15%/30%攻击力的雷属性附加伤害，并消耗1点充能。每消耗3点充能，貊泽会对【猎物】发动1次追加攻击，造成等同于自身80%/160%攻击力的雷属性伤害，当充能为0时，解除目标【猎物】状态，并重置计入发动追加攻击所需的充能点数。天赋的追加攻击不会消耗充能。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1223-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "胁翼匿迹",
+     "text": "使用秘技后进入持续20秒的隐身状态。隐身状态下不会被敌人发现，貊泽在隐身状态下攻击敌人进入战斗时伤害提高30%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1223-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "墨毫绣衣",
+     "text": "施放天赋的追加攻击后，恢复1个战技点，该效果在1回合后可再次触发。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1223-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "手奋匕尺",
+     "text": "貊泽解除离场状态时，行动提前20%。每个波次开始时，貊泽行动提前30%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1223-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "不折镆干",
+     "text": "施放终结技造成伤害时，被视为发动了追加攻击。【猎物】受到的追加攻击伤害提高25%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1223-major3.png"
+    }
+   ]
+  },
+  "1224": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "荡涤妖邪琉璃剑",
+     "text": "对指定敌方单体造成等同于三月七50%/100%攻击力的虚数属性伤害，随后获得1点充能。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1224-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "师父，请喝茶！",
+     "text": "使除自身以外的我方指定单体成为【师父】，【师父】的速度提高6.0%/10.0%。仅战技最新的施放目标被视为三月七的【师父】。\n每当施放普攻或造成1段强化普攻的伤害时，若场上存在指定命途的【师父】，则触发对应效果：\n「智识」、「毁灭」、「巡猎」、「记忆」：额外造成等同于三月七10%/20%攻击力的基于【师父】属性的附加伤害。\n「同谐」、「虚无」、「存护」、「丰饶」：本次伤害的削韧值提高100%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1224-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "盖世女侠三月七",
+     "text": "对指定敌方单体造成等同于三月七144%/240%攻击力的虚数属性伤害。\n使下一次强化普攻的初始段数增加2段，额外造成伤害的固定概率提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1224-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "师父，我悟了！",
+     "text": "【师父】施放攻击或终结技后，三月七每次获得最多1点充能。\n充能大于等于7点时，三月七立即行动，造成的伤害提高40%/80%，普攻得到强化且无法施放战技。施放强化普攻后，消耗7点充能。充能上限10点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1224-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "一气化三餐",
+     "text": "若三月七在队伍中，每当队友施放1次秘技，下一次战斗开始时三月七获得1点充能，最多获得3点。\n使用秘技后，下一次战斗开始时三月七恢复30点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1224-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "惊鸿",
+     "text": "战斗开始时，三月七的行动提前25%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1224-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "玲珑",
+     "text": "三月七能够削减具有【师父】属性弱点的敌方目标的韧性。击破弱点时，触发虚数属性的弱点击破效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1224-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "斡波",
+     "text": "施放强化普攻后，使【师父】的暴击伤害提高60%，击破特攻提高36%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1224-major3.png"
+    }
+   ]
+  },
+  "1225": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "焕焕辰尾",
+     "text": "对指定敌方单体造成等同于忘归人50%/100%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1225-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "有道祥见，衔书摇风",
+     "text": "使指定我方单体获得【狐祈】，并使自身进入【炽灼】状态，持续3回合，忘归人每回合开始时持续回合数减1，且【狐祈】仅对忘归人战技最新的施放目标生效。\n持有【狐祈】的我方目标，击破特攻提高15%/30%，攻击没有对应属性弱点的敌人也能削减韧性，效果等同于原削韧值的50%，无法与其他无视弱点属性削韧效果叠加。\n处于【炽灼】状态时，忘归人普攻获得强化。持有【狐祈】的我方目标每次施放攻击时，忘归人有100%的基础概率使受到攻击的敌方目标防御力降低8%/18%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1225-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "阳极照世，离火满缀",
+     "text": "对敌方全体造成等同于忘归人100%/200%攻击力的火属性伤害，本次攻击无视弱点属性削减敌方全体的韧性，击破弱点时，触发火属性的弱点击破效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1225-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "善盈后福，德气流布",
+     "text": "忘归人在场时，敌方目标会被额外附上等同于自身韧性上限40%的【云火昭】，在初始韧性被削减至0时可被继续削减【云火昭】，【云火昭】被削减至0时会再次受到弱点击破伤害。\n忘归人在场时，我方攻击处于弱点击破状态的敌方目标后，会将本次攻击的削韧值转化为1次50%/100%的超击破伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1225-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "炤炤彻旷",
+     "text": "使用秘技后使一定区域内的敌人陷入10秒的晕眩状态，晕眩状态下敌人不会主动攻击我方目标。\n若主动攻击陷入晕眩状态的敌人，进入战斗后忘归人行动提前40%，并有100%的基础概率使敌方每个单体目标陷入与忘归人战技相同的防御力降低状态，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1225-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "青丘重光",
+     "text": "我方目标造成弱点击破后额外使敌方目标行动延后15%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1225-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "涂山玄设",
+     "text": "使自身击破特攻提高30%，施放首次战技后立即恢复1点战技点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1225-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "玑星太素",
+     "text": "当有敌方目标的弱点被击破时，使除自身以外的队友击破特攻提高6%，若忘归人的击破特攻大于等于220%，击破特攻提高的效果额外提高12%，持续2回合，该效果最多可叠加2层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1225-major3.png"
+    }
+   ]
+  },
+  "1301": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "开瓶费",
+     "text": "对指定敌方单体造成等同于加拉赫50%/100%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1301-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "罐装特调",
+     "text": "立即为指定我方单体回复200/1,600点生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1301-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "香槟仪礼",
+     "text": "使敌方全体陷入【酩酊】状态，持续2回合，同时对敌方全体造成等同于加拉赫75%/150%攻击力的火属性伤害，并将下一次普攻强化为【酒花奔涌】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1301-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "鏖战正酣",
+     "text": "【酩酊】使目标受到的击破伤害提高6.0%/12.0%。陷入【酩酊】状态的目标每次受到我方角色攻击后，会回复攻击者80/640点生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1301-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "亲启佳酿",
+     "text": "立即攻击敌人，进入战斗后使敌方全体陷入【酩酊】状态，持续2回合，并对敌方全体造成等同于加拉赫50%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1301-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "崭新配方",
+     "text": "使自身提供的治疗量提高，提高数值等同于击破特攻的50%，最多使提供的治疗量提高75%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1301-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "天然酵母",
+     "text": "施放终结技后，立刻使自己行动提前100%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1301-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "敬请干杯",
+     "text": "加拉赫施放【酒花奔涌】攻击陷入【酩酊】状态的目标时，使此次天赋提供的生命回复效果对我方队友也会生效。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1301-major3.png"
+    }
+   ]
+  },
+  "1302": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "芬芳一现",
+     "text": "对指定敌方单体造成等同于银枝50%/100%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1302-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "公正，此处盛放",
+     "text": "对敌方全体造成等同于银枝60%/120%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1302-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "驻于花庭，赐与尽美",
+     "text": "消耗90点能量，对敌方全体造成等同于银枝96%/160%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1302-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "崇高的客体",
+     "text": "施放普攻、战技、终结技时，每击中1个敌方目标，为银枝恢复3点能量并获得1层【升格】，使银枝暴击率提高1.0%/2.5%，该效果最多叠加10层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1302-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "纯粹高洁宣言",
+     "text": "使用秘技后使一定区域内的敌人陷入10秒的晕眩状态，晕眩状态下敌人不会主动攻击我方目标。\n若主动攻击陷入晕眩状态的敌人，进入战斗时，对敌方全体造成等同于银枝80%攻击力的物理属性伤害，并使银枝恢复15点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1302-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "虔诚",
+     "text": "回合开始时，立即获得1层【升格】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1302-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "慷慨",
+     "text": "在敌方目标进入战斗时，自身立即恢复2点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1302-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "勇气",
+     "text": "对当前生命值百分比小于等于50%的敌方目标造成的伤害提高15%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1302-major3.png"
+    }
+   ]
+  },
+  "1303": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "一针幽兰",
+     "text": "对指定敌方单体造成等同于阮•梅50%/100%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1303-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "慢捻抹复挑",
+     "text": "施放战技后阮•梅获得【弦外音】，持续3回合，阮•梅每回合开始时持续回合数减1。当阮•梅拥有【弦外音】时，我方全体伤害提高16.0%/32.0%，弱点击破效率提高50%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1303-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "摇花缎水，沾衣不摘",
+     "text": "阮•梅展开结界，持续2回合，自身每回合开始时结界持续回合数减1。\n处于结界中时我方全体全属性抗性穿透提高15.0%/25.0%，且攻击后会对敌方目标施加【残梅绽】。\n【残梅绽】会在敌方目标尝试从弱点击破状态恢复时触发，延长目标的弱点击破状态并使其行动延后，延后数值等同于阮•梅20%的击破特攻+10%，并对其造成等同于阮•梅30%/50%冰属性击破伤害的击破伤害。\n敌方目标从弱点击破状态恢复前不可被再次附加【残梅绽】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1303-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "分型的螺旋",
+     "text": "使除自身以外的队友速度提高8.0%/10.0%。我方全体击破敌方目标弱点时，阮•梅对其造成等同于自身60.0%/120.0%冰属性击破伤害的击破伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1303-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "拭琴抚罗袂",
+     "text": "使用秘技后，获得【拭琴抚罗袂】，使下一次战斗开始时自动触发1次战技，此次触发不消耗战技点。\n在模拟宇宙、差分宇宙中，当阮•梅拥有【拭琴抚罗袂】时，我方主动攻击敌人时总会视为利用弱点进入战斗，且本次攻击可以无视弱点属性削减敌方全体的韧性。击破弱点时，触发攻击者自身属性的弱点击破效果。每拥有1个祝福，本次攻击的削韧值额外提高100%，且击破敌方目标弱点后对其额外造成等同于阮•梅100%冰属性击破伤害的击破伤害，最多计入20个祝福。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1303-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "物体呼吸中",
+     "text": "我方全体击破特攻提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1303-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "日消遐思长",
+     "text": "阮•梅的回合开始时，自身恢复5点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1303-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "落烛照水燃",
+     "text": "战斗中阮•梅的击破特攻大于120%时，每超过10%，则战技使我方全体伤害提高的效果额外提高6%，最高不超过36%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1303-major3.png"
+    }
+   ]
+  },
+  "1304": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "直观投注",
+     "text": "对指定敌方单体造成等同于砂金50%/100%防御力的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1304-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "繁荣基石",
+     "text": "为我方全体提供能够抵消等同于砂金16.0%/24.0%防御力+80/320伤害的护盾【坚垣筹码】，持续3回合。重复获得【坚垣筹码】时，护盾量可以叠加，最高不超过当前战技提供的护盾量的200%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1304-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "轮盘勋爵",
+     "text": "随机获得1到7点【盲注】，随后使指定敌方单体陷入【惊惶】状态，持续3回合，并对指定敌方单体造成等同于砂金162%/270%防御力的虚数属性伤害。我方目标击中【惊惶】状态下的敌方目标时，造成的暴击伤害提高9.0%/15.0%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1304-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "枪口以右",
+     "text": "持有【坚垣筹码】的我方单体效果抵抗提高25.0%/50.0%，并在受到攻击后，使砂金获得1点【盲注】，砂金持有【坚垣筹码】时能抵抗控制类负面状态，该效果在2回合后可再次触发，并在受到攻击后额外获得1点【盲注】。【盲注】达到7点后，砂金消耗7点充能发动7段追加攻击，每段攻击对随机敌方单体造成等同于砂金12%/25%防御力的虚数属性伤害，【盲注】上限10点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1304-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "红黑之间",
+     "text": "使用秘技后获得以下1种效果：\n一定概率获得防御力提高24%；\n大概率获得防御力提高36%；\n小概率获得防御力提高60%。\n重复使用时保留数值最高的效果。\n下一次战斗开始时，使我方全体提高对应数值的防御力，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1304-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "杠杆",
+     "text": "若砂金的防御力高于1,600点，每超过100点防御力可使自身暴击率提高2%，最多提高48%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1304-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "热手",
+     "text": "战斗开始时，为我方全体提供护盾【坚垣筹码】，护盾量等同于战技提供的护盾量的100%，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1304-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "宾果！",
+     "text": "持有【坚垣筹码】的队友发动追加攻击后，为砂金积攒1点【盲注】，该效果最多触发3次，当砂金回合开始时，重置该效果触发次数。砂金在发动天赋的追加攻击后，为我方全体提供能够抵消等同于砂金7%防御力+96伤害的【坚垣筹码】，并为护盾值最低的我方目标额外提供能够抵消等同于砂金7%防御力+96伤害的【坚垣筹码】，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1304-major3.png"
+    }
+   ]
+  },
+  "1305": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "知识就是力量",
+     "text": "对指定敌方单体造成等同于真理医生50%/100%攻击力的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1305-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "精神助产术",
+     "text": "对指定敌方单体造成等同于真理医生75%/150%攻击力的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1305-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "三段悖论",
+     "text": "对指定敌方单体造成等同于真理医生144%/240%攻击力的虚数属性伤害，并附上【智者的短见】。真理医生的队友攻击持有【智者的短见】的目标时，真理医生对该目标发动1次天赋的追加攻击。\n【智者的短见】效果最多触发2次且仅对真理医生终结技最新施放的目标生效。施放终结技后重置该效果触发次数。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1305-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "我思故我在",
+     "text": "施放战技时，有40%的固定概率对该目标发动1次追加攻击，造成等同于真理医生135%/270%攻击力的虚数属性伤害。目标每有1个负面效果，追加攻击发动的固定概率提高20%。若追加攻击施放前目标被消灭则对敌方随机单体发动追加攻击。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1305-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "偶像塑造",
+     "text": "使用秘技后，制造一个特殊领域嘲讽附近敌人，持续10秒。与处于特殊领域内的敌人进入战斗后，有100%基础概率使敌方每个单体目标速度降低15%，持续2回合。我方制造的领域效果最多存在1个。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1305-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "归纳",
+     "text": "施放战技时，目标每有1个负面效果，真理医生暴击率提高2.5%、暴击伤害提高5%，该效果最多叠加6层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1305-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "演绎",
+     "text": "施放战技攻击敌方目标后，有100%的基础概率使受到攻击的敌方目标效果抵抗降低10%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1305-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "推理",
+     "text": "造成伤害时，若目标负面状态大于等于3个，目标每有1个负面效果，真理医生对其造成的伤害提高10%，最多提高50%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1305-major3.png"
+    }
+   ]
+  },
+  "1306": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "独角戏",
+     "text": "对指定敌方单体造成等同于花火50%/100%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1306-basic.png",
+     "enhancedText": "对指定敌方单体造成等同于花火50%/100%攻击力的量子属性伤害。"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "梦游鱼",
+     "text": "使指定我方单体的暴击伤害提高，提高数值等同于花火12.0%/24.0%暴击伤害+27.0%/45.0%，持续1回合，并使该目标行动提前50%。\n当花火对自身施放该技能时，无法触发行动提前效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1306-skill.png",
+     "enhancedText": "使指定我方单体的暴击伤害提高，提高数值等同于花火12.0%/24.0%暴击伤害+27.0%/45.0%，持续2回合，并使该目标行动提前50%。\n当花火对自身施放该技能时，无法触发行动提前效果。"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "一人千役",
+     "text": "为我方恢复4个战技点，并使我方全体获得【谜诡】。持有【谜诡】的我方目标触发花火天赋造成的伤害提高效果每层额外提高6.0%/10.0%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1306-ultimate.png",
+     "enhancedText": "为我方恢复6个战技点，若恢复时战技点溢出，则记录溢出的战技点数，最多记录10点。我方角色回合结束后若战技点小于上限，花火消耗记录值为我方恢复战技点，直至恢复至上限。随后使我方全体获得【谜诡】。持有【谜诡】的我方目标触发花火天赋造成的敌方受到伤害提高效果每层额外提高3.60%/6.00%，持续3回合。"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "叙述性诡计",
+     "text": "花火在场时，战技点上限额外增加2点。当我方目标每消耗1点战技点，则使我方全体造成的伤害提高3.0%/6.0%，该效果持续2回合，最多可叠加3层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1306-talent.png",
+     "enhancedText": "花火在场时，战技点上限额外增加2点。当我方目标每消耗1点战技点，花火获得1层【幻相】，每层【幻相】使敌方全体受到的伤害提高2.0%/4.0%，该效果持续2回合，最多可叠加3层。"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "不可靠叙事者",
+     "text": "使用秘技后，我方全体进入持续20秒的【迷误】状态。【迷误】状态下不会被敌人发现。【迷误】状态期间进入战斗时为我方恢复3个战技点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1306-secret.png",
+     "enhancedText": "使用秘技后，我方全体进入持续20秒的【迷误】状态。【迷误】状态下不会被敌人发现。【迷误】状态期间进入战斗时为我方恢复3个战技点，并使花火恢复20点能量。"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "岁时记",
+     "text": "施放普攻时额外恢复10点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1306-major1.png",
+     "enhancedText": "施放普攻时额外恢复10点能量。持有战技的暴击伤害提高效果的我方角色在消耗战技点时，花火额外恢复1点能量。"
+    },
+    {
+     "key": "major2",
+     "name": "人造花",
+     "text": "战技提供的暴击伤害提高效果会延长到目标下一个回合开始。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1306-major2.png",
+     "enhancedText": "若我方角色单回合内消耗的战技点大于等于3，则花火下一次施放战技时不会消耗战技点。"
+    },
+    {
+     "key": "major3",
+     "name": "夜想曲",
+     "text": "我方全体的攻击力提高15%。当我方队伍中存在1名/2名/3名量子属性的角色时，我方量子属性的角色的攻击力额外提高5%/15%/30%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1306-major3.png",
+     "enhancedText": "我方全体的攻击力提高45%。我方角色持有战技的暴击伤害提高效果时，全属性抗性穿透提高10%。"
+    }
+   ]
+  },
+  "1307": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "洞见，缄默的黎明",
+     "text": "对指定敌方单体造成等同于黑天鹅30%/60%攻击力的风属性伤害，有50%/65%的基础概率使目标陷入1层【奥迹】，且攻击陷入风化、裂伤、灼烧、触电状态的目标后，分别各有50%/65%的基础概率额外使目标陷入1层【奥迹】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1307-basic.png",
+     "enhancedText": "对指定敌方单体造成等同于黑天鹅50%/100%攻击力的风属性伤害。"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "失坠，伪神的黄昏",
+     "text": "对指定敌方单体及其相邻目标造成等同于黑天鹅45%/90%攻击力的风属性伤害，同时有100%的基础概率使目标与相邻目标陷入1层【奥迹】，此外有100%的基础概率使目标与相邻目标防御力降低14.8%/20.8%，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1307-skill.png",
+     "enhancedText": "对指定敌方单体及其相邻目标造成等同于黑天鹅45%/90%攻击力的风属性伤害，同时有100%的基础概率使目标与相邻目标防御力降低14.8%/20.8%，持续3回合。"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "沉醉于彼界的臂湾",
+     "text": "使敌方全体陷入【揭露】状态，持续2回合。\n【揭露】状态下，敌方目标自身回合内受到的伤害提高15%/25%，且当敌方目标处于【奥迹】状态时，也会被视为同时陷入了风化、裂伤、灼烧、触电状态，并且【奥迹】每回合开始造成伤害后不会重置层数。【奥迹】不会重置层数的效果在【揭露】状态持续时间内最多触发1次，再次陷入【揭露】状态会刷新触发次数。\n对敌方全体造成等同于黑天鹅72%/120%攻击力的风属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1307-ultimate.png",
+     "enhancedText": "使敌方全体陷入【揭露】状态，持续2回合。随后对敌方全体造成等同于黑天鹅72%/120%攻击力的风属性伤害。\n【揭露】状态下，敌方目标受到的伤害提高15%/25%。每陷入1层【奥迹】时，有50%的固定概率使本次叠加层数额外提高1层，并且【奥迹】回合开始造成伤害后层数不会减半。"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "无端命运的机杼",
+     "text": "敌方目标每回合开始时每受到1次持续伤害，有50%/65%的基础概率陷入1层【奥迹】。\n【奥迹】状态下，敌方目标每回合开始时受到等同于黑天鹅96%/240%攻击力的风属性持续伤害，每层【奥迹】使此伤害倍率提高4.8%/12.0%，随后重置为1层。【奥迹】最多叠加50层。\n仅在敌方目标回合开始【奥迹】造成伤害时，黑天鹅根据目标陷入的【奥迹】层数触发额外效果：\n大于等于3层：对相邻目标造成等同于黑天鹅72%/180%攻击力的风属性持续伤害，并且有50%/65%的基础概率使相邻目标陷入1层【奥迹】。\n大于等于7层：使本次造成的持续伤害无视该目标及其相邻目标20%的防御力。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1307-talent.png",
+     "enhancedText": "敌方目标每受到1次持续伤害，有50%/65%的基础概率陷入1层【奥迹】。\n敌方目标处于【奥迹】状态时，也会被视为同时陷入了风化、裂伤、灼烧、触电状态，每回合开始时受到等同于黑天鹅96%/240%攻击力的风属性持续伤害，随后层数减半。每层【奥迹】使此伤害倍率提高4.8%/12.0%。【奥迹】可以叠加50层，层数达到上限后可继续叠加，产生伤害后移除超出上限的层数。\n【奥迹】造成的伤害无视目标20%的防御力。仅在敌方目标回合开始【奥迹】造成伤害时，相邻目标额外受到1次等同于黑天鹅72%/180%攻击力的风属性持续伤害。"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "取此真相，弃舍表征",
+     "text": "使用秘技后，下一次战斗开始时有150%的基础概率使敌方每个单体目标陷入1层【奥迹】。使其中每个成功陷入【奥迹】的目标再次陷入1层【奥迹】，重复此效果直到未能成功使该目标陷入【奥迹】。每次使目标陷入【奥迹】的基础概率等同于上一次成功使该目标陷入【奥迹】时的基础概率的50%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1307-secret.png",
+     "enhancedText": "使用秘技后，下一次战斗开始时有150%的基础概率使敌方每个单体目标陷入1层【奥迹】。使其中每个成功陷入【奥迹】的目标再次陷入1层【奥迹】，重复此效果直到未能成功使该目标陷入【奥迹】。每次使目标陷入【奥迹】的基础概率等同于上一次成功使该目标陷入【奥迹】时的基础概率的50%。"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "脏中躁动",
+     "text": "施放战技攻击陷入风化、裂伤、灼烧、触电状态的指定敌方单体后，分别各有65%的基础概率额外使目标陷入1层【奥迹】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1307-major1.png",
+     "enhancedText": "敌方目标受到黑天鹅攻击后，有65%的基础概率陷入5层【奥迹】。"
+    },
+    {
+     "key": "major2",
+     "name": "杯底端倪",
+     "text": "在敌方目标进入战斗时，有65%的基础概率陷入1层【奥迹】。\n敌方目标在我方单次攻击内每受到1次持续伤害，有65%的基础概率陷入1层【奥迹】，单次攻击内最多陷入3层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1307-major2.png",
+     "enhancedText": "敌方目标进入战斗时，有65%的基础概率陷入1层【奥迹】，并且有100%的基础概率陷入战技的防御力降低效果，持续3回合。\n施放普攻、终结技的攻击后，也会有100%的基础概率使受到攻击的敌方目标陷入战技的防御力降低效果，持续3回合。"
+    },
+    {
+     "key": "major3",
+     "name": "烛影朕兆",
+     "text": "使自身造成的伤害提高，提高数值等同于效果命中的60%，最多使造成的伤害提高72%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1307-major3.png",
+     "enhancedText": "使我方全体造成的伤害提高，提高数值等同于黑天鹅效果命中的60%，最多使造成的伤害提高72%。"
+    }
+   ]
+  },
+  "1308": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "三途枯榷",
+     "text": "对指定敌方单体造成等同于黄泉50%/100%攻击力的雷属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1308-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "八雷飞渡",
+     "text": "获得1点【残梦】，为指定敌方单体附上1层【集真赤】，对其造成等同于黄泉80%/160%攻击力的雷属性伤害，同时对其相邻目标造成等同于黄泉30%/60%攻击力的雷属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1308-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "残梦尽染，一刀缭断",
+     "text": "依次发动3次【啼泽雨斩】和1次【黄泉返渡】，对指定敌方单体最多造成等同于黄泉223%/372%攻击力的雷属性伤害，对其他目标最多造成等同于黄泉180%/300%攻击力的雷属性伤害。\n【啼泽雨斩】：对指定敌方单体造成等同于黄泉攻击力14.4%/24.0%的雷属性伤害，并消去目标最多3层【集真赤】。消去【集真赤】时，立即对敌方全体造成等同于黄泉9.0%/15.0%攻击力的雷属性伤害，每消去1层【集真赤】本次伤害倍率额外提高，最多提高至36.0%/60.0%。\n【黄泉返渡】：对敌方全体造成等同于黄泉72%/120%攻击力的雷属性伤害并移除所有【集真赤】。\n终结技期间无法为敌方附上【集真赤】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1308-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "红叶时雨，万倾一空",
+     "text": "【残梦】达到9点时可激活终结技。终结技期间可无视弱点属性削减敌方韧性，并使敌方全体全属性抗性降低10%/20%，持续至终结技结束。\n任意单位施放技能期间使敌方目标陷入负面效果，黄泉获得1点【残梦】并为目标附上1层【集真赤】，若使多个目标陷入负面效果，则为其中【集真赤】最多的敌方目标附上1层【集真赤】。该效果每次施放技能最多触发1次。\n黄泉在场时，敌方目标离场或被任意单位消灭后，其持有的【集真赤】会转移至全场【集真赤】最多的敌方目标。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1308-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "四相断我",
+     "text": "立即攻击敌人，每个波次开始时获得【四相断我】，对敌方全体造成等同于黄泉200%攻击力的雷属性伤害，且无视弱点属性削减敌方全体的韧性，击破弱点时，触发雷属性的弱点击破效果。\n【四相断我】：施放终结技后黄泉获得1点【残梦】，并为敌方随机单体附上1层【集真赤】。\n若攻击普通敌人则立即将其消灭，不会进入战斗。未击中敌人时不消耗秘技点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1308-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "赤鬼",
+     "text": "战斗开始时，立即获得5点【残梦】，并为随机1名敌方附上5层【集真赤】。当【残梦】达到上限时，每溢出1点【残梦】获得1层【四相断我】，使【四相断我】最多可以叠加至3层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1308-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "奈落",
+     "text": "我方队伍中存在1名/2名除黄泉之外的「虚无」命途角色时，使黄泉普攻、战技、终结技造成的伤害为原伤害的115%/160%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1308-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "雷心",
+     "text": "终结技的【啼泽雨斩】击中持有【集真赤】的敌方目标时，使黄泉造成的伤害提高30%，该效果最多叠加3层，持续3回合，并在发动【黄泉返渡】时额外造成6次伤害，每次伤害对敌方随机单体造成等同于黄泉25%攻击力的雷属性伤害，该伤害视为终结技伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1308-major3.png"
+    }
+   ]
+  },
+  "1309": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "扑翼白声",
+     "text": "对指定敌方单体造成等同于知更鸟50%/100%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1309-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "翎之咏叹调",
+     "text": "使我方全体造成的伤害提高25%/50%，持续3回合，知更鸟每回合开始时持续回合数减1。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1309-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "千音迭奏，群星赋格",
+     "text": "知更鸟进入【协奏】状态，使除自身以外的队友立即行动。\n处于【协奏】状态时，我方全体攻击力提高，提高数值等同于知更鸟攻击力的15.2%/22.8%+50/200点，且我方目标每次施放攻击后，知更鸟会额外造成1次等同于其自身72%/120%攻击力的物理属性附加伤害，该伤害暴击率固定为100%，暴击伤害固定为150%。\n处于【协奏】状态时，知更鸟免疫控制类负面状态，【协奏】状态结束前不会进入自己的回合且无法行动。\n行动序列上出现【协奏】倒计时，倒计时回合开始时知更鸟退出【协奏】状态并立即行动，倒计时固定拥有90点速度。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1309-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "调性合颂",
+     "text": "使我方全体暴击伤害提高5.0%/20.0%，且我方目标攻击敌方目标后，知更鸟额外为自身恢复2点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1309-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "酣醉序曲",
+     "text": "施放秘技后，在自身周围展开持续15秒的特殊领域，处于领域内的敌人不会对知更鸟发动攻击，且在领域展开期间跟随知更鸟。领域展开期间进入战斗后，每个波次开始时知更鸟恢复5点能量。我方制造的领域效果最多存在1个。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1309-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "华彩花腔",
+     "text": "战斗开始时，自身行动提前25%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1309-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "即兴装饰",
+     "text": "处于【协奏】状态时，我方全体发动追加攻击造成的暴击伤害提高25%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1309-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "模进乐段",
+     "text": "施放战技时额外恢复5点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1309-major3.png"
+    }
+   ]
+  },
+  "1310": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "指令-闪燃推进",
+     "text": "对指定敌方单体造成等同于装甲「萨姆」50%/100%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1310-basic.png",
+     "enhancedText": "对指定敌方单体造成等同于装甲「萨姆」50%/100%攻击力的火属性伤害。\n【强化普攻 · 火萤Ⅳ型-底火斩击】\n回复等同于自身20%生命上限的生命值。对指定敌方单体造成等同于装甲「萨姆」100%/200%攻击力的火属性伤害。"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "指令-天火轰击",
+     "text": "消耗等同于自身生命上限40%的生命值固定恢复等同于自身50%/60%能量上限的能量，对指定敌方单体造成等同于装甲「萨姆」100%/200%攻击力的火属性伤害。若当前生命值不足，施放战技时装甲「萨姆」的当前生命值降至1点。使自身下一次行动提前25%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1310-skill.png",
+     "enhancedText": "消耗等同于自身生命上限40%的生命值固定恢复等同于自身50%/60%能量上限的能量，对指定敌方单体造成等同于装甲「萨姆」100%/200%攻击力的火属性伤害。若当前生命值不足，施放战技时装甲「萨姆」的当前生命值降至1点。使自身下一次行动提前25%。\n【强化战技 · 火萤Ⅳ型-死星过载】\n回复等同于自身25%生命上限的生命值。为指定敌方单体及其相邻目标添加火属性弱点，持续2回合。对该目标造成等同于装甲「萨姆」（0.2*击破特攻+100.0%/200.0%）攻击力的火属性伤害。同时对其相邻目标造成等同于装甲「萨姆」（0.1*击破特攻+50.0%/100.0%）攻击力的火属性伤害。最多计算360%击破特攻。"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "火萤Ⅳ型-完全燃烧",
+     "text": "进入「完全燃烧」状态，自身行动提前100%并获得强化普攻和强化战技。「完全燃烧」状态下速度提高30/60点，且施放强化普攻、强化战技时自身弱点击破效率提高50%、使敌方目标受到装甲「萨姆」造成的击破伤害提高10.0%/20.0%，持续至本次攻击结束。\n行动序列上出现「完全燃烧」倒计时，倒计时回合开始时装甲「萨姆」解除「完全燃烧」状态，倒计时固定拥有70速度。\n「完全燃烧」状态下装甲「萨姆」无法施放终结技。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1310-ultimate.png",
+     "enhancedText": "进入「完全燃烧」状态，自身行动提前100%并获得强化普攻和强化战技。「完全燃烧」状态下速度提高30/60点，且施放强化普攻、强化战技时自身弱点击破效率提高50%、使敌方目标受到装甲「萨姆」造成的击破伤害提高10.0%/20.0%，持续至本次攻击结束。\n行动序列上出现「完全燃烧」倒计时，倒计时回合开始时装甲「萨姆」解除「完全燃烧」状态，倒计时固定拥有70速度。\n「完全燃烧」状态下装甲「萨姆」无法施放终结技。"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "茧式源火中枢",
+     "text": "生命值越低受到的伤害越低，生命值小于等于20%时减伤效果达到最大值，最多降低20%/40%。「完全燃烧」状态下减伤效果维持最大值，效果抵抗提高10%/30%。\n战斗开始时若能量不足50%则使其恢复至50%。当能量恢复至上限时解除自身所有负面效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1310-talent.png",
+     "enhancedText": "生命值越低受到的伤害越低，生命值小于等于20%时减伤效果达到最大值，最多降低20%/40%。「完全燃烧」状态下减伤效果维持最大值，效果抵抗提高10%/30%。\n战斗开始时若能量不足50%则使其恢复至50%。当能量恢复至上限时解除自身所有负面效果。"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "Δ指令-焦土陨击",
+     "text": "跳跃至空中并进行自由移动，持续5秒，此时施放下落攻击可以提前结束持续时间。持续时间结束后，下落并立即攻击一定范围内的所有敌人，每个波次开始时为敌方全体添加火属性弱点，持续2回合，此后对敌方全体造成等同于装甲「萨姆」200%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1310-secret.png",
+     "enhancedText": "跳跃至空中并进行自由移动，持续5秒，此时施放下落攻击可以提前结束持续时间。持续时间结束后，下落并立即攻击一定范围内的所有敌人，每个波次开始时为敌方全体添加火属性弱点，持续2回合，此后对敌方全体造成等同于装甲「萨姆」200%攻击力的火属性伤害。"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "α模组-偏时迸发",
+     "text": "「完全燃烧」状态下，攻击没有火属性弱点的敌人也能削减韧性，效果等同于原技能削韧值的55%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1310-major1.png",
+     "enhancedText": "「完全燃烧」状态下，装甲「萨姆」的击破特攻提高25%，施放强化普攻、强化战技使目标陷入弱点击破状态时，「完全燃烧」倒计时行动延后10%，该效果在每次「完全燃烧」状态期间最多触发3次。"
+    },
+    {
+     "key": "major2",
+     "name": "β模组-自限装甲",
+     "text": "「完全燃烧」状态下，当装甲「萨姆」的击破特攻大于等于200%/360%时，攻击处于弱点击破状态下的敌方目标后，会将本次攻击的削韧值转化为1次35%/50%的超击破伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1310-major2.png",
+     "enhancedText": "「完全燃烧」状态下，当装甲「萨姆」的击破特攻大于等于150%/300%时，攻击处于弱点击破状态下的敌方目标后，会将本次攻击的削韧值转化为1次100%/150%的超击破伤害。"
+    },
+    {
+     "key": "major3",
+     "name": "γ模组-过载核心",
+     "text": "若装甲「萨姆」的攻击力高于1,800点，每超过10点攻击力可使自身击破特攻提高0.8%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1310-major3.png",
+     "enhancedText": "若装甲「萨姆」的攻击力高于1800点，每超过10点攻击力可使自身击破特攻提高0.8%。"
+    }
+   ]
+  },
+  "1312": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "请…请让一下！",
+     "text": "对指定敌方单体造成等同于米沙50%/100%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1312-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "客…客房服务！",
+     "text": "增加1段米沙下一次终结技的攻击段数。对指定敌方单体造成等同于米沙100%/200%攻击力的冰属性伤害，并对其相邻目标造成等同于米沙40%/80%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1312-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "要…要迟到了！",
+     "text": "初始拥有3段攻击段数。首先施放1段攻击对指定敌方单体造成等同于米沙36%/60%攻击力的冰属性伤害，其余每段攻击对敌方随机单体造成等同于米沙36%/60%攻击力的冰属性伤害。每段攻击前有12.0%/20.0%的基础概率使目标陷入冻结状态，持续1回合。\n冻结状态下，敌方目标不能行动，同时每回合开始时受到等同于米沙18%/30%攻击力的冰属性附加伤害。\n终结技最多累计10段攻击段数，施放终结技后攻击段数恢复至初始状态。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1312-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "擒纵机构",
+     "text": "我方全体每消耗1个战技点，增加1段米沙下一次终结技的攻击段数，同时米沙恢复1.0/2.0点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1312-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "停一停吧，你真美丽！",
+     "text": "使用秘技后，制造1片持续15秒的特殊领域。处于特殊领域内的敌人陷入【梦境监牢】状态。【梦境监牢】状态下的敌人会停止所有行动。与处于【梦境监牢】状态下的敌人进入战斗后，增加2段米沙下一次终结技的攻击段数。我方制造的领域效果最多存在1个。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1312-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "释放",
+     "text": "终结技首段攻击前，使目标陷入冻结状态的基础概率提高80%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1312-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "锁接",
+     "text": "施放终结技时，效果命中提高60%，持续至本次终结技行动结束。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1312-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "传冲",
+     "text": "对陷入冻结状态的敌方目标造成伤害时，暴击伤害提升30%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1312-major3.png"
+    }
+   ]
+  },
+  "1313": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "闪烁的劝诫",
+     "text": "对指定敌方单体造成等同于星期日50%/100%攻击力的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1313-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "纸与仪典的恩赐",
+     "text": "使指定我方单体角色及其召唤物立即行动，并使其造成的伤害提高15%/30%，若目标拥有召唤物，则造成的伤害提高效果额外提高25%/50%，持续2回合。\n对【蒙福者】施放战技后恢复1个战技点。\n当星期日对「同谐」命途的角色施放该技能时，无法触发立即行动效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1313-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "轻与伤痕的赞颂",
+     "text": "为指定我方单体角色恢复等同于20.0%能量上限的能量，并使目标及其召唤物成为【蒙福者】，【蒙福者】的暴击伤害提高，提高数值等同于星期日12.0%/30.0%暴击伤害+8.0%/12.0%。\n星期日自身每回合开始时【蒙福者】状态持续回合减1，共持续3回合。且仅对除星期日自身外终结技最新的施放目标生效。当星期日陷入无法战斗状态时，【蒙福者】效果也会被解除。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1313-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "倾诉之肉身",
+     "text": "施放战技时，使目标的暴击率提高10.0%/20.0%，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1313-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "荣光之秘",
+     "text": "使用秘技后，下一次战斗星期日首次对我方目标施放技能时，使目标造成的伤害提高50%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1313-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "主日渴慕",
+     "text": "施放终结技时，若为目标恢复的能量不足40点，恢复的能量提高至40点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1313-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "崇高拂尘",
+     "text": "战斗开始时，星期日恢复25点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1313-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "掌中安港",
+     "text": "施放战技时，解除目标的1个负面效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1313-major3.png"
+    }
+   ]
+  },
+  "1314": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "挞楚抽薪",
+     "text": "对指定敌方单体造成等同于翡翠45%/90%攻击力的量子属性伤害，同时对其相邻目标造成等同于翡翠15%/30%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1314-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "恣肆吞併的担保",
+     "text": "指定我方单体成为【收债人】，使其速度提高30点，持续3回合。\n【收债人】施放攻击后，对每个击中的敌方目标造成1次等同于翡翠15%/25%攻击力的量子属性附加伤害，并消耗【收债人】生命上限2%的生命值，若当前生命值不足，当前生命值降至1点。\n若翡翠成为【收债人】时，无法获得速度提高效果且攻击后不消耗生命值。\n当场上存在【收债人】时，翡翠无法施放战技，翡翠每回开始时【收债人】状态持续回合数减1。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1314-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "堕此欲渊，立此狱契",
+     "text": "对敌方全体造成等同于翡翠120%/240%攻击力的量子属性伤害。同时使翡翠天赋的追加攻击获得强化，追加攻击造成的伤害倍率提高40%/80%。强化效果可生效2次。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1314-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "剔烁之牙",
+     "text": "翡翠或成为【收债人】的目标施放攻击后，每击中1名敌方目标均可获得1点充能。当充能到达8点后，消耗8点充能，发动1次追加攻击，对敌方全体目标造成等同于翡翠60%/120%攻击力的量子属性伤害，本次追加攻击无法获得充能。\n翡翠发动天赋的追加攻击时立即获得5层【当品】，每层【当品】使暴击伤害提高1.2%/2.4%，最多叠加50层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1314-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "猎手的视界",
+     "text": "使用秘技后使一定区域内的敌人陷入10秒【盲从】。【盲从】状态下敌人不会主动攻击我方目标。主动攻击陷入【盲从】的敌人进入战斗时，使所有处于【盲从】状态的敌人同时进入战斗。进入战斗后对敌方全体造成等同于翡翠50%攻击力的量子属性伤害，立即获得15层【当品】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1314-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "逆回购",
+     "text": "在敌方目标进入战斗时，翡翠获得1层【当品】。处于【收债人】状态的角色回合开始时，额外获得3层【当品】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1314-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "折牙票",
+     "text": "战斗开始时，翡翠的行动提前50%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1314-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "绝当品",
+     "text": "天赋中每层【当品】额外使翡翠的攻击力提高0.5%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1314-major3.png"
+    }
+   ]
+  },
+  "1315": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "蹄铁裂颅",
+     "text": "对指定敌方单体造成等同于波提欧50%/100%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1315-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "炽砾舞者的探戈",
+     "text": "使指定敌方单体及自身进入【绝命对峙】状态，波提欧普攻获得强化且无法施放战技，持续2回合，波提欧每回合开始时持续回合数减1。\n处于【绝命对峙】的敌方目标陷入嘲讽状态。该目标/波提欧受到对方攻击时，受到的伤害提高15%/30%/15%。\n该目标被消灭或弱点被击破后，波提欧均可获得1层【优势口袋】，随后解除【绝命对峙】。\n该战技无法恢复能量。施放该战技后，本回合不会结束。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1315-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "尘魔舞者的日落秀",
+     "text": "为指定敌方单体添加物理弱点，持续2回合。\n对该目标造成等同于波提欧240%/400%攻击力的物理属性伤害，并使其行动延后30%/40%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1315-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "轮中五豆",
+     "text": "每层【优势口袋】使强化普攻的削韧值提高50%，最多叠加3层。\n施放强化普攻期间，若目标处于弱点击破状态，基于【优势口袋】层数，对目标造成等同于波提欧35%/70%/60%/120%/85%/170%物理属性击破伤害的击破伤害，该伤害计入的韧性上限不超过普攻【蹄铁裂颅】基础削韧值的16倍。\n战斗胜利后，波提欧能够将【优势口袋】保留至下一次战斗中。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1315-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "三乘九的微笑",
+     "text": "使用秘技后，下一次战斗首次施放战技时，为目标添加与终结技相同的物理弱点，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1315-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "幽灵装填",
+     "text": "使自身暴击率/暴击伤害提高，提高数值等同于击破特攻的10%/50%，最多使暴击率/暴击伤害提高30%/150%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1315-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "蛇之上行",
+     "text": "波提欧处于【绝命对峙】时，受到未处于【绝命对峙】目标的伤害降低30%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1315-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "抵近射击",
+     "text": "处于【绝命对峙】并获得【优势口袋】时，恢复10点能量。该效果在获得溢出的【优势口袋】时也会触发。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1315-major3.png"
+    }
+   ]
+  },
+  "1317": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "忍术•七转八起",
+     "text": "对指定敌方单体造成等同于乱破50%/100%攻击力的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1317-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "忍切•初志贯彻",
+     "text": "对敌方全体造成等同于乱破60%/120%攻击力的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1317-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "忍道•极•爱死天流",
+     "text": "进入【结印】状态，立即获得1个额外回合并获得3点【彩墨】，同时弱点击破效率提高50%，击破特攻提高10%/30%。\n【结印】状态下普攻获得强化且无法施放战技和终结技，施放强化普攻后会消耗1点【彩墨】，耗尽时退出【结印】状态。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1317-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "忍•科学•堪忍袋",
+     "text": "每当敌方目标的弱点被击破时，乱破获得1点充能，最多拥有10点充能。乱破下一次发动【忍具•降魔花弁】的第3段攻击时，额外对敌方全体造成等同于乱破30%/60%虚数属性击破伤害的击破伤害，该伤害可无视弱点属性削减2点韧性，并消耗所有充能，每点充能使本次击破伤害倍率提高25%/50%，并使无视弱点属性的削韧值提高1点。\n击破弱点时，触发虚数属性的弱点击破效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1317-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "忍步•血义理",
+     "text": "使用秘技后进入持续20秒的【涂鸦】状态。【涂鸦】状态下会快速向前移动一段距离并攻击接触到的敌人，在快速移动的过程中可抵挡敌人的所有攻击。【涂鸦】状态下施放攻击可以提前结束持续时间，主动攻击敌人进入战斗后，对每个敌方目标造成30点无视弱点属性的削韧，以及等同于乱破200%虚数属性击破伤害的击破伤害，并对其相邻目标造成等同于乱破180%虚数属性击破伤害的击破伤害，同时使自身获得10点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1317-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "忍法帖•魔天",
+     "text": "精英级别及以上的敌方目标的弱点被击破时，乱破额外获得1点充能，并恢复10点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1317-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "忍法帖•海鸣",
+     "text": "【结印】状态期间，乱破施放强化普攻对处于弱点击破状态下的敌方目标造成伤害后，会将本次伤害的削韧值转化为1次60%的超击破伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1317-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "忍法帖•枯叶",
+     "text": "敌方目标的弱点被击破时，受到的击破伤害提高2%，若乱破当前攻击力高于2,400点，每超过100点攻击力可使该数值额外提高1%，最多额外提高8%。效果持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1317-major3.png"
+    }
+   ]
+  },
+  "1321": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "拨弄…记忆绽开裂隙",
+     "text": "对指定敌方单体造成等同于大丽花50%/100%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1321-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "舔舐…背叛伸出火舌",
+     "text": "开启结界，持续3回合，大丽花回合开始时持续回合数减1。随后对指定敌方单体及其相邻目标造成等同于大丽花80%/160%攻击力的火属性伤害。\n结界持续期间，我方全体的弱点击破效率提高50%，敌方目标未处于弱点击破状态时承受的削韧值也能够转化为超击破伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1321-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "沉溺…飞灰邀入墓床",
+     "text": "使敌方全体陷入【败谢】状态，持续4回合。随后造成等同于大丽花180%/300%攻击力的火属性伤害，由敌方全体均分。\n【败谢】状态下，敌方目标防御力降低8%/18%，并且会被添加所有【共舞者】属性的弱点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1321-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "谁在害怕康士坦丝？",
+     "text": "进入战斗时，大丽花恢复35点能量，并使自身和另一位开战的队友共同成为【共舞者】。每当场上不存在另一位【共舞者】时，使自身和击破特攻最高的队友共同成为【共舞者】。【共舞者】攻击处于弱点击破状态的敌方目标后，会将本次攻击的削韧值转化为1次30%/60%的超击破伤害。\n敌方目标受到另一位【共舞者】攻击后，大丽花发动追加攻击，造成5次伤害，每次对敌方随机单体造成等同于大丽花15%/30%攻击力的火属性伤害。每次对处于弱点击破状态的敌方目标造成伤害后，会将本次伤害的削韧值转化为1次100%/200%的超击破伤害。\n该效果每回合最多触发1次，若追加攻击施放前目标被消灭则对敌方随机单体发动。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1321-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "心，是最好的坟茔",
+     "text": "使用秘技后，制造1片持续20秒的特殊领域。处于特殊领域内的敌人不会主动攻击我方目标。与处于特殊领域内的敌人进入战斗后，大丽花立即开启战技的结界，并且对处于弱点击破状态的敌方目标，会将开战削韧值转化为1次60%的超击破伤害。\n我方制造的领域效果最多存在1个。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1321-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "又一场葬礼",
+     "text": "进入战斗时，使其他角色的击破特攻提高，提高数值等同于24%大丽花的击破特攻+50%，持续1回合。当大丽花受到队友提供的治疗效果或护盾时，再次触发该效果，持续3回合，单个回合内不可重复触发。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1321-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "致哀，故人",
+     "text": "施放天赋的追加攻击时，为我方恢复1个战技点，该效果每施放2次天赋的追加攻击可触发1次。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1321-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "弃旧，恋新",
+     "text": "我方目标为敌方目标添加弱点时，速度提高30%，持续2回合。若我方火属性角色施放攻击期间添加过弱点，则攻击后对每个添加弱点的目标额外造成20点火属性固定削韧，并恢复10%能量上限的能量，最多通过此效果恢复至能量上限的50%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1321-major3.png"
+    }
+   ]
+  },
+  "1401": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "开窍了吗",
+     "text": "对指定敌方单体造成等同于大黑塔50%/100%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1401-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "格局打开",
+     "text": "对指定敌方单体造成等同于大黑塔35%/70%攻击力的冰属性伤害并施加1层【解读】。对本次战技命中过的目标及其相邻目标造成等同于大黑塔35%/70%攻击力的冰属性伤害，该效果可重复2次。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1401-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "早说了是魔法吧",
+     "text": "将敌方全体的【解读】层数重新排序，较高层数的【解读】将优先转移到精英级别及以上的目标，并对敌方全体造成等同于大黑塔100%/200%攻击力的冰属性伤害。终结技施放时，使大黑塔攻击力提高40%/80%，持续3回合，施放后使大黑塔立即行动，并获得1层【灵感】。【灵感】最多持有4层，持有【灵感】时，战技强化为【我有一个大胆的想法】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1401-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "拿来吧你",
+     "text": "敌方目标进入战斗时，大黑塔对其施加1层【解读】。每个波次开始时，对一个随机敌方目标施加25层【解读】，优先施加给精英级别及以上的目标。强化战技的主目标持有【解读】时，造成的伤害倍率提高，每层对主目标/其他目标提高【8.0%/4.0%】/【4.0%/2.0%】，若队伍中的「智识」命途角色大于等于2名，每层额外对主目标/其他目标提高 【8.0%/4.0%】/【4.0%/2.0%】。【解读】最多可叠加42层，使用强化战技时，将主目标的【解读】重置为1层。敌方目标离场或被任意单位消灭后，【解读】会被转移，优先转移到精英级别及以上的目标。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1401-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "看看好看的",
+     "text": "使用秘技后，下一次战斗开始时大黑塔攻击力提高60%，持续2回合。\n若当前场景存在普通战利品，使用秘技后标记最多3个普通战利品的位置。\n在模拟宇宙、差分宇宙中使用秘技进入战斗后，每个波次开始时对精英级别以下的敌方目标造成等同于目标99%生命上限的真实伤害，对精英级别及以上的目标造成等同于目标30%生命上限的真实伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1401-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "冷漠的诚实",
+     "text": "我方目标攻击时，对被击中的敌方目标施加1层【解读】。攻击后，本次攻击每击中1个目标就使大黑塔固定恢复3点能量，最多计算5个目标。施放强化战技时，若主目标的【解读】层数达到42，使大黑塔造成的伤害提高50%，持续到本次攻击结束。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1401-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "视界外来信",
+     "text": "进入战斗时，若队伍中的「智识」命途角色大于等于2名，使我方全体暴击伤害提高80%，行迹【冷漠的诚实】计算击中目标数时至少计算3个目标，攻击后对被击中的敌方目标中【解读】层数最高的目标施加1层【解读】，若攻击者为「智识」命途角色则额外施加2层【解读】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1401-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "饥饿的地景",
+     "text": "敌方目标每被施加1层【解读】，大黑塔获得1层【谜底】，最多叠加99层。施放终结技时，每持有1层【谜底】，使本次终结技的伤害倍率提高1.0%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1401-major3.png"
+    }
+   ]
+  },
+  "1402": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "刺纹之蜜",
+     "text": "对指定敌方单体造成等同于阿格莱雅50%/100%攻击力的雷属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1402-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "高举吧，升华的名讳",
+     "text": "为衣匠回复等同于其25%/50%生命上限的生命值。若衣匠不在场，则召唤忆灵衣匠，并使自身立即行动。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1402-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "共舞吧，命定的衣匠",
+     "text": "召唤忆灵衣匠，若衣匠已在场，则使其生命值回复至上限。阿格莱雅进入【至高之姿】状态并使自身立即行动。\n【至高之姿】状态下，阿格莱雅获得衣匠忆灵天赋的速度提高层数，每层使自身速度提高10.0%/15.0%，普通攻击强化为【孤锋千吻】并且无法施放战技，衣匠免疫控制类负面状态。\n行动序列上出现倒计时，倒计时固定拥有100速度，倒计时存在期间再次施放终结技将重置倒计时，回合开始时使衣匠自毁。衣匠消失时阿格莱雅解除【至高之姿】状态。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1402-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "金玫之指",
+     "text": "忆灵衣匠初始拥有等同于阿格莱雅35%速度的速度以及等同于阿格莱雅44%/66%生命上限+180/720的生命上限。衣匠在场时，阿格莱雅施放攻击时使目标陷入【间隙织线】状态，攻击处于【间隙织线】状态下的敌人后，额外造成等同于阿格莱雅攻击力12%/30%的雷属性附加伤害。【间隙织线】仅对最新被施加的目标生效。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1402-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "披星百裂",
+     "text": "召唤忆灵衣匠并一同向前发起攻击，进入战斗后，恢复30点能量，并对敌方全体目标造成等同于阿格莱雅100%攻击力的雷属性伤害，随后使敌方随机目标陷入【间隙织线】状态。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1402-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "短视之惩",
+     "text": "处于【至高之姿】状态时，阿格莱雅与衣匠的攻击力提高，提高数值等同于阿格莱雅速度的720%+衣匠速度的360%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1402-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "织运之竭",
+     "text": "衣匠消失时，忆灵天赋的速度提高层数最多保留1层，衣匠再次被召唤时获得对应层数的速度提高效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1402-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "飞驰之阳",
+     "text": "战斗开始时，若自身能量不足50%，恢复自身能量至50%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1402-major3.png"
+    }
+   ]
+  },
+  "1403": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "一百层的小火箭",
+     "text": "指定敌方单体造成等同于缇宝15%/30%生命上限的量子属性伤害，对相邻目标造成等同于缇宝7.5%/15%生命上限的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1403-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "礼物都去哪儿了",
+     "text": "获得【神启】，持续3回合，自身每回合开始时持续回合数减1。当缇宝拥有【神启】时，我方全体目标全属性抗性穿透提高12%/24%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1403-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "猜猜这里住着谁",
+     "text": "开启结界，并对敌方全体造成等同于缇宝15%/30%生命上限的量子属性伤害。\n结界持续期间，敌方目标受到的伤害提高15%/30%。受到我方目标攻击后，每有1名目标受到攻击，会对被攻击目标中当前生命值最高的目标造成1次等同于缇宝6%/12%生命上限的量子属性附加伤害。\n结界持续2回合，自身每回合开始时结界持续回合数减1。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1403-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "好忙好忙的缇宝",
+     "text": "我方其他角色施放终结技后，缇宝发动追加攻击，对敌方全体造成等同于缇宝9%/18%生命上限的量子属性伤害。该效果每个角色最多触发1次，缇宝施放终结技时重置我方其他角色可触发次数。若追加攻击施放前目标被消灭则对新入场的敌方目标发动追加攻击。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1403-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "开心你就拍拍手",
+     "text": "使用秘技后，进入战斗时获得【神启】，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1403-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "城墙外的羊羔儿…",
+     "text": "施放天赋的追加攻击后，缇宝造成的伤害提高72%，该效果最多叠加3层，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1403-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "长翅膀的玻璃球！",
+     "text": "结界持续期间，缇宝的生命上限提高，提高数值等同于我方全体角色生命上限之和的9%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1403-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "岔路旁的小石子？",
+     "text": "战斗开始时，缇宝恢复30点能量。我方其他目标攻击后，每击中1个目标使缇宝恢复1.5点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1403-major3.png"
+    }
+   ]
+  },
+  "1404": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "踏破征途的誓言",
+     "text": "对指定敌方单体造成等同于万敌25%/50%生命上限的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1404-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "万死无悔",
+     "text": "消耗等同于万敌当前生命值50%的生命值，对指定敌方单体造成等同于万敌45%/90%生命上限的虚数属性伤害，同时对其相邻目标造成等同于万敌25%/50%生命上限的虚数属性伤害。\n若当前生命值不足，施放战技时万敌的当前生命值降低至1点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1404-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "诛天焚骨的王座",
+     "text": "回复等同于万敌15%/20%生命上限的生命值并积攒20点天赋充能。对指定敌方单体造成等同于万敌96%/160%生命上限的虚数属性伤害，同时对其相邻目标造成等同于万敌60%/100%生命上限的虚数属性伤害，并使目标与相邻目标陷入嘲讽状态，持续2回合。下一次【弑神登神】优先攻击指定敌方单体，该效果仅对最新目标生效。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1404-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "以血还血",
+     "text": "每损失1%生命值积攒1点充能，最多积攒200点。充能达到100时消耗100点充能进入【血仇】状态并回复等同于万敌15%/25%生命上限的生命值，同时行动提前100%。【血仇】状态下生命上限提高，数值等同于当前生命上限的50%，防御力保持为0。自身回合开始时自动施放【弑王成王】。\n【血仇】状态期间充能达到150点时，万敌立即获得1个额外回合并自动施放【弑神登神】。\n【血仇】状态期间，万敌受到致命攻击时不会陷入无法战斗状态，但会清空充能退出【血仇】状态并回复等同于自身50%生命上限的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1404-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "折戟臣服的监牢",
+     "text": "使用秘技后牵引一定区域内的敌人并使其陷入10秒的晕眩状态，晕眩状态下敌人不会主动攻击我方目标。\n若主动攻击陷入晕眩状态的敌人，进入战斗时，对敌方全体造成等同于万敌80%生命上限的虚数属性伤害，并使目标陷入嘲讽状态，持续1回合。自身积攒50点天赋充能。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1404-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "水与泥土",
+     "text": "【血仇】状态下万敌受到致命攻击时不会退出【血仇】状态。该效果单场战斗中可以触发3次。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1404-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "三十僭主",
+     "text": "【血仇】状态下万敌免疫控制类负面状态。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1404-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "血祥罩衫",
+     "text": "战斗开始时，若万敌的生命上限高于4000点，每超过100点生命值可使自身暴击率提高1.2%，万敌受到来自敌方目标伤害造成的充能比例提高2.5%，受到治疗时的回复量提高0.75%，超出部分最多计入4000点生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1404-major3.png"
+    }
+   ]
+  },
+  "1405": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "楚痛，酿造实识",
+     "text": "对指定敌方单体造成等同于那刻夏50%/100#攻击力的风属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1405-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "分形，驱逐虚知",
+     "text": "对指定敌方单体造成等同于那刻夏35%/70%攻击力的风属性伤害，并额外造成4次伤害。每次伤害对敌方随机单体造成等同于那刻夏35%/70%攻击力的风属性伤害，优先弹射本次战技尚未击中过的敌方目标。\n施放时场上每有1个可攻击的敌方目标，本次战技造成的伤害提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1405-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "生息破土，世界塑造",
+     "text": "使敌方全体陷入【升华】状态，随后对敌方全体造成等同于那刻夏80%/160%攻击力的风属性伤害。\n【升华】状态下，目标同时被添加物理、火、冰、雷、风、量子、虚数属性弱点，持续至目标回合开始时。若目标不具有控制抵抗，则【升华】状态下无法行动。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1405-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "四分明哲，三重至高",
+     "text": "每当那刻夏击中1次敌方目标后，为目标添加1个随机属性弱点，持续3回合，优先添加目标尚未拥有的弱点。\n那刻夏在场时，使拥有至少5个不同属性弱点的敌方目标陷入【质性揭露】状态。那刻夏对处于【质性揭露】状态的目标造成的伤害提高18%/30%，此外对其施放普攻或战技后，对该目标额外施放1次战技。额外战技不消耗战技点且不会再次触发此效果。若额外战技施放前目标被消灭则对敌方随机单体施放。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1405-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "瞳扉之彩",
+     "text": "使用秘技后使一定区域内的敌人陷入恐惧状态。恐惧状态下的敌人会向远离那刻夏的方向逃跑，持续10秒。我方主动攻击陷入恐惧状态的敌人总会视为利用弱点进入战斗，进入战斗后那刻夏为敌方每个单体目标添加1个攻击者属性的弱点，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1405-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "流浪的能指",
+     "text": "施放普攻时，额外恢复10点能量。\n回合开始时，若场上不存在处于【质性揭露】状态的敌方目标，立即恢复30点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1405-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "必要的留白",
+     "text": "根据我方队伍中「智识」命途角色的数量，在本场战斗中触发其中1个效果：\n1名：那刻夏的暴击伤害提高140%。\n至少2名：我方全体造成的伤害提高50%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1405-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "质性的嬗变",
+     "text": "敌方目标每拥有1个不同属性的弱点，那刻夏对其造成的伤害无视4%的防御力，最多计入7个。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1405-major3.png"
+    }
+   ]
+  },
+  "1406": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "呀，漏网之鱼",
+     "text": "对指定敌方单体造成等同于赛飞儿50%/100%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1406-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "嘿，空手套白银",
+     "text": "有120%的基础概率使指定敌方单体及其相邻目标陷入虚弱状态，造成的伤害降低10%，使赛飞儿的攻击力提高30%，持续2回合，并对指定敌方单体造成等同于赛飞儿100%/200%攻击力的量子属性伤害，对相邻目标造成等同于赛飞儿50%/100%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1406-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "猫咪怪盗，敬上！",
+     "text": "对指定敌方单体造成等同于赛飞儿60%/120%攻击力的量子属性伤害。之后，对指定敌方单体造成等同于当前天赋记录值25%的真实伤害，并对指定敌方单体及其相邻目标造成等同于赛飞儿20%/40%攻击力的量子属性伤害和总计等同于当前天赋记录值75%的真实伤害，该真实伤害由所有技能目标均分。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1406-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "热情好客的多洛斯人",
+     "text": "场上不存在陷入【老主顾】状态的敌方目标时，赛飞儿立即使当前场上生命上限最高的敌方单体目标成为【老主顾】。施放战技和终结技时，使主目标成为【老主顾】。【老主顾】状态仅对最新被施加的目标生效。\n【老主顾】受到我方其他目标攻击后，赛飞儿立即对【老主顾】发动追加攻击，造成等同于赛飞儿75%/150%攻击力的量子属性伤害。该效果每回合最多触发1次，赛飞儿回合开始时重置可触发次数。\n赛飞儿会记录我方目标对【老主顾】造成的非真实伤害的12%，不记录溢出伤害，施放终结技后清空记录值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1406-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "穿靴子的猫",
+     "text": "获得【扎格列斯的祝福】，持续15秒，期间赛飞儿不会被敌人发现，移动速度提高50%，靠近大地图/模拟宇宙/差分宇宙中的敌人时，可以立即获取随机消耗品，每个地球日内最多获取50次。\n持有【扎格列斯的祝福】期间进入战斗时，对敌方全体造成等同于赛飞儿100%攻击力的量子属性伤害，赛飞儿因该次伤害获得的记录值提高200%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1406-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "神行宝鞋",
+     "text": "赛飞儿的速度大于等于140/170时，暴击率提高25%/50%，获得的记录值提高50%/100%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1406-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "三百侠盗",
+     "text": "赛飞儿会记录我方目标对【老主顾】以外的敌方目标造成的非真实伤害的8%，不记录溢出伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1406-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "偷天换日",
+     "text": "天赋的追加攻击造成的暴击伤害提高100%。赛飞儿在场时，敌方全体目标受到的伤害提高40%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1406-major3.png"
+    }
+   ]
+  },
+  "1407": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "哀悼，死海之涟漪",
+     "text": "对指定敌方单体造成等同于遐蝶25%/50%生命上限的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1407-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "缄默，幽蝶之轻抚",
+     "text": "消耗我方全体当前30%的生命值，对指定敌方单体造成等同于遐蝶25%/50%生命上限的量子属性伤害，并对其相邻目标造成等同于遐蝶15%/30%生命上限的量子属性伤害。\n若当前生命值不足，最多使当前生命值降至1点。\n若死龙在场，战技替换为【骸爪，冥龙之环拥】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1407-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "亡喉怒哮，苏生之颂铃",
+     "text": "召唤忆灵死龙使其行动提前100%，同时展开境界【遗世冥域】，使敌方全体全属性抗性降低10%/20%，若遐蝶持有天赋的造成伤害提高效果，使该效果扩散至死龙。死龙初始拥有165点速度以及等同于【新蕊】上限 100% 的固定生命上限。\n死龙3个回合后或生命值为0时消失，同时解除境界【遗世冥域】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1407-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "掌心淌过的荒芜",
+     "text": "【新蕊】上限与场上全体角色等级有关，我方全体每损失1点生命值遐蝶获得1点【新蕊】，当【新蕊】达到上限时可激活终结技。我方损失生命值时，遐蝶与死龙造成的伤害提高10%/20%，该效果最多叠加3层，持续3回合。\n死龙在场时无法通过天赋获得【新蕊】，除死龙以外我方全体每损失1点生命值会转化为死龙同等的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1407-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "悲鸣，赐死之先声",
+     "text": "使用秘技后进入持续20秒的【冥茫】状态。【冥茫】状态下敌人无法主动靠近遐蝶。\n【冥茫】状态下主动攻击会使所有范围内的敌人进入战斗，同时召唤忆灵死龙使其行动提前100%并展开境界【遗世冥域】，死龙拥有等同于【新蕊】上限50%的当前生命值。进入战斗后，消耗除死龙以外的我方全体40%当前生命值。\n进入战斗后未召唤死龙则遐蝶获得等同于【新蕊】上限30%点数的【新蕊】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1407-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "收容的暗潮",
+     "text": "除死龙以外的我方目标接受治疗后会将100%的治疗数值转化为【新蕊】，死龙在场时则转化为死龙生命值，我方每个目标累计转化值不超过【新蕊】上限的12%。任意单位行动后重置所有单位累计的转化值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1407-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "倒置的火炬",
+     "text": "遐蝶当前生命值大于等于自身生命上限的50%时，遐蝶速度提高40%。死龙施放【燎尽黯泽的焰息】对场上所有敌方造成致命伤害或敌方无法被继续削减生命值时，死龙速度提高100%，持续1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1407-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "西风的驻足",
+     "text": "死龙每次施放【燎尽黯泽的焰息】时，造成的伤害提高30%，该效果最多叠加6层，持续至本回合结束。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1407-major3.png"
+    }
+   ]
+  },
+  "1408": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "逐火救世，行则将至",
+     "text": "对指定敌方单体造成等同于白厄50%/100%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1408-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "黎明创世，地辟天开",
+     "text": "获得2点【火种】，对指定敌方单体造成等同于白厄150%/300%攻击力的物理属性伤害，对相邻目标造成等同于白厄60%/120%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1408-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "永劫燔世，其将背负",
+     "text": "变身为卡厄斯兰那，变身期间展开境界。境界内的其他队友离场且无法行动，敌方全体始终拥有物理属性弱点。\n卡厄斯兰那不会进入自己的回合，但拥有8个卡厄斯兰那的额外回合，速度固定为卡厄斯兰那基础速度的60%。最后的卡厄斯兰那的额外回合开始时立即发动最后一击，造成等同于卡厄斯兰那480%/960%攻击力的物理属性终结技伤害，由敌方全体均分。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1408-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "此身为炬",
+     "text": "白厄的天赋。【火种】达到12点时可激活终结技，达到上限后还可最多溢出3点，变身结束时会基于溢出点数获得【火种】。\n当白厄成为其他任意目标的技能目标时，获得1点【火种】。若施放者为白厄的队友，还会使白厄的暴击伤害提高15%/30%，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1408-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "终结之始",
+     "text": "白厄在队伍中时，使秘技点上限提高3点。\n主动施放秘技消耗2点秘技点，立即攻击一定范围内的所有敌人。进入战斗后，为我方队友恢复25点能量，获得2点【毁伤】和1个战技点，并且每个波次开始时对敌方全体造成等同于白厄200%攻击力的物理属性伤害。\n若攻击普通敌人则立即将其消灭，不会进入战斗。未击中敌人时不消耗秘技点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1408-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "行向世界终点",
+     "text": "战斗开始时，获得1点【火种】。变身结束时，获得3点【火种】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1408-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "身承炎炬万千",
+     "text": "受到队友提供的治疗效果或护盾时，造成的伤害提高45%，持续4回合。该效果单个回合内不可重复触发。\n受到队友提供的能量恢复的技能效果时，获得1点【火种】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1408-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "照见英雄本色",
+     "text": "进入战斗或变身结束时，攻击力提高50%。该效果最多叠加2层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1408-major3.png"
+    }
+   ]
+  },
+  "1409": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "当微风轻吻云沫",
+     "text": "对指定敌方单体造成等同于风堇25%/50%生命上限的风属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1409-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "爱在虹光洒落时",
+     "text": "召唤忆灵小伊卡，为除小伊卡以外的我方全体目标回复等同于风堇4%/8%生命上限+40/160的生命值。为小伊卡回复等同于风堇5%/10%生命上限+50/200的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1409-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "飞入晨昏的我们",
+     "text": "召唤忆灵小伊卡，为除小伊卡以外的我方全体目标回复等同于风堇5%/10%生命上限+50/200的生命值，为小伊卡回复等同于风堇6%/12%生命上限+60/240的生命值。风堇进入【雨过天晴】状态，持续3回合，风堇每回合开始时持续回合数减1。处于【雨过天晴】状态时，我方全体目标生命上限提高15%/30%+150/600点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1409-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "疗愈世间的晨曦",
+     "text": "忆灵小伊卡初始拥有等同于风堇50%生命上限的生命上限。风堇或小伊卡提供治疗时，小伊卡造成的伤害提高40%/80%，持续2回合，最多可叠加3层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1409-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "天气正好，万物可爱！",
+     "text": "下一次战斗开始时，为我方全体回复等同于风堇30%生命上限+600的生命值并使生命上限提高20%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1409-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "阴云莞尔",
+     "text": "风堇和小伊卡的暴击率提高100%，为当前生命值小于等于自身生命上限的50%的我方目标提供治疗时，风堇和小伊卡的治疗量提高25%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1409-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "雷雨轻柔",
+     "text": "风堇的效果抵抗提高50%。施放战技和终结技时，解除我方全体目标的1个负面效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1409-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "暴风停歇",
+     "text": "风堇的速度大于200时，她与小伊卡的生命上限提高20%，之后每超出1点速度，风堇与小伊卡提供的治疗量提高1%，最多计入200点超出的速度。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1409-major3.png"
+    }
+   ]
+  },
+  "1410": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "小调，止水中回响",
+     "text": "对指定敌方单体造成等同于海瑟音50%/100%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1410-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "泛音，暗流后齐鸣",
+     "text": "有100%的基础概率使敌方全体受到的伤害提高10%/20%，持续3回合，同时对敌方全体造成等同于海瑟音70%/140%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1410-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "绝海回涛，噬魂舞曲",
+     "text": "海瑟音展开结界，使敌方目标攻击力降低15%，防御力降低15%/25%，对敌方全体造成等同于海瑟音120%/200%攻击力的物理属性伤害。\n处于结界中的敌方目标每受到1次持续伤害，海瑟音对其造成等同于自身32%/80%攻击力的物理属性持续伤害，该伤害不可重复触发此效果，且每回合开始时或我方目标单次攻击内最多触发 8 次。\n结界持续 3 回合，自身每回合开始时结界持续回合数减1。当海瑟音陷入无法战斗状态时，结界也会被解除。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1410-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "海妖在欢唱",
+     "text": "我方目标攻击时，海瑟音有100%的基础概率使被击中的敌方目标陷入风化/裂伤/灼烧/触电其中1种状态，且会优先陷入不同的状态。\n风化/灼烧/触电状态下，敌方目标每回合开始时受到等同于海瑟音10%/25%攻击力的风/火/雷属性的持续伤害，持续2回合。\n裂伤状态下，敌方目标每回合开始时受到等同于自身20%生命上限的物理属性持续伤害，最多不超过海瑟音攻击力的10%/25%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1410-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "于海的栖息地",
+     "text": "使用秘技后，制造一个持续20秒并自动向前移动的特殊领域，处于特殊领域内的敌人陷入【醉心】状态。【醉心】状态下的敌人不会对我方目标发动攻击，且在领域持续期间跟随领域。\n与处于【醉心】状态下的敌人进入战斗后，有100%的基础概率使敌方每个单体目标陷入与海瑟音天赋效果相同的风化/裂伤/灼烧/触电其中2种状态。我方制造的领域效果最多存在1个。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1410-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "征服的剑旗",
+     "text": "战斗开始时，海瑟音展开与终结技效果相同的结界，结界持续3回合。每当海瑟音展开结界时，恢复1个战技点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1410-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "盛会的泡沫",
+     "text": "海瑟音施放终结技时，若敌方目标处于持续伤害状态，使其当前承受的所有持续伤害立即产生相当于原伤害150%的伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1410-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "珍珠的琴弦",
+     "text": "若海瑟音的效果命中高于60%，每超过10%可使自身造成的伤害提高15%，最多提高90%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1410-major3.png"
+    }
+   ]
+  },
+  "1412": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "易位，兵贵神速",
+     "text": "对指定敌方单体造成等同于刻律德菈50%/100%攻击力的风属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1412-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "升变，士皆可帅",
+     "text": "使指定我方单体角色获得【军功】并使刻律德菈获得1点充能。充能上限8点。当充能达到6点时，自动使角色的【军功】升级为【爵位】并解除其控制类负面状态。持有【爵位】的角色被视为同时持有【军功】。持有【爵位】的角色造成的战技伤害的暴击伤害提高36%/72%、全属性抗性穿透提高8%/10%，对敌方目标施放战技时触发奇袭。奇袭结束后，消耗6点充能使【爵位】变回【军功】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1412-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "世事如棋，四步堪杀",
+     "text": "获得2点充能。对敌方全体造成等同于刻律德菈144%/240%攻击力的风属性伤害。若场上不存在持有【军功】的角色，优先使当前队伍中的第一位角色获得【军功】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1412-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "荣光属于凯撒",
+     "text": "持有【军功】的角色攻击力提高，提高数值等同于刻律德菈攻击力的18%/24%，施放普攻或战技时使刻律德菈获得1点充能，奇袭期间无法使刻律德菈获得充能。持有【军功】的角色施放攻击后刻律德菈额外造成1次等同于刻律德菈30%/60%攻击力的风属性附加伤害，该效果最多触发20次，刻律德菈每次施放终结技时重置可触发次数。【军功】仅对最新被施加的目标生效，目标改变时使刻律德菈充能重置为0点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1412-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "先手优势",
+     "text": "使用秘技后获得【军功】，切换行动角色时【军功】转移至当前行动角色。下一次战斗开始时自动对持有【军功】的角色施放1次战技，此次战技不消耗战技点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1412-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "来者",
+     "text": "刻律德菈的攻击力大于2000时，每超过100点攻击力可使自身暴击伤害提高18%，最多提高360%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1412-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "见者",
+     "text": "刻律德菈的暴击率提高100%。当刻律德菈的充能小于上限时，持有【军功】的角色施放终结技时使刻律德菈获得1点充能，该效果单场战斗中可以触发1次。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1412-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "征服者",
+     "text": "施放战技时，使自身和持有【军功】的队友速度提高20点，持续3回合。持有【军功】的角色施放普攻或战技时，为刻律德菈恢复5点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1412-major3.png"
+    }
+   ]
+  },
+  "1413": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "从此岁月朦胧",
+     "text": "对指定敌方单体造成等同于长夜月25%/50%生命上限的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1413-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "白昼悄然离去",
+     "text": "消耗长夜月当前10%的生命值召唤忆灵「长夜」，并使我方全体忆灵的暴击伤害提高，提高数值等同于长夜月暴击伤害的12%/24%，持续2回合，长夜月每回合开始时持续回合数减1。若忆灵「长夜」已在场，为其回复等同于其生命上限50%的生命值。施放时，获得2点【忆质】，若处于【至暗之谜】状态，额外获得12点【忆质】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1413-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "晚安，全世界无眠",
+     "text": "召唤忆灵「长夜」，随后使忆灵「长夜」对敌方全体造成等同于「长夜」100%/200%生命上限的冰属性伤害，并使长夜月进入【至暗之谜】状态，期间敌方全体受到的伤害提高15%/30%，长夜月和忆灵「长夜」造成的伤害提高30%/60%，且免疫控制类负面状态。获得2点【至暗之谜】的充能，忆灵「长夜」施放【迷梦，流失，如露】后消耗1点。长夜月回合开始时，若无剩余充能，退出【至暗之谜】状态。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1413-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "今夜与我同行",
+     "text": "进入战斗时召唤忆灵「长夜」。忆灵「长夜」初始拥有160点速度，生命上限为长夜月的50%。长夜月或忆灵「长夜」每次生命降低时，使自身和忆灵「长夜」的暴击伤害提高30%/60%，持续2回合，并获得2点【忆质】。该效果每个目标每次受到攻击最多触发1次。\n长夜月持有的【忆质】大于等于16点时，解除并免疫控制类负面状态，若忆灵「长夜」在场，使其立即行动。立即行动效果在忆灵「长夜」施放【迷梦，流失，如露】后方可再次触发。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1413-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "愿有冷雨落下",
+     "text": "使用秘技后，下一次战斗开始时，获得与战技相同的提高我方全体忆灵暴击伤害的效果，并获得1点【忆质】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1413-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "天黑黑，月寂寂",
+     "text": "长夜月和忆灵「长夜」的暴击率提高35%，施放技能时，消耗自身当前生命值的5%使双方的暴击伤害提高15%，持续2回合。忆灵「长夜」施放【迷梦，流失，如露】后，为我方恢复1个战技点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1413-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "烛火起，烛火熄",
+     "text": "战斗开始时，长夜月恢复70点能量并获得1点【忆质】。长夜月或我方忆灵施放技能时，长夜月恢复5点能量并获得1点【忆质】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1413-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "天亮了，雨落了",
+     "text": "队伍中「记忆」命途角色数量等于1/2/3/4或以上时，长夜月的战技持续期间额外使我方全体忆灵暴击伤害提高5%/15%/50%/65%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1413-major3.png"
+    }
+   ]
+  },
+  "1414": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "镇恶护生",
+     "text": "对指定敌方单体造成等同于丹恒•腾荒50%/100%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1414-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "渊渟岳峙，地载八荒",
+     "text": "使指定我方单体角色成为【同袍】，为我方全体提供能够抵消等同于丹恒•腾荒14%/20%攻击力+100/400伤害的护盾，持续3回合。重复获得丹恒•腾荒的护盾时，护盾量可以叠加，最高不超过当前战技提供的护盾量的300%。\n【同袍】仅对丹恒•腾荒战技最新施放的目标生效。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1414-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "亢龙无悔，移山辟世",
+     "text": "对敌方全体造成等同于丹恒•腾荒150%/300%攻击力的物理属性伤害，为我方全体提供能够抵消等同于丹恒•腾荒14%/20%攻击力+100/400伤害的护盾，持续3回合。重复获得丹恒•腾荒的护盾时，护盾量可以叠加，最高不超过当前战技提供的护盾量的300%。\n使【龙灵】获得强化，【龙灵】行动时，发动追加攻击，对敌方全体造成等同于丹恒•腾荒40%/80%攻击力的物理属性伤害和等同于【同袍】40%/80%攻击力的相应属性附加伤害。强化持续【龙灵】2次行动。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1414-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "生生之德，品物流形",
+     "text": "我方角色成为【同袍】时，丹恒•腾荒会为其召唤【龙灵】，【龙灵】初始拥有165点速度。\n【龙灵】行动时，解除我方全体的1个负面效果，并提供能够抵消等同于丹恒•腾荒7%/10%攻击力+50/200伤害的护盾，持续3回合。丹恒•腾荒和【龙灵】提供的护盾量可以叠加，最高不超过丹恒•腾荒战技提供的护盾量的300%。\n丹恒•腾荒或【同袍】陷入无法战斗状态时【龙灵】消失。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1414-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "地坼",
+     "text": "使用秘技后获得【同袍】并使一定区域内的敌人陷入10秒的晕眩状态，晕眩状态下敌人不会主动攻击我方目标。\n切换行动角色时【同袍】转移至当前行动角色。下一次战斗开始时自动对持有【同袍】的角色施放1次战技，此次战技不消耗战技点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1414-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "神秀",
+     "text": "施放战技时，使成为【同袍】的目标攻击力提高，提高数值等同于丹恒•腾荒15%攻击力。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1414-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "葳蕤",
+     "text": "战斗开始时，丹恒•腾荒行动提前40%。【同袍】施放攻击时，丹恒•腾荒恢复6点能量，使【龙灵】行动提前15%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1414-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "峥嵘",
+     "text": "【龙灵】行动时，额外为当前护盾值最低的我方目标提供能够抵消等同于丹恒•腾荒5%攻击力+100伤害的护盾。重复获得丹恒•腾荒的护盾时，护盾量可以叠加，最高不超过当前战技提供的护盾量的300%。强化【龙灵】行动时，额外对当前生命值最高的敌方单体造成1次等同于【同袍】40%攻击力的相应属性附加伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1414-major3.png"
+    }
+   ]
+  },
+  "1415": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "看，希望的起始！",
+     "text": "获得1点【追忆】并对指定敌方单体造成等同于昔涟25%/50%生命上限的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1415-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "盛放吧，来世的乐土",
+     "text": "获得3点【追忆】并展开结界，持续2回合，昔涟每回合开始时结界持续回合数减1。结界持续期间，我方全体目标每造成1次伤害，都会再额外造成1次等同于原伤害 12%/24%的真实伤害。当昔涟陷入无法战斗状态时，结界也会被解除。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1415-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "诗的「◦」誓约的「∞」",
+     "text": "召唤忆灵德谬歌，使其立即获得1个额外回合并激活全体队友的终结技，随后进入【往昔的涟漪】状态，普攻强化为【向着爱与明天♪】且仅能使用该普攻，昔涟和德谬歌的暴击率提高25%/50%，展开战技的结界并使战技的结界没有持续时间。\n单场战斗中只能施放1次。德谬歌初始拥有等同于昔涟100%生命上限的生命上限。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1415-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "众愿啊，汇流如歌",
+     "text": "战斗开始时或昔涟行动后，我方任意状态的其他角色及其忆灵获得【未来】，持有【未来】的我方目标行动时消耗【未来】使昔涟获得1点【追忆】。昔涟在【追忆】达到24点时可激活终结技并解除自身所有负面效果，处于【往昔的涟漪】状态时在【追忆】达到12点时可激活终结技，达到上限后还可最多溢出至27点。昔涟在场时，我方全体目标造成的伤害提高10%/20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1415-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "西风尽头，宁谧永恒",
+     "text": "使用秘技后，在自身周围制造1片持续30秒的特殊领域，处于特殊领域内的敌人陷入【此刻永驻】状态，处于特殊领域内的我方角色移动速度提高50%。持续时间内进入战斗后，展开战技的结界。我方制造的领域效果最多存在1个。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1415-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "记忆的净子",
+     "text": "队友的忆灵被召唤时获得【未来】，忆灵持有的【未来】不会被消耗。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1415-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "岁月的旅人",
+     "text": "我方队伍中存在1名/2名/3名除昔涟外的黄金裔角色或「记忆」命途角色时，昔涟在战斗开始时获得2/3/6点【追忆】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1415-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "三相的因果",
+     "text": "昔涟的速度大于等于180点时，我方全体造成的伤害提高20%，之后每超过1点速度，昔涟与德谬歌的冰属性抗性穿透提高2%，最多计入60点超出的速度。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1415-major3.png"
+    }
+   ]
+  },
+  "1501": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "哑火了吗",
+     "text": "对指定敌方单体造成等同于火花50%/100%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1501-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "尖叫！火花花连线中",
+     "text": "开启直播连线，使普攻变为【百花齐放，胜者独享！】并发动1次【互动陷阱】，本次技能内可以重复发动【互动陷阱】，最多发动20次。施放本技能不视为使用战技。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1501-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "万我狂欢，镜头不要停",
+     "text": "获得2个笑点。对敌方全体造成等同于火花（0.6*欢愉度+30.0%/50.0%）攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1501-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "幕后花手",
+     "text": "火花持有【好活当赏】时：\n施放强化普攻可对指定敌方单体造成20%/40%的火属性欢愉伤害，并对其相邻目标造成10.0%/20.0%的火属性欢愉伤害。且每发动1次【互动陷阱】会使强化普攻攻击时，额外对随机1个受到攻击的敌方目标造成1次10.0%/20.0%的火属性欢愉伤害。\n施放终结技可对敌方全体造成24%/48%的火属性欢愉伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1501-talent.png"
+    },
+    {
+     "key": "elation",
+     "label": "欢愉技",
+     "name": "信号溢出：好戏返场！",
+     "text": "对敌方全体造成25.0%/50.0%的火属性欢愉伤害，并额外造成20次伤害。每次伤害对随机敌方单体造成12.5%/25.0%的火属性欢愉伤害。使火花获得2个【爆点】，可用来抵扣火花的战技点消耗。消耗【爆点】视为消耗战技点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1501-elation.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "甜蜜！笑点签售会",
+     "text": "若火花攻击力高于2000点，每超过100点攻击力可使自身欢愉度提高5.0%，最多提高80.0%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1501-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "炫目！人设万花筒",
+     "text": "队伍中「欢愉」命途角色数量等于1/2/3或以上时，火花施放终结技额外获得2/4/8个笑点及1/1/4个【爆点】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1501-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "沸腾！真伪调色盘",
+     "text": "当前每拥有1个笑点，使我方全体暴击伤害提高8%，最多提高80%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1501-major3.png"
+    }
+   ]
+  },
+  "1502": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "雀翎鸣镝，过招有喜",
+     "text": "对指定敌方单体造成等同于爻光45%/90%攻击力的物理属性伤害，同时对其相邻目标造成等同于爻光15%/30%攻击力的物理属性伤害。普攻恢复的能量提高至30点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1502-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "十方光映，万法皆明",
+     "text": "展开结界，持续三回合，自身每回合开始时结界回合持续回合数减1。结界持续期间，我方全体目标欢愉度提高，提高数值等同于爻光欢愉度的10%/20%，且爻光释放普攻、战技后获得3个笑点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1502-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "霓裳铁羽，六爻皆吉",
+     "text": "获得5个笑点。使阿哈立即获得1个固定计入20笑点的额外回合，该回合不消耗笑点，并使我方全体目标全属性抗性穿透提高10%/20%，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1502-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "屏开千光，遍观自在",
+     "text": "爻光持有【好活当赏】时:\n使我方目标施放攻击后触发【大吉大利】效果，对随机1个击中的目标额外造成1次10%/20%的对应属性欢愉伤害，本次攻击若消耗战技点，则额外触发1次【大吉大利】效果。触发【大吉大利】效果时若攻击者欢愉度低于爻光，则该次欢愉伤害使用爻光欢愉度来计算。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1502-talent.png"
+    },
+    {
+     "key": "elation",
+     "label": "欢愉技",
+     "name": "赠君一卦，火树银花",
+     "text": "使敌方全体陷入【凶星低语】状态，持续3回合。【凶星低语】状态下的敌方目标受到的伤害提高16%。对敌方全体造成50%/100%的物理属性欢愉伤害，随后对敌方随机单体造成5次10%/20%的物理属性欢愉伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1502-elation.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "开屏有礼",
+     "text": "爻光的速度大于等于120时，使自身欢愉度提高30%，之后每超过1点速度使自身欢愉度提高1%，最多记入200点超出的速度。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1502-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "神闲意满",
+     "text": "自身暴击伤害提高60%，释放欢愉技后，为我方恢复一个战技点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1502-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "鸿运鳞集",
+     "text": "爻光获得【好活当赏】时，使其持续时间增加一回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1502-major3.png"
+    }
+   ]
+  },
+  "1503": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "行笔，临摹断水",
+     "text": "对指定敌方单体造成等同于真珠45%/90%防御力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1503-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "补缀生命的柔光",
+     "text": "获得15点【好活当赏】，为我方全体目标回复等同于真珠6%/12%防御力+120/240的生命值，额外为当前生命值百分比最低的我方目标回复等同于真珠6%/12%防御力+120/240的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1503-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "鉴映灵魂的底色",
+     "text": "获得20点【好活当赏】。【深度学习】除自身以外的指定我方单体角色，使目标成为【美学底本】。队伍中「欢愉」命途角色数量等于1/2/3或以上时，使【美学底本】行动分别提前一10%/15%/30%。队伍中「欢愉」命途角色数量等于4或以上时，使【美学底本】获得1个额外回合。该额外回合开始时，【美学底本】获得30点【好活当赏】，并获得60笑点，额外回合结束时移除。【深度学习】时，普攻【行笔，临摹断水】强化为【行笔，绘制末浪】。若【美学底本】为「欢愉」命途，则强化为【行笔，幻造星月】，且攻击后，额外造成30%/60%的冰属性欢愉伤害，该次欢愉伤害使用【美学底本】的属性值计算。【深度学习】具有3点充能，真珠施放强化普攻后消耗1点充能，行动后若无充能则结束【深度学习】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1503-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "吞纳沙砾，重塑生机",
+     "text": "真珠可使用【好活当赏】作为抵御值，每点【好活当赏】等同于200点抵御值，我方目标受到伤害时，真珠可消耗抵御值为我方目标抵挡60%的伤害。真珠的【好活当赏】持续时间无限，且持有上限50点。我方目标当前生命值百分比小于等于50%时，受到的伤害降低15%/30%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1503-talent.png"
+    },
+    {
+     "key": "elation",
+     "label": "欢愉技",
+     "name": "渲染理性，解构欢愉",
+     "text": "队伍中「欢愉」命途角色数量等于1/2/3/4或以上时，使我方全体目标下一次攻击后，对攻击目标额外造成5%/7.5%/10%/20%，10%/15%/20%/40%对应属性欢愉伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1503-elation.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "洞察万物",
+     "text": "真珠的防御力大于等于2,400时，使自身欢愉度提高32%，之后每超过100点防御力使自身欢愉度提高3%，最多计入3,600点超出的防御力。真珠获得等同于自身欢愉度20%的治疗量加成。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1503-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "感知容差",
+     "text": "持有【好活当赏】时，我方全体目标的效果抵抗提高50%。我方目标回合开始时，真珠获得5点【好活当赏】，最多获得50点【好活当赏】，真珠回合开始时重置可获得【好活当赏】数量。施放强化普攻和战技时，解除我方全体目标的1个负面效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1503-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "艺术壁垒",
+     "text": "进入战斗和施放终结技后，若【美学底本】为「欢愉」命途角色，使其下一次施放终结技时，为真珠固定恢复90点能量。该效果无法叠加。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1503-major3.png"
+    }
+   ]
+  },
+  "1504": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "利爪，授以礼仪",
+     "text": "对指定敌方单体造成等同于不死途50%/100%攻击力的雷属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1504-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "鞭哨，逐尽恶兽",
+     "text": "使指定敌方单体成为【饲饵】，对其造成等同于不死途100%/200%攻击力的雷属性伤害。若该目标为【饲饵】，则额外对其造成等同于不死途50%/100%攻击力的雷属性伤害，并恢复1点战技点。场上存在【饲饵】时，敌方全体防御力降低20%/40%。\n场上不存在【饲饵】时，不死途立即使当前场上生命值最低的敌方单体目标成为【饲饵】，【饲饵】状态仅对最新被施加的目标生效。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1504-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "飨宴，自始无终",
+     "text": "使指定敌方单体成为【饲饵】，对其造成等同于不死途200%/400%攻击力的雷属性伤害，随后立即对【饲饵】发动 1 次获得强化的天赋追加攻击，且不死途获得3点充能。强化天赋追加攻击不消耗充能，拥有【婪酣】时，消耗4层【婪酣】可额外造成1次等同于不死途100%/200%攻击力的雷属性伤害，且本次追加攻击过程中对目标造成致命攻击时，会继续对新的【饲饵】造成伤害，直至【婪酣】小于4层。若当前场上的所有敌方目标都受到致命攻击后强化天赋追加攻击会立即结束。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1504-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "宿怨，切齿奉还",
+     "text": "不死途初始拥有2点充能，最多拥有3点充能。【饲饵】受到我方其他目标攻击后，不死途固定恢复8点能量，随后消耗1点充能对【饲饵】发动追加攻击，造成等同于不死途100%/200%攻击力的雷属性伤害，随后获得2层【婪酣】，最多叠加12层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1504-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "吃吧，可憎的手",
+     "text": "使用秘技后使一定区域内的敌人陷入10秒的晕眩状态，晕眩状态下敌人不会主动攻击我方目标。若主动攻击陷入晕眩状态的敌人，进入战斗时，对敌方全体造成100%雷属性伤害，且不死途获得1点充能。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1504-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "罪途",
+     "text": "不死途施放战技/终结技时，获得1/2层【婪酣】。不死途追加攻击过程中每有1个敌人受到致命攻击时，不死途获得1层【婪酣】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1504-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "影肢",
+     "text": "不死途追加攻击造成的伤害提高80%，且每有1层【婪酣】，追加攻击击造成的伤害额外提高10%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1504-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "头狼",
+     "text": "不死途在场时，我方目标造成的暴击伤害提高40%，我方目标追加攻击造成的暴击伤害额外提高80%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1504-major3.png"
+    }
+   ]
+  },
+  "1505": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "课业•突击检查",
+     "text": "对指定敌方单体造成等同于绯英50%/100%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1505-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "风纪•尺出缭判",
+     "text": "对敌方单体造成等同于绯英150%/300%攻击力的物理属性伤害，对相邻目标造成等同于绯英75%/150%攻击力的物理属性伤害，并额外获得10点笑点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1505-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "剑歌•神鬼无赦",
+     "text": "对敌方全体造成等同于绯英描述80%/160%攻击力的物理属性伤害，随后造成5次伤害，每次伤害对敌方随机单体造成等同于绯英72%/120%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1505-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "青春•韶华无限",
+     "text": "绯英获得等同于暴击伤害20%的欢愉度。绯英获得能量时，将同步获得等值的【好活当赏】；绯英获得【好活当赏】时，将同步获得等值的能量，单次通过此方式计算的【好活当赏】不超过100点。\n累计获得240点能量时，消耗240点累计值，【狐狸老师】施放追加攻击对敌方全体造成等同于绯英50%/100%攻击力的物理属性伤害，为绯英恢复10点能量，单次获得能量时最多获得240点累计值。当绯英持有【好活当赏】时：施放战技可对受到攻击的敌方目标造成8.0%/16.0%的物理属性欢愉伤害。\n施放终结技可对敌方全体造成12%/24%的物理属性欢愉伤害，并对终结技随机造成伤害的敌方目标造成14%/28%的物理属性欢愉伤害，终结技造成欢愉伤害时至少计入等同于能量上限的【好活当赏】。\n【狐狸老师】的追加攻击可对敌方全体造成12%/25%的物理属性欢愉伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1505-talent.png"
+    },
+    {
+     "key": "elation",
+     "label": "欢愉技",
+     "name": "绯色•不乐即斩",
+     "text": "对敌方全体造成55%/110%的物理属性欢愉伤害并额外获得5点【好活当赏】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1505-elation.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "瞰众乐",
+     "text": "绯英的暴击率提高30%，当场上敌方目标数量等于3或以上/2/1时，终结技的弹射次数增加1/2/4次。当欢愉技的参演编号小于绯英的队友获得【好活当赏】时，绯英会将其中的50%变成自身的【好活当赏】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1505-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "行裁断",
+     "text": "【狐狸老师】施放攻击时会额外对目标施加易伤，使其受到的伤害提高12%，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1505-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "开不败",
+     "text": "队友持有的【好活当赏】结束时，绯英会将其中的50%转化为自身的【好活当赏】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1505-major3.png"
+    }
+   ]
+  },
+  "1506": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "拳头硬了！",
+     "text": "对指定敌方单体造成等同于「银狼LV.999」50%/100%攻击力的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1506-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "Shoot属性大爆发",
+     "text": "获得5个笑点，对敌方全体造成等同于「银狼LV.999」80%/160%攻击力的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1506-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "无敌玩家，启动！",
+     "text": "进入【无敌玩家】状态并且行动提前100%。\n【无敌玩家】状态下展开结界。「银狼LV.999」持有【好活当赏】时，结界内我方目标每消耗1个战技点，有概率触发1次「银狼LV.999」的【头号补给盲盒】：造成45%/90%的虚数属性欢愉伤害，由敌方全体均分，并随机触发1种效果：\n【超超超大剑】：对生命值最高的敌方目标额外造成等同于本次总伤害值20%的真实伤害；\n【爆爆爆炸蛋】：恢复2个战技点；\n【怪怪怪味豆】：获得3个笑点。\n触发该效果的初始固定概率为100%，成功触发后下一次触发的固定概率降低至当前概率的20%。若触发前目标被消灭则对新入场的敌方目标触发。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1506-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "有我在，把把都是顺风局",
+     "text": "【隐藏分】达到60点后可激活终结技，达到上限后还可溢出240点。\n获得笑点时，「银狼LV.999」获得等量【隐藏分】。每点【隐藏分】使暴击率提高0.2%/0.4%。暴击率达到100%后，其余每点【隐藏分】改为使暴击伤害提高0.4%/0.8%。\n【无敌玩家】状态下，「银狼LV.999」免疫控制类负面状态，无法施放终结技，拥有强化普攻和强化欢愉技，完整施放3次强化普攻后退出【无敌玩家】状态。退出【无敌玩家】状态时【隐藏分】会被清空。\n持有【好活当赏】时，施放普攻、战技对受到攻击的敌方目标造成20%/40%的虚数属性欢愉伤害，强化普攻的技能伤害改为相同倍率的欢愉伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1506-talent.png"
+    },
+    {
+     "key": "elation",
+     "label": "欢愉技",
+     "name": "殿堂级操作回放",
+     "text": "获得15点【隐藏分】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1506-elation.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "假结局速通攻略",
+     "text": "速度大于等于160时，使自身欢愉度提高50%，之后每超过1点速度使自身欢愉度提高2%，最多计入100点超出的速度。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1506-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "真结局解锁条件",
+     "text": "若施放欢愉技计入的笑点大于等于20个，额外获得20点【隐藏分】（若大于等于40个，再额外获得20点）。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1506-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "隐藏关卡全成就",
+     "text": "进入【无敌玩家】状态后，获得20点【隐藏分】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1506-major3.png"
+    }
+   ]
+  },
+  "1507": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "残锋，掠尽",
+     "text": "对指定敌方单体造成等同于千冶•刃25%/50%生命上限的火属性伤害，并使目标陷入嘲讽状态，持续1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1507-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "刃下，归葬",
+     "text": "消耗等同于千冶•刃生命上限10%的生命值对敌方全体造成等同于千冶•刃36.0%/72.0%生命上限的火属性伤害，并额外造成4次伤害，每次伤害对随机敌方单体造成等同于千冶•刃12.0%/24.0%生命上限的火属性伤害。\n若当前生命值不足，施放战技时千冶•刃的当前生命值降低至1点。\n未处于【无量忿怒】状态或当前生命值小于等于1时，千冶•刃无法施放战技。\n施放战技时不消耗战技点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1507-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "骸骨当炉，血肉即薪",
+     "text": "使敌方全体陷入【煞火缠身】，【煞火缠身】状态下的敌方目标防御力降低20%/30%，受到的伤害提高30%/50%，持续2回合。随后消耗等同于千冶•刃生命上限20%的生命值展开结界，结界持续期间，千冶•刃获得【无量忿怒】状态。\n【无量忿怒】状态下暴击率提高20%，暴击伤害提高30%/60%，普攻获得强化，同时解放战技并获得全新终结技【千冶铸一，万劫烬灭】，若受到致命攻击时，不会陷入无法战斗状态，但会解除结界退出【无量忿怒】状态并回复等同于自身50%生命上限的生命值。\n获得【无量忿怒】状态时，行动序列上出现对应倒计时，倒计时固定拥有70速度，倒计时回合开始时结界解除且退出【无量忿怒】状态。\n若当前生命值不足，施放本技能时千冶•刃的当前生命值降低至1点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1507-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "因果尽偿",
+     "text": "结界持续期间，我方目标每次攻击敌方后，使对应敌方目标陷入【煞火缠身】状态并使千冶•刃获得1点充能，当充能达到9点且当前生命值大于1时，消耗9点充能，恢复15.0/25.0点能量，并使千冶•刃额外施放1次战技，本次战技视为追加攻击。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1507-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "十方无赦",
+     "text": "立即攻击一定范围内的所有敌人，进入战斗后，使敌方全体陷入嘲讽状态，持续1回合，并使自身受到的伤害降低90%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1507-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "百炼骨",
+     "text": "千冶•刃可积攒最多80点溢出能量，施放终结技后清空并恢复相应的能量值。战斗开始时或结界解除时，若能量不足75%则立刻恢复至75%。当能量恢复至上限时解除自身所有负面效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1507-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "千锻魂",
+     "text": "结界持续期间，被敌方攻击的概率提高，自身受到的伤害降低50%，受到的治疗量提高50%，且受到攻击后使对应目标陷入【煞火缠身】状态并使千冶•刃获得1点充能。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1507-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "万淬心",
+     "text": "结界持续期间，我方目标造成的伤害提高50%，我方队伍中存在除千冶•刃之外的「虚无」命途角色时，使我方目标造成的终结技伤害提高75%，否则，使千冶•刃造成的伤害额外提高75%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1507-major3.png"
+    }
+   ]
+  },
+  "1508": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "八极拳",
+     "text": "对指定敌方单体造成远坂凛50%/100%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1508-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "宝石剑•泽尔里奇",
+     "text": "对指定敌方单体造成远坂凛90%/180%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1508-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "山脉震撼•明星之薪",
+     "text": "对指定敌方单体造成等同于远坂凛300%/600%攻击力的量子属性属性伤害，同时对其他敌方目标造成等同于远坂凛100%/200%攻击力的量子属性属性伤害。施放时，为我方恢复1个战技点，并使敌方全体受到的伤害提高10%/20%,持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1508-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "宝石魔术",
+     "text": "进入战斗时，获得一定数量的【宝石能量】。我方单位目标消耗或恢复战技点时，使其暴击伤害提高35%/70%，持续2回合，且每消耗或恢复1点战技点就使远坂凛获得【宝石能量】。若远坂凛持有的【宝石能量】大于等于15点或当前战技点大于等于7点时，战技强化为【第二魔法实验】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1508-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "转换充能",
+     "text": "使用秘技后，下一次战斗开始时获得10点【宝石能量】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1508-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "秉持优雅",
+     "text": "远坂凛在场时，战技点上限额外增加2点。进入战斗时,远坂凛的攻击力提高150%，量子属性抗性穿透提高15%，若Archer在队伍中，Archer也会获得该效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1508-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "淑女风范",
+     "text": "进入战斗时和施放强化战技后，远坂凛的速度提高20%，持续3回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1508-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "财源广进",
+     "text": "远坂凛施放终结技时，获得12点【宝石能量】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1508-major3.png"
+    }
+   ]
+  },
+  "1509": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "漫不经心",
+     "text": "对敌方单体造成等同于吉尔伽美什50%/100%攻击力的雷属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1509-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "王之财宝",
+     "text": "获得【王来承认】,使自身造成伤害时无视目标15%/30%的防御力,持续3回合。\n对指定敌方单体造成等同于吉尔伽美什140%/280%攻击力的雷属性属性伤害,对相邻目标造成等同于吉尔伽美什70%/140%攻击力的雷属性属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1509-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "天地乖离•开辟之星",
+     "text": "对敌方全体造成等同于吉尔伽美什200%/400%攻击力的雷属性属性伤害。并额外造成10次伤害,每次对敌方随机单体造成等同于吉尔伽美什50%/100%攻击力的雷属性属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1509-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "「尽情取悦本王吧」",
+     "text": "我方队友施放终结技时,吉尔伽美什获得【王来背负】,使自身造成的终结技伤害提高20%/40%,持续3回合。\n初始自身回合开始时自动施放普攻。我方其他目标行动时,吉尔伽美什获得1点【兴致】,每拥有1点【兴致】使自身速度提高10%。\n当【兴致】首次达到10点时,进入【来兴致了!】状态,该状态下仅能施放战技,且持续整场战斗。施放战技后,清空自身【兴致】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1509-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "天之锁",
+     "text": "使用秘技后，制造1片持续若干秒的特殊领域，处于特殊领域内的敌人陷入【王来允许】状态，【王来允许】状态下的敌人会停止所有行动。\n主动攻击陷入【王来允许】的敌人进入战斗时，使所有处于【王来允许】状态的敌人同时进入战斗，进入战斗后对敌方全体造成雷属性伤害，且吉尔伽美什立即获得3点【兴致】。我方制造的领域效果最多存在 1 个。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1509-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "史诗的源头",
+     "text": "吉尔伽美什施放终结技时，获得2点【兴致】。我方其他角色施放终结技时，吉尔伽美什额外获得2点【兴致】，并固定恢复等同于本次消耗能量值30%的能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1509-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "英雄的孤傲",
+     "text": "本场战斗中，吉尔伽美什每获得1点【兴致】，使自身暴击伤害提高25%，该效果最多叠加6层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1509-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "王霸的竞逐",
+     "text": "吉尔伽美什在场时，使我方全体目标攻击力提高20%，暴击伤害提高20%。若目标能量上限大于140，每超过1点能量上限使攻击力和暴击伤害额外提高1%，最多额外提高100%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1509-major3.png"
+    }
+   ]
+  },
+  "1510": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "点燃第一里航标",
+     "text": "对敌方单体造成等同于姬子•启行50%/100%攻击力的火属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1510-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "升起领航的烽火",
+     "text": "施放战技后立即恢复所有助战技使用次数，姬子•启行获得【领航旗语】，持续3回合，姬子•启行每回合开始时持续回合数减1。当姬子•启行拥有【领航旗语】时，我方全体造成的伤害提高10%/20%，每个回合开始时，立即恢复1次助战技使用次数。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1510-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "我们，亦是逐星的巨人",
+     "text": "立即操控「拓星者」，「拓星者」拥有可对敌方发动6次的【超频粒子光束】或消耗【源能】发动的【轨道歼灭脉冲】，对指定敌方单体最多造成等同于姬子•启行381%/762%攻击力的火属性伤害，对其他目标最多造成等同于姬子•启行126%/252%攻击力的火属性伤害。\n当【超频粒子光束】次数耗尽时，会自动发动【轨道歼灭脉冲】，随后发动最后一击，造成3次伤害，每次伤害对敌方随机单体造成等同于姬子•启行40%/80%攻击力的火属性伤害。\n施放【超频粒子光束】或【轨道歼灭脉冲】对场上所有敌方造成致命伤害或敌方无法被继续削减生命值时，会立即发动最后一击。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1510-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "共赴灼热的远征",
+     "text": "姬子•启行在场时立即展开境界【拓星视界】，场上出现「拓星者」，并使我方全体角色获得1次助战技使用次数。我方角色可使用助战技呼唤「拓星者」攻击敌人。\n使用助战技视为姬子·启行施放了战技，姬子•启行获得全属性抗性穿透提高10%/20%、暴击伤害提高40%/80%，攻击时可无视弱点属性削减敌方韧性，击破弱点时，触发火属性的弱点击破效果。\n除姬子•启行外的我方角色使用助战技时，会使其恢复能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1510-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "拓星巡航",
+     "text": "姬子•启行在队伍中时，使秘技点上限提高3点。\n使用秘技后进入持续30秒的【巡航】状态，主动施放秘技消耗2点秘技点，立即攻击一定范围内的所有敌人。进入战斗后，每个波次开始时立即施放1次战技。\n若攻击普通敌人则立即将其消灭，不会进入战斗。未击中敌人时不消耗秘技点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1510-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "人类该向何处去",
+     "text": "姬子•启行使用助战技不消耗助战技使用次数。回合开始时，若当前助战技使用次数等于当前使用次数上限，姬子•启行额外恢复5点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1510-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "列车的脉搏在轰鸣",
+     "text": "除姬子•启行外的开拓同行角色使用助战技时，该角色会立即获得1个可插入施放终结技的额外回合，因助战技获得的额外回合不会重复触发此行迹效果。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1510-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "银轨在旷古中静默",
+     "text": "施放终结技时，立即获得3点【源能】。若当前【源能】大于等于3点施放【轨道歼灭脉冲】攻击时，【轨道歼灭脉冲】对敌方随机单体造成的伤害倍率提高30%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1510-major3.png"
+    }
+   ]
+  },
+  "1511": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "点星，开幕！",
+     "text": "对指定敌方单体造成25%/50%的量子属性欢愉伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1511-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "此乃令使，阿哈认证™",
+     "text": "使除自身以外的指定我方单体角色获得【「欢愉」令使】状态，随后立即发动追加攻击，对敌方全体造成25%/50%的量子属性欢愉伤害。【「欢愉」令使】状态的目标欢愉度提高并10%/20%在回合开始时使星神★阿哈获得1点【愿力】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1511-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "啊哈！宇宙笑点大爆炸",
+     "text": "使阿哈行动提前20%，星神★阿哈获得【欢愉万相】状态，持续3回合，星神★阿哈每回合开始时持续时间减1。对敌方全体造成120%/200%的量子属性欢愉伤害，随后造成5次伤害，每次伤害对敌方随机单体造成36%/60%的量子属性欢愉伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1511-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "与祂共演，奇迹新篇",
+     "text": "【愿力】达到8点后可激活终结技，达到上限后还可溢出至10点。星神★阿哈在施放普攻、战技、欢愉技后获得1点【愿力】。我方笑点首次达到40点后，星神★阿哈将立即获得1点【愿力】，随后使我方全体暴击伤害提高20%/40%，持续3回合，阿哈回合结束后可再次触发。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1511-talent.png"
+    },
+    {
+     "key": "elation",
+     "label": "欢愉技",
+     "name": "满月，是神在的时间",
+     "text": "无视参演编号，始终在阿哈时刻最后施放。对敌方全体造成30%/60%的量子属性欢愉伤害，并基于本次阿哈时刻我方目标造成的非真实伤害总和的20%造成真实伤害，由敌方全体均分。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1511-elation.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "愚弄众神的玩笑",
+     "text": "战技的追加攻击额外造成持有【「欢愉」令使】状态的目标的对应属性欢愉伤害并恢复战技点。本次额外造成的欢愉伤害不视为1次攻击。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1511-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "戏中人的异想国",
+     "text": "受到队友提供的治疗效果或护盾时，获得【愿力】，最多触发1次，施放终结技后重置可触发次数。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1511-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "盒中蕴藏的世界",
+     "text": "当星神★阿哈的速度大于等于125/150点时，欢愉度分别提高不同比例。战斗开始时，使自身行动提前。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1511-major3.png"
+    }
+   ]
+  },
+  "1512": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "音浪，为海风定调",
+     "text": "对敌方单体造成等同于知更鸟•晴歌25%/50%生命上限的风属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1512-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "盛夏是灵魂的乐手",
+     "text": "召唤忆灵「晴空乐手」贝茜。若任意「晴空乐手」已在场，为其回复等同于「晴空乐手」生命上限50%/100%的生命值，并获得6点气氛值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1512-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "跃入这片蔚蓝狂想",
+     "text": "使除知更鸟•晴歌外的指定我方单体角色行动提前100%并固定恢复等同于12.0%/20.0%能量上限的能量。随后使其获得【特邀嘉宾】效果，持有【特邀嘉宾】的角色及其召唤物攻击时额外使知更鸟获得2点气氛值，且无法使其他友方目标获得行动提前效果，持续2回合。该角色每回合开始时持续回合数减1。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1512-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "巡游在无界的天空",
+     "text": "忆灵「晴空乐手」初始拥有等同于知更鸟•晴歌70%生命上限的生命上限和等同于知更鸟•晴歌180%速度的速度。我方目标施放攻击时，或在任意目标回合第一次提供治疗效果或护盾时，知更鸟•晴歌获得1点气氛值，上限50点。「晴空乐手」贝茜在场时，若知更鸟的气氛值大于等于6点，立即召唤「晴空乐手」啾米，若气氛值大于等于12点，立即召唤「晴空乐手」派丁。当「晴空乐手」全员登台后，解除知更鸟•晴歌与「晴空乐手」陷入的所有控制类负面状态、进入【Fever】状态并展开结界，结界内我方目标造成伤害时无视敌方目标（10.0%/15.0%+气氛值*0.5）%防御力。\n处于【Fever】状态时，知更鸟•晴歌与「晴空乐手」免疫控制类负面状态，【Fever】状态结束前知更鸟·晴歌不会进入自己的回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1512-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "我们自成旋律",
+     "text": "使用秘技后，使下一次战斗开始时行动提前20%，立即获得6点气氛值，并使我方全体造成的伤害提高30%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1512-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "偏离和弦",
+     "text": "我方目标使知更鸟•晴歌获得气氛值时，若攻击力大于知更鸟•晴歌，则使该目标的攻击力提高等同于知更鸟•晴歌的生命上限的(16%+气氛值*0.4%)，否则使该目标的暴击伤害提高（40%+气氛值*1.5%），持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1512-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "即兴蓝调",
+     "text": "知更鸟•晴歌或「晴空乐手」受到队友提供的治疗效果或护盾时，使知更鸟•晴歌获得12层【律动】，上限12层。知更鸟•晴歌在任意目标回合内第一次获得气氛值时若持有【律动】，则消耗1层【律动】并固定恢复3点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1512-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "重构谐乐",
+     "text": "知更鸟•晴歌与「晴空乐手」的暴击率提高50%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1512-major3.png"
+    }
+   ]
+  },
+  "1513": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "激流，正中红心",
+     "text": "对指定敌方单体造成等同于砂金•戏浪50%/100%攻击力的量子属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1513-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "绝杀，热砂沸腾",
+     "text": "对敌方全体造成等同于砂金•戏浪120%/240%攻击力的量子属性伤害，获得4个笑点和4点【热意】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1513-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "胜局，凌越飓浪之上",
+     "text": "对敌方全体造成等同于砂金•戏浪240%/400%攻击力的量子属性伤害，获得6个笑点和8点【热意】。并使自身速度提高12%/30%，持续4回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1513-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "抛注，听深渊回响",
+     "text": "砂金•戏浪的【好活当赏】的持续时间增加1回合。队友施放攻击后，砂金•戏浪获得1点【热意】以及1个笑点，【热意】上限为30点。\n【热意】达到10点时，砂金•戏浪会立即施放1次固定计入20笑点的【举杯！敬炽烈一夏】，并在施放后使自身下一次在阿哈时刻中施放的欢愉技强化为【All in！敬炽烈一夏】。\n砂金•戏浪持有【好活当赏】时，战技额外对敌方全体造成20%/40%量子属性欢愉伤害，终结技额外对敌方全体造成36%/72%量子属性欢愉伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1513-talent.png"
+    },
+    {
+     "key": "elation",
+     "label": "欢愉技",
+     "name": "举杯！敬炽烈一夏",
+     "text": "对敌方全体造成30%/60%量子属性欢愉伤害，并额外造成10次伤害，每次伤害对随机敌方单体造成9%/18%量子属性欢愉伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1513-elation.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "极乐派对",
+     "text": "速度大于等于140时，使自身欢愉度提高30%，之后每超过1点速度使自身欢愉度额外提高1%，最多计入200点超出的速度。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1513-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "纵享惊涛",
+     "text": "战斗开始时若队伍中存在砂金•戏浪以外的其他「欢愉」命途角色，砂金•戏浪在场时，我方全体欢愉度提高20%，砂金•戏浪额外提高80%。\n战斗开始时若队伍中只存在砂金•戏浪1名「欢愉」命途角色，砂金•戏浪施放欢愉技造成伤害时，被视为发动了追加攻击。队友施放攻击后，砂金•戏浪获得2点【好活当赏】和1个笑点，并使阿哈速度提高25，速度提高效果持续到阿哈时刻结束。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1513-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "旧梦淘金",
+     "text": "暴击伤害提高48%。队友施放普攻、战技、追加攻击或终结技后，使我方全体暴击伤害提高48%，持续3回合，并使砂金•戏浪额外获得2点【热意】，该效果最多触发6次，砂金•戏浪施放战技时重置可触发次数。",
+     "icon": "/modules/honkai-star-rail/assets/skills/1513-major3.png"
+    }
+   ]
+  },
+  "8001": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "再见安打",
+     "text": "对指定敌方单体造成等同于开拓者50%/100%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8001-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "安息全垒打",
+     "text": "对指定敌方单体及其相邻目标造成等同于开拓者62%/125%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8001-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "星尘王牌",
+     "text": "在两种攻击模式中选择其一挥出全力一击。\n【全胜•再见安打】：对指定敌方单体造成等同于开拓者300%/450%攻击力的物理属性伤害。\n【全胜•安息全垒打】：对指定敌方单体造成等同于开拓者180%/270%攻击力的物理属性伤害，并对其相邻目标造成等同于开拓者108%/162%攻击力的物理属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8001-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "牵制盗垒",
+     "text": "每次击破敌方目标的弱点后，攻击力提高10%/20%，该效果最多叠加2层。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8001-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "不灭三振",
+     "text": "使用秘技后立即为我方全体回复等同于各自生命上限15%的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8001-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "蓄势",
+     "text": "战斗开始时，立即恢复15点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8001-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "坚韧",
+     "text": "天赋的效果每层同时使开拓者的防御力提高10%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8001-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "斗志",
+     "text": "施放战技或终结技【全胜•安息全垒打】时，对指定敌方目标造成的伤害提高25%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8001-major3.png"
+    }
+   ]
+  },
+  "8003": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "穿彻坚冰的烈芒",
+     "text": "对指定敌方单体造成等同于开拓者50%/100%攻击力的火属性伤害并叠加1层【灼热意志】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8003-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "炽燃不灭的琥珀",
+     "text": "施放战技后，开拓者受到的伤害降低40%/50%并叠加1层【灼热意志】，此外有100%基础概率使敌方全体陷入嘲讽状态，持续1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8003-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "陷阵无回的炎枪",
+     "text": "对敌方全体造成等同于开拓者50%/100%攻击力+75%/150%防御力的火属性伤害。下一次施放普攻时，自动获得强化且不消耗【灼热意志】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8003-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "筑城者遗宝",
+     "text": "每受到1次攻击，叠加1层【灼热意志】，最多可叠加8层。\n【灼热意志】层数不低于4时，普攻将获得强化，对指定敌方单体及其相邻目标同时造成伤害。\n开拓者施放普攻、战技、终结技后，为我方全体提供能够抵消等同于开拓者4.0%/6.0%防御力+20/80伤害的护盾，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8003-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "守护者召令",
+     "text": "使用秘技后，下一次战斗开始时给自身提供能够抵消等同于开拓者30%防御力+384伤害的护盾，持续1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8003-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "强援弱",
+     "text": "施放战技后，我方全体受到的伤害降低15%，持续1回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8003-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "生先死",
+     "text": "开拓者施放强化普攻后，回复等同于自身生命上限5%的生命值。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8003-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "行胜思",
+     "text": "回合开始时，若开拓者持有护盾保护，则攻击力提高15%并恢复5点能量，持续到行动结束。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8003-major3.png"
+    }
+   ]
+  },
+  "8005": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "摇摆的礼仪",
+     "text": "对指定敌方单体造成等同于开拓者50%/100%攻击力的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8005-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "中场馈赠的雨",
+     "text": "对指定敌方单体造成等同于开拓者25%/50%攻击力的虚数属性伤害，并额外造成4次伤害。每次伤害对随机敌方单体造成等同于开拓者25%/50%攻击力的虚数属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8005-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "喧嚣的舞灯巡游",
+     "text": "为我方全体附上【伴舞】效果，持续3回合，开拓者每回合开始时持续回合数减1。持有【伴舞】的我方目标击破特攻提高15%/30%，并且攻击处于弱点击破状态下的敌方目标后，会将本次攻击的削韧值转化为1次超击破伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8005-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "全屏段的高空踏歌",
+     "text": "当有敌方目标的弱点被击破时，开拓者立即恢复5.0/10.0点能量。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8005-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "即刻！独奏团",
+     "text": "使用秘技后，下一次战斗开始时使我方全体的击破特攻提高30%，持续2回合。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8005-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "卫我起舞",
+     "text": "当场上敌方目标数量等于5或以上/4/3/2/1名时，【伴舞】效果触发的超击破伤害提高20%/30%/40%/50%/60%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8005-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "随波逐流",
+     "text": "施放战技时，第一次伤害的削韧值额外提高100%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8005-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "剧院之帽",
+     "text": "我方目标造成弱点击破后额外使敌方目标行动延后30%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8005-major3.png"
+    }
+   ]
+  },
+  "8007": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "包在我身上！",
+     "text": "对指定敌方单体造成等同于开拓者50%/100%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8007-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "就决定是你了！",
+     "text": "召唤忆灵迷迷。若迷迷已在场，为迷迷回复等同于迷迷生命上限30%/60%的生命值，并且使迷迷获得10%充能。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8007-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "一起上吧，迷迷！",
+     "text": "召唤忆灵迷迷。使迷迷获得40%充能，随后使迷迷对敌方全体造成等同于迷迷120%/240%攻击力的冰属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8007-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "无所不能的伙伴",
+     "text": "忆灵迷迷初始拥有130点速度和等同于开拓者50%/80%生命上限+400/640的生命上限。我方全体每累计恢复10点能量，迷迷都会获得1%充能。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8007-talent.png"
+    },
+    {
+     "key": "secret",
+     "label": "秘技",
+     "name": "记忆如往日重现",
+     "text": "使用秘技后，制造1片持续10秒的特殊领域。处于特殊领域内的敌人陷入时停状态。时停状态下的敌人会停止所有行动。\n与处于时停状态下的敌人进入战斗后，使敌方全体行动延后50%，随后对敌方全体造成等同于开拓者100%攻击力的冰属性伤害。\n我方制造的领域效果最多存在1个。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8007-secret.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "追念之权杖",
+     "text": "战斗开始时，开拓者的行动提前30%。首次召唤迷迷时，使迷迷获得40%充能。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8007-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "袖珍的事诗",
+     "text": "迷迷施放【坏人！麻烦！】时，立即获得5%充能。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8007-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "磁石与长链",
+     "text": "持有【迷迷的声援】的我方目标能量上限大于100点时，每超过10点，通过【迷迷的声援】造成的真实伤害倍率额外提高2.0%，最多提高20%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8007-major3.png"
+    }
+   ]
+  },
+  "8009": {
+   "skills": [
+    {
+     "key": "basic",
+     "label": "普攻",
+     "name": "此即应援",
+     "text": "对指定敌方单体造成等同于开拓者50%/100%攻击力的雷属性伤害。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8009-basic.png"
+    },
+    {
+     "key": "skill",
+     "label": "战技",
+     "name": "风暴甚是喧嚣",
+     "text": "对敌方全体造成等同于开拓者30%/60%攻击力的雷属性伤害，获得20点【好活当赏】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8009-skill.png"
+    },
+    {
+     "key": "ultimate",
+     "label": "终结技",
+     "name": "放心飞，开拓永相随！",
+     "text": "获得5个笑点，使指定我方单体暴击伤害提高30%/50%，持续3回合，并解除该目标的控制类负面状态。\n若目标拥有欢愉技，目标额外获得10点【好活当赏】，并使其立即施放1次固定计入20笑点的欢愉技，若欢愉技施放前敌方目标被消灭则对新入场的敌方目标发动欢愉技。\n若目标不拥有欢愉技，使其行动提前50%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8009-ultimate.png"
+    },
+    {
+     "key": "talent",
+     "label": "天赋",
+     "name": "英雄一笑，生死难料",
+     "text": "施放攻击后，固定恢复10点能量并获得3个笑点。\n开拓者持有【好活当赏】时，战技对敌方全体额外造成15%/30%的雷属性欢愉伤害，此伤害使用我方最高的【好活当赏】数值计算。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8009-talent.png"
+    },
+    {
+     "key": "elation",
+     "label": "欢愉技",
+     "name": "我说欢愉，你耳朵聋吗？",
+     "text": "造成8次伤害，每次对敌方随机单体造成10%/20%的雷属性欢愉伤害。最后造成30%/60%的雷属性欢愉伤害，由敌方全体均分。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8009-elation.png"
+    }
+   ],
+   "majorTraces": [
+    {
+     "key": "major1",
+     "name": "快哉快哉",
+     "text": "若开拓者的攻击力高于1000点，每超过200点攻击力可使自身欢愉度提高10%，最多提高60%。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8009-major1.png"
+    },
+    {
+     "key": "major2",
+     "name": "跟你爆了",
+     "text": "自身暴击率提高15%。施放终结技后，为我方恢复1个战技点。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8009-major2.png"
+    },
+    {
+     "key": "major3",
+     "name": "阿哈咬它！",
+     "text": "我方目标施放欢愉技后，开拓者下一次施放战技时额外获得2点【好活当赏】。",
+     "icon": "/modules/honkai-star-rail/assets/skills/8009-major3.png"
+    }
+   ]
+  }
+ }
+}

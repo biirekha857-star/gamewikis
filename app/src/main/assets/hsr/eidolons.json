@@ -1,0 +1,4197 @@
+{
+ "1001": [
+  {
+   "rank": 1,
+   "name": "记忆中的你",
+   "text": "终结技每冻结1个目标，为三月七恢复6点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1001-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1001-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "记忆中的它",
+   "text": "进入战斗时，为当前生命值百分比最低的我方目标提供等同于三月七24%防御力+320的护盾，持续3回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1001-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1001-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "记忆中的一切",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1001-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1001-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "不愿再失去",
+   "text": "天赋的反击效果每回合可触发的次数增加1次。使反击造成的伤害值提高，提高数值等同于三月七防御力的30%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1001-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1001-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "不想再忘却",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1001-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1001-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "就这样，一直…",
+   "text": "在战技提供的护盾保护下的我方目标，每回合开始时回复等同于各自4%生命上限+106的生命值。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1001-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1001-6-art.webp"
+  }
+ ],
+ "1002": [
+  {
+   "rank": 1,
+   "name": "穷高极天，亢盈难久",
+   "text": "当击中的敌方目标当前生命值百分比大于等于50%时，暴击率提高12%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1002-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1002-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "威制八毒，灭却炎烟",
+   "text": "天赋的冷却时间减少1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1002-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1002-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "幽明变化，自在蟠跃",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1002-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1002-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "奋迅三昧，如日空居",
+   "text": "施放终结技消灭敌方目标时，丹恒立即行动。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1002-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1002-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "一渧天水，六虚洪流",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1002-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1002-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "须绳缚身，沉潜勿用",
+   "text": "战技触发的减速状态使目标的速度额外降低8%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1002-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1002-6-art.webp"
+  }
+ ],
+ "1003": [
+  {
+   "rank": 1,
+   "name": "童年",
+   "text": "【乘胜追击】触发后，姬子的速度提高20%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1003-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1003-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "邂逅",
+   "text": "对当前生命值百分比小于等于50%的敌方目标造成的伤害提高15%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1003-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1003-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "自我",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1003-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1003-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "投入",
+   "text": "施放战技对敌方目标造成弱点击破时，姬子额外获得1点充能。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1003-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1003-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "梦想",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1003-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1003-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "开拓！",
+   "text": "终结技额外造成2次伤害，对随机敌方单体各造成等同于原伤害40%的火属性伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1003-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1003-6-art.webp"
+  }
+ ],
+ "1004": [
+  {
+   "rank": 1,
+   "name": "名的传承",
+   "text": "施放终结技后，瓦尔特获得强化，在随后2次施放普攻或战技时额外对敌方目标造成1次附加伤害。施放普攻造成的附加伤害等同于普攻伤害倍率的50%，施放战技造成的附加伤害等同于战技伤害倍率的80%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1004-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1004-1-art.webp",
+   "enhancedText": "施放战技或终结技击中【失重】状态下的目标后，额外造成1次等同于终结技伤害倍率40%的虚数属性附加伤害。该效果每个目标每次受到攻击最多触发1次。"
+  },
+  {
+   "rank": 2,
+   "name": "星的凝聚",
+   "text": "触发天赋时，瓦尔特恢复3点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1004-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1004-2-art.webp",
+   "enhancedText": "触发天赋时，瓦尔特恢复3点能量。"
+  },
+  {
+   "rank": 3,
+   "name": "和平的祈愿",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1004-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1004-3-art.webp",
+   "enhancedText": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。"
+  },
+  {
+   "rank": 4,
+   "name": "义的名号",
+   "text": "施放战技时，使受到攻击的敌方目标速度降低的基础概率提高35%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1004-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1004-4-art.webp",
+   "enhancedText": "【失重】状态下的敌方目标全属性抗性降低30%。"
+  },
+  {
+   "rank": 5,
+   "name": "善的力量",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1004-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1004-5-art.webp",
+   "enhancedText": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。"
+  },
+  {
+   "rank": 6,
+   "name": "光明的未来",
+   "text": "施放战技时，对随机敌方单体额外造成1次伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1004-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1004-6-art.webp",
+   "enhancedText": "施放战技或终结技击中减速状态下的敌方目标时，造成伤害的暴击率提高30%，暴击伤害提高60%。"
+  }
+ ],
+ "1005": [
+  {
+   "rank": 1,
+   "name": "无穷动！无穷",
+   "text": "天赋触发追加攻击时，有100%的基础概率使目标受到的持续伤害提高30%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1005-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1005-1-art.webp",
+   "enhancedText": "施放攻击时，有100%的基础概率使目标受到的持续伤害提高30%，持续2回合。"
+  },
+  {
+   "rank": 2,
+   "name": "狂想者，呜咽",
+   "text": "卡芙卡在场时，我方全体造成的持续伤害提高25%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1005-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1005-2-art.webp",
+   "enhancedText": "卡芙卡在场时，我方全体造成的持续伤害提高33%。"
+  },
+  {
+   "rank": 3,
+   "name": "我赞美，即兴",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1005-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1005-3-art.webp",
+   "enhancedText": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。"
+  },
+  {
+   "rank": 4,
+   "name": "把宣叙呈献给",
+   "text": "当敌方目标承受的由卡芙卡造成的触电状态产生伤害时，额外为卡芙卡恢复2点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1005-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1005-4-art.webp",
+   "enhancedText": "当敌方目标承受的由卡芙卡造成的触电状态产生伤害时，额外为卡芙卡恢复2点能量。"
+  },
+  {
+   "rank": 5,
+   "name": "只有今晚奏鸣",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1005-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1005-5-art.webp",
+   "enhancedText": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。"
+  },
+  {
+   "rank": 6,
+   "name": "回旋，悄悄地",
+   "text": "终结技、秘技与天赋触发的追加攻击使敌方目标陷入的触电状态的伤害倍率提高156%，并使触电状态的持续时间增加1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1005-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1005-6-art.webp",
+   "enhancedText": "终结技、秘技与天赋触发的追加攻击使敌方目标陷入的触电状态的伤害倍率提高156%，并使触电状态的持续时间增加1回合。"
+  }
+ ],
+ "1006": [
+  {
+   "rank": 1,
+   "name": "社会工程",
+   "text": "施放终结技攻击敌方目标后，目标每有1个负面效果，银狼恢复7点能量。该效果在每次终结技攻击中最多生效5次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1006-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1006-1-art.webp",
+   "enhancedText": "施放终结技攻击敌方目标后，目标每有1个负面效果，银狼恢复7点能量。该效果在每次终结技攻击中最多生效5次。"
+  },
+  {
+   "rank": 2,
+   "name": "僵尸网络",
+   "text": "在敌方目标进入战斗时，使其效果抵抗降低20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1006-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1006-2-art.webp",
+   "enhancedText": "在敌方目标进入战斗时，使其受到的伤害提高20%。当敌方目标受到我方目标攻击时，银狼有100%的基础概率给受到攻击的敌方目标植入1个随机【缺陷】。"
+  },
+  {
+   "rank": 3,
+   "name": "攻击载荷",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1006-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1006-3-art.webp",
+   "enhancedText": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。"
+  },
+  {
+   "rank": 4,
+   "name": "反弹端口",
+   "text": "施放终结技攻击敌方目标后，目标每有1个负面效果，则额外造成等同于银狼20%攻击力的量子属性附加伤害。该效果在每次终结技攻击中最多触发5次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1006-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1006-4-art.webp",
+   "enhancedText": "施放终结技攻击敌方目标后，目标每有1个负面效果，则额外造成等同于银狼20%攻击力的量子属性附加伤害。该效果在每次终结技攻击中对每个目标最多触发5次。"
+  },
+  {
+   "rank": 5,
+   "name": "暴力破解",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1006-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1006-5-art.webp",
+   "enhancedText": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。"
+  },
+  {
+   "rank": 6,
+   "name": "重叠网络",
+   "text": "敌方目标每有1个负面效果，银狼对其造成的伤害提高20%，最多提高100%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1006-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1006-6-art.webp",
+   "enhancedText": "敌方目标每有1个负面效果，银狼对其造成的伤害提高20%，最多提高100%。"
+  }
+ ],
+ "1008": [
+  {
+   "rank": 1,
+   "name": "万死不辞",
+   "text": "当前生命值百分比小于等于50%时，战技造成的伤害提高10%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1008-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1008-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "除制去缚",
+   "text": "施放战技、终结技时，解除自身的1个负面效果。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1008-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1008-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "重剑强攻",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1008-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1008-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "绝处反击",
+   "text": "进入战斗后，受到致命攻击时阿兰不会陷入无法战斗状态，并立即回复至自身生命上限的25%。该效果在触发1次后或持续2回合后自动解除。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1008-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1008-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "全力倾注",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1008-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1008-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "以身作引",
+   "text": "当前生命值百分比小于等于50%时，终结技造成的伤害提高20%，且对相邻目标的伤害倍率提高到与主目标相同的伤害倍率。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1008-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1008-6-art.webp"
+  }
+ ],
+ "1009": [
+  {
+   "rank": 1,
+   "name": "星有无言之歌",
+   "text": "施放战技时，对敌方随机单体额外造成1次伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1009-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1009-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "月见圆缺之意",
+   "text": "施放终结技时，艾丝妲下回合不会减少蓄能层数。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1009-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1009-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "黄道陨石之变",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1009-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1009-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "极光显现之时",
+   "text": "天赋的蓄能层数大于等于2时，艾丝妲的能量恢复效率提高15%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1009-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1009-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "深空天体之谜",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1009-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1009-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "眠于银河之下",
+   "text": "天赋每回合减少的蓄能层数降低1。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1009-6.webp"
+  }
+ ],
+ "1013": [
+  {
+   "rank": 1,
+   "name": "落井当下石",
+   "text": "施放普攻时，若指定敌方单体生命值百分比小于等于50%，则额外造成等同于黑塔40%攻击力的冰属性附加伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1013-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1013-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "得胜必追击",
+   "text": "天赋每触发1次，自身暴击率提高3%，该效果最多叠加5层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1013-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1013-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "我就是这样女子",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1013-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1013-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "打人要打脸",
+   "text": "触发天赋时造成的伤害提高10%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1013-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1013-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "骂人不留口",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1013-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1013-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "世上没人能负我",
+   "text": "施放终结技后，攻击力提高25%，持续1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1013-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1013-6-art.webp"
+  }
+ ],
+ "1014": [
+  {
+   "rank": 1,
+   "name": "失落的白垩坚城",
+   "text": "Saber造成的终结技伤害提高60%。Saber施放普攻或战技后，获得1点【炉心共鸣】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1014-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1014-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "尘封的圆桌誓言",
+   "text": "本场战斗中每获得1点【炉心共鸣】，使Saber造成的伤害无视目标1%的防御力，该效果最多叠加15层。触发【炉心共鸣】提高战技倍率的效果时，每点【炉心共鸣】额外使本次战技的伤害倍率提高7%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1014-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1014-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "十五个世纪的追寻",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1014-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1014-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "十六个冬日的奇遇",
+   "text": "Saber的风属性抗性穿透提高8%。施放终结技后，Saber的风属性抗性穿透提高4%，该效果最多叠加3层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1014-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1014-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "于抵达理想的黎明",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1014-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1014-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "守护命运长夜",
+   "text": "Saber造成的终结技伤害的风属性抗性穿透提高20% ，行迹【湖之祝福】可积攒的溢出能量提高到200点。进入战斗首次施放终结技后，为Saber固定恢复300点能量，该效果每再施放3次终结技可触发1次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1014-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1014-6-art.webp"
+  }
+ ],
+ "1015": [
+  {
+   "rank": 1,
+   "name": "未曾触及的理想",
+   "text": "单个回合内施放3次战技后，为我方恢复2个战技点。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1015-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1015-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "未能实现的幸福",
+   "text": "施放终结技时，使敌方目标的量子属性的抗性降低20%，并为其添加量子属性弱点，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1015-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1015-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "难为凡庸的意气",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1015-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1015-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "难称英雄的一生",
+   "text": "造成的终结技伤害提高150%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1015-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1015-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "无铭孤影的守望",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1015-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1015-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "无尽徘徊的巡礼",
+   "text": "回合开始时为我方恢复1个战技点。自身战技提供的伤害提高效果可以叠加的上限层数提高1层。造成的战技伤害无视20%的防御力。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1015-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1015-6-art.webp"
+  }
+ ],
+ "1101": [
+  {
+   "rank": 1,
+   "name": "养精蓄锐",
+   "text": "施放战技时，有50%固定概率恢复1个战技点，该效果有1回合的触发冷却。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1101-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1101-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "快速行军",
+   "text": "施放战技时，被指定的我方目标在行动后速度提高30%，持续1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1101-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1101-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "鼓炮齐鸣",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1101-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1101-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "攻其不备",
+   "text": "我方其他角色对弱点为风属性的敌方目标施放普攻后，布洛妮娅立即进行1次追加攻击，对该目标造成等同于普攻伤害80%的风属性伤害，该效果每回合可触发1次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1101-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1101-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "所向克捷",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1101-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1101-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "气贯长虹",
+   "text": "战技对指定我方目标造成的伤害提高效果的持续时间增加1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1101-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1101-6-art.webp"
+  }
+ ],
+ "1102": [
+  {
+   "rank": 1,
+   "name": "斩尽",
+   "text": "对当前生命值百分比小于等于80%的敌方目标造成伤害时，暴击率提高15%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1102-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1102-1-art.webp",
+   "enhancedText": "对当前生命值百分比小于等于80%的敌方目标造成伤害时，暴击率提高15%且无视目标20%的防御力。"
+  },
+  {
+   "rank": 2,
+   "name": "蝶舞",
+   "text": "战技的加速效果可以叠加，最多叠加2层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1102-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1102-2-art.webp",
+   "enhancedText": "战技的加速效果可以叠加，最多叠加2层。"
+  },
+  {
+   "rank": 3,
+   "name": "缭乱",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1102-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1102-3-art.webp",
+   "enhancedText": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。"
+  },
+  {
+   "rank": 4,
+   "name": "掠影",
+   "text": "希儿消灭敌方目标时，自身恢复15点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1102-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1102-4-art.webp",
+   "enhancedText": "希儿消灭敌方目标时，自身恢复15点能量。"
+  },
+  {
+   "rank": 5,
+   "name": "锋锐",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1102-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1102-5-art.webp",
+   "enhancedText": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。"
+  },
+  {
+   "rank": 6,
+   "name": "离析",
+   "text": "施放终结技攻击后使受到攻击的敌方单体陷入【乱蝶】状态，持续1回合。【乱蝶】状态下的敌方目标受到攻击后，额外受到1次等同于希儿终结技伤害15%的量子属性附加伤害。若该目标被我方其他目标触发【乱蝶】状态的附加伤害消灭，将不会触发希儿的天赋。\n当希儿陷入无法战斗状态时，敌方目标的【乱蝶】状态被解除。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1102-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1102-6-art.webp",
+   "enhancedText": "施放终结技后使目标陷入【乱蝶】状态，持续3回合。【乱蝶】状态下的敌方目标受到攻击后，额外受到1次等同于希儿本次终结技伤害30%的真实伤害。处于【乱蝶】状态下的敌人被任意单位消灭时，也会触发希儿的天赋。\n当希儿陷入无法战斗状态时，敌方目标的【乱蝶】状态被解除。"
+  }
+ ],
+ "1103": [
+  {
+   "rank": 1,
+   "name": "余音绕梁",
+   "text": "普攻对指定敌方目标的1个随机相邻目标造成等同于普攻伤害60%的雷属性伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1103-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1103-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "安可！",
+   "text": "每触发1次天赋的附加伤害，希露瓦恢复4点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1103-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1103-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "听，齿轮的心跳",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1103-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1103-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "制造噪音吧！",
+   "text": "施放终结技时，有100%基础概率使非触电状态下的敌方目标状态陷入与战技相同的触电状态。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1103-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1103-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "贝洛伯格最强音！",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1103-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1103-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "这一曲，贯穿天穹！",
+   "text": "希露瓦对触电状态下的敌方目标造成的伤害提高30%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1103-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1103-6-art.webp"
+  }
+ ],
+ "1104": [
+  {
+   "rank": 1,
+   "name": "恪尽职守",
+   "text": "释放战技时，使受到攻击的敌方目标陷入冻结状态的基础概率提高35%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1104-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1104-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "余寒",
+   "text": "战技使敌方目标陷入的冻结状态解除后，目标的速度降低20%，持续1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1104-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1104-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "永不陷落",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1104-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1104-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "精诚所至",
+   "text": "杰帕德在场时，我方全体的效果抵抗提高20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1104-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1104-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "拳似寒铁",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1104-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1104-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "不屈的决意",
+   "text": "触发天赋时杰帕德立即行动，且当前生命值的回复量额外增加自身生命上限的50%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1104-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1104-6-art.webp"
+  }
+ ],
+ "1105": [
+  {
+   "rank": 1,
+   "name": "遍识药理",
+   "text": "受到攻击后，若当前生命值百分比小于等于30%，对自身施放1次治疗，回复等同于自身15%生命上限+400的生命值。该效果单场战斗中只能触发1次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1105-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1105-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "临床研学",
+   "text": "施放终结技时，对当前生命值百分比小于等于30%的我方目标附加1回合的持续治疗效果，目标回合开始时为其回复等同于娜塔莎6%生命上限+160的生命值。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1105-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1105-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "对症下药",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1105-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1105-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "妙手回春",
+   "text": "受到攻击后，额外恢复5点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1105-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1105-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "医治未病",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1105-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1105-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "医者仁心",
+   "text": "施放普攻时，额外造成等同于娜塔莎生命上限40%的物理属性伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1105-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1105-6-art.webp"
+  }
+ ],
+ "1106": [
+  {
+   "rank": 1,
+   "name": "胜利反馈",
+   "text": "敌方目标被消灭时，佩拉恢复5点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1106-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1106-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "疾进不止",
+   "text": "施放战技解除增益效果时，速度提高10%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1106-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1106-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "压制升级",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1106-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1106-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "完全剖析",
+   "text": "施放战技时，有100%的基础概率使敌方目标冰属性抗性降低12%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1106-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1106-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "零度妨害",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1106-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1106-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "疲弱追击",
+   "text": "施放攻击后，若敌方目标处于负面效果，则对其造成等同于佩拉40%攻击力的冰属性附加伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1106-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1106-6-art.webp"
+  }
+ ],
+ "1107": [
+  {
+   "rank": 1,
+   "name": "高大的背影",
+   "text": "施放战技后，不会清除敌方目标的【反击标记】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1107-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1107-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "紧紧的拥抱",
+   "text": "施放终结技后攻击力提高30%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1107-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1107-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "冰冷的钢甲",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1107-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1107-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "家人的温暖",
+   "text": "受到攻击后，克拉拉受到的伤害降低30%，效果持续到自己的下个回合开始。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1107-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1107-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "小小的承诺",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1107-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1107-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "长久的陪伴",
+   "text": "我方其他目标遭到攻击后，史瓦罗也有50%的固定概率触发对攻击者的反击，并对攻击目标添加【反击标记】。施放终结技时，额外增加1次强化反击的次数。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1107-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1107-6-art.webp"
+  }
+ ],
+ "1108": [
+  {
+   "rank": 1,
+   "name": "加码的爱",
+   "text": "施放战技时，对敌方随机单体额外造成1次伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1108-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1108-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "热情会传染",
+   "text": "风化状态下的敌方目标被消灭时，使敌方全体有100%的基础概率叠加1层等同于天赋的风化状态。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1108-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1108-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "大数字！",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1108-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1108-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "爱之深，恨之切",
+   "text": "战技击中风化状态大于等于5层的敌方目标时，使其当前承受的风化状态立即产生相当于原伤害8%的伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1108-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1108-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "超大数字！",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1108-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1108-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "消费升级",
+   "text": "天赋施加的风化状态的伤害倍率提高15%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1108-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1108-6-art.webp"
+  }
+ ],
+ "1109": [
+  {
+   "rank": 1,
+   "name": "早睡早起很健康",
+   "text": "战技强化后造成的伤害提高20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1109-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1109-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "吃好喝好长身体",
+   "text": "战技使敌方目标陷入的灼烧状态持续时间增加1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1109-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1109-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "不挑不选全都要",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1109-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1109-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "稀里糊涂没关系",
+   "text": "触发天赋时，有100%基础概率使指定敌方目标的相邻目标也陷入等同于战技的灼烧状态。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1109-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1109-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "好事留名鼹鼠党",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1109-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1109-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "随时准备打坏人",
+   "text": "虎克对灼烧状态下的敌方目标造成的伤害提高20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1109-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1109-6-art.webp"
+  }
+ ],
+ "1110": [
+  {
+   "rank": 1,
+   "name": "远行雪杖的清晨",
+   "text": "为当前生命值百分比小于等于50%的我方目标提供治疗时，玲可的治疗量提高20%，该效果对持续治疗效果也会生效。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1110-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1110-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "便携炉具的正午",
+   "text": "持有【求生反应】的目标被施加负面效果时可抵抗1次负面效果。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1110-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1110-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "雪崩信标的午后",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1110-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1110-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "露营篝火的薄暮",
+   "text": "获得【求生反应】时，使该目标攻击力提高，提高数值等同于玲可3.0%生命上限的攻击力，持续1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1110-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1110-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "极光红茶的新夜",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1110-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1110-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "测绘图纸的黎明",
+   "text": "【求生反应】的生命上限提高效果额外提高，提高数值等同于玲可6.0%的生命上限，并使其效果抵抗提高30%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1110-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1110-6-art.webp"
+  }
+ ],
+ "1111": [
+  {
+   "rank": 1,
+   "name": "争斗不休",
+   "text": "当卢卡行动时，若指定的敌方目标处于裂伤状态，卢卡造成的伤害提高15%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1111-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1111-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "敌弱，我强",
+   "text": "若战技击中的敌方目标弱点为物理属性，获得1层【斗志】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1111-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1111-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "为擂台而生",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1111-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1111-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "百折不回",
+   "text": "每获得1层【斗志】，攻击力提高5%，该效果最多叠加4层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1111-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1111-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "地火之魂",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1111-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1111-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "冠军应得的喝彩",
+   "text": "施放强化普攻的【碎天拳】击中陷入裂伤状态下的敌方目标后，本次强化普攻使用的【直冲拳】每施放过1段攻击，则额外使其当前承受的裂伤状态立即产生1次相当于原伤害8%的伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1111-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1111-6-art.webp"
+  }
+ ],
+ "1112": [
+  {
+   "rank": 1,
+   "name": "未来市场",
+   "text": "陷入【负债证明】状态下的敌方目标受到追加攻击时，将会陷入【被执行】状态，单次攻击内最多生效1次。\n【被执行】使敌方目标受到的追加攻击的暴击伤害提高25%，最多叠加2层。【负债证明】被移除时，【被执行】也会被移除。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1112-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1112-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "善意收购",
+   "text": "账账自身行动并发动攻击后，托帕恢复5点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1112-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1112-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "抓大放小",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1112-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1112-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "敏捷处理",
+   "text": "账账自身回合开始时，托帕的行动提前20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1112-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1112-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "需求膨胀",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1112-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1112-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "激励机制",
+   "text": "账账处于【涨幅惊人！】状态的攻击次数增加1次，且攻击时火属性抗性穿透提高10%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1112-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1112-6-art.webp"
+  }
+ ],
+ "1201": [
+  {
+   "rank": 1,
+   "name": "散勇化骁摸幺鱼",
+   "text": "施放终结技造成的伤害提高10%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1201-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1201-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "棋枰作枕好入眠",
+   "text": "青雀每次触发抽牌时，立即恢复1点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1201-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1201-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "观琼视茕门前清",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1201-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1201-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "帝垣翔鳞和绝张",
+   "text": "施放战技后，有24%的固定概率获得【不求人】状态，持续至本回合结束。\n【不求人】状态下，施放普攻或施放强化普攻后立即进行1次追加攻击，对该目标造成等同于普攻或强化普攻伤害100%的量子属性伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1201-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1201-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "七星流离全不靠",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1201-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1201-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "虚心平意候枭卢",
+   "text": "施放强化普攻后，恢复1个战技点。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1201-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1201-6-art.webp"
+  }
+ ],
+ "1202": [
+  {
+   "rank": 1,
+   "name": "春风得意，时运驰骋",
+   "text": "得到【赐福】的我方单体施放终结技后速度提高20%，持续1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1202-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1202-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "君子惠渥，晏笑承之",
+   "text": "得到【赐福】的我方单体在消灭敌方目标时恢复5点能量，该效果每回合只能触发1次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1202-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1202-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "青丘遗泽",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1202-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1202-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "鸣火机变，度时察势",
+   "text": "【赐福】附加的伤害倍率提高20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1202-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1202-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "绥绥狐魅",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1202-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1202-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "和气生财，泽盈四方",
+   "text": "终结技为我方目标恢复的能量提高10点。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1202-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1202-6-art.webp"
+  }
+ ],
+ "1203": [
+  {
+   "rank": 1,
+   "name": "濯洗生者",
+   "text": "结界生效时我方全体攻击力提高20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1203-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1203-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "净庭赐礼",
+   "text": "触发战技效果时，若指定我方目标当前生命值百分比小于50%，则罗刹提供的治疗量提高30%；若指定我方目标当前生命值百分比大于等于50%，则为其提供能够抵消等同于罗刹18%攻击力+240伤害的护盾，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1203-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1203-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "愚人试探",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1203-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1203-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "荆冠审判",
+   "text": "结界生效时使敌方目标陷入虚弱状态，造成的伤害降低12%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1203-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1203-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "受难之痕",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1203-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1203-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "皆归尘土",
+   "text": "施放终结技时，有100%固定概率使敌方全体全属性抗性降低20%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1203-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1203-6-art.webp"
+  }
+ ],
+ "1204": [
+  {
+   "rank": 1,
+   "name": "星流霆击碎昆冈",
+   "text": "【神君】施放攻击时，对指定敌方单体的相邻目标造成的伤害倍率额外提高，提高数值等同于对主目标伤害倍率的25%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1204-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1204-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "戎戈动地开天阵",
+   "text": "【神君】行动后，景元的普攻、战技、终结技造成的伤害提高20%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1204-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1204-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "移锋惊电冲霄汉",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1204-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1204-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "刃卷横云落玉沙",
+   "text": "【神君】每段攻击后，景元恢复2点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1204-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1204-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "百战弃躯轻死生",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1204-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1204-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "威灵有应破敌雠",
+   "text": "【神君】每段攻击后会使指定敌方目标额外陷入易伤状态。\n易伤状态下的敌方目标受到的伤害提高12%，持续至【神君】本次攻击结束，该效果最多叠加3层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1204-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1204-6-art.webp"
+  }
+ ],
+ "1205": [
+  {
+   "rank": 1,
+   "name": "剑录大限，地狱变相",
+   "text": "终结技对指定敌方单体造成的伤害额外提高，提高数值等同于刃150%本场战斗中累计的已损失生命值。\n本场战斗中累计已损失生命值最高不超过刃生命上限的90%，施放终结技后会清空并进行重新累计。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1205-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1205-1-art.webp",
+   "enhancedText": "强化普攻与终结技对指定敌方单体造成的伤害额外提高，提高数值等同于终结技累计已损失生命值的150%。"
+  },
+  {
+   "rank": 2,
+   "name": "支离旧梦，万端遗恨",
+   "text": "刃处于【地狱变】状态时，暴击率提高15%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1205-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1205-2-art.webp",
+   "enhancedText": "刃处于【地狱变】状态时，暴击率提高15%。"
+  },
+  {
+   "rank": 3,
+   "name": "冶炼玄钢，铣淬寒芒",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1205-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1205-3-art.webp",
+   "enhancedText": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。"
+  },
+  {
+   "rank": 4,
+   "name": "泉台歧路，百骸回春",
+   "text": "当前生命值百分比从大于50%降低至小于等于50%时，生命上限提高20%，该效果最多叠加2层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1205-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1205-4-art.webp",
+   "enhancedText": "当前生命值百分比从大于50%降低至小于等于50%时，生命上限提高20%，该效果最多叠加2层。"
+  },
+  {
+   "rank": 5,
+   "name": "十王判死，业镜悬照",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1205-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1205-5-art.webp",
+   "enhancedText": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。"
+  },
+  {
+   "rank": 6,
+   "name": "命留魂销，复返此身",
+   "text": "充能的层数上限降低至4层。天赋触发追加攻击造成的伤害额外提高，提高数值等同于刃50%的生命上限。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1205-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1205-6-art.webp",
+   "enhancedText": "充能的层数上限降低至4层。天赋触发追加攻击造成的伤害额外提高，提高数值等同于刃50%的生命上限。"
+  }
+ ],
+ "1206": [
+  {
+   "rank": 1,
+   "name": "游刃有余",
+   "text": "对陷入弱点击破状态的敌方目标施放战技后，恢复1个战技点。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1206-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1206-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "其身百炼",
+   "text": "触发【剑势】后，素裳受到的伤害降低20%，持续1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1206-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1206-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "传古剑流",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1206-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1206-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "其心百辟",
+   "text": "素裳的击破特攻提高40%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1206-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1206-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "太虚神意",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1206-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1206-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "上善若水",
+   "text": "天赋的加速效果可以叠加，最多叠加2层，且进入战斗后素裳立即获得1层天赋的加速效果。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1206-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1206-6-art.webp"
+  }
+ ],
+ "1207": [
+  {
+   "rank": 1,
+   "name": "天舶飞将，枕弧待战",
+   "text": "进入战斗时，我方全体速度提高10%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1207-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1207-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "青霄驰骋，驱驭苍穹",
+   "text": "当我方任意单体当前能量值等于其能量上限时，驭空额外恢复5点能量。该效果我方每个单体仅可触发1次，当驭空施放终结技后，重置该效果触发次数。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1207-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1207-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "危弓未辍，执射不宁",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1207-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1207-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "百里闻风，九曲响镝",
+   "text": "持有【鸣弦号令】时，驭空造成的伤害提高30%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1207-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1207-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "井仪贯侯，疾羽参连",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1207-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1207-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "弦栝如雷，铣珧激荡",
+   "text": "驭空施放终结技时，立即先获得1层【鸣弦号令】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1207-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1207-6-art.webp"
+  }
+ ],
+ "1208": [
+  {
+   "rank": 1,
+   "name": "司危",
+   "text": "【鉴知】使暴击伤害提高30%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1208-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1208-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "柔兆",
+   "text": "【穷观阵】开启时，若我方目标受到致命伤害，则本次行动中所有受到致命伤害的我方目标都不会陷入无法战斗状态，并立即回复等同于其自身生命上限70%的生命值。该效果单场战斗中可以触发1次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1208-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1208-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "直符",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1208-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1208-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "格泽",
+   "text": "当处于【穷观阵】的我方其他目标受到攻击后，符玄恢复5点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1208-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1208-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "计神",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1208-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1208-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "种陵",
+   "text": "【穷观阵】开启时，会累计我方全体本场战斗中的已损失生命值。符玄施放终结技造成的伤害提高，提高数值等同于本场战斗中累计已损失生命值的200%。\n本场战斗中累计已损失生命值最高不超过符玄生命上限的120%，施放终结技后会清空并进行重新累计。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1208-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1208-6-art.webp"
+  }
+ ],
+ "1209": [
+  {
+   "rank": 1,
+   "name": "素刃",
+   "text": "当彦卿攻击敌方目标时，如果目标处于冻结状态，则立即对目标造成等同于彦卿60%攻击力的冰属性附加伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1209-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1209-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "空明",
+   "text": "处于【智剑连心】效果时，额外提高10%的能量恢复效率。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1209-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1209-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "剑胎",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1209-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1209-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "霜厉",
+   "text": "当前生命值百分比大于等于80%时，提高自身12%的冰属性抗性穿透。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1209-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1209-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "武骨",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1209-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1209-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "自在",
+   "text": "消灭敌方目标时，如果当前持有【智剑连心】或终结技的增益效果，则使这些增益效果的持续时间全部延长1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1209-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1209-6-art.webp"
+  }
+ ],
+ "1210": [
+  {
+   "rank": 1,
+   "name": "倒立吃面条",
+   "text": "施放战技时，有100%的基础概率使受到攻击的敌方目标效果抵抗降低10%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1210-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1210-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "刷牙吹口哨",
+   "text": "当敌方目标处于灼烧状态时，桂乃芬的普攻与战技对其施加的灼烧状态的伤害倍率提升40%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1210-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1210-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "胸口碎大石",
+   "text": "战技等级+2，最多不超过15级，普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1210-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1210-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "金枪锁咽喉",
+   "text": "桂乃芬施加的灼烧状态每触发一次伤害，使自身恢复2点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1210-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1210-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "吞剑通脊背",
+   "text": "终结技等级+2，最多不超过15级，天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1210-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1210-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "徒手接子弹",
+   "text": "使【吞火】的可叠加层数增加1层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1210-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1210-6-art.webp"
+  }
+ ],
+ "1211": [
+  {
+   "rank": 1,
+   "name": "百脉甘津宁神久",
+   "text": "【生息】结束时若我方目标当前生命值等于其生命上限，则额外恢复目标8点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1211-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1211-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "壶中洞天云螭眠",
+   "text": "施放终结技后，白露的治疗量提高15%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1211-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1211-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "掌间乾坤便通玄",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1211-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1211-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "肘后备急除外障",
+   "text": "战技提供的每1次治疗会额外使受治疗者造成的伤害提高10%，最多叠加3层，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1211-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1211-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "方定一倾浣俗尘",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1211-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1211-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "龙漦吐哺胜金丹",
+   "text": "白露在单场战斗中累计可以对受到致命攻击的我方目标提供治疗的效果触发次数增加1次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1211-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1211-6-art.webp"
+  }
+ ],
+ "1212": [
+  {
+   "rank": 1,
+   "name": "月犯天关",
+   "text": "施放终结技或强化战技时，镜流的暴击伤害提高24%，持续1回合。若只攻击了1个敌方目标，则额外对该目标造成1次等同于镜流100%攻击力的冰属性伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1212-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1212-1-art.webp",
+   "enhancedText": "施放终结技或强化战技时，镜流的暴击伤害提高36%，持续1回合，并且额外对主目标造成1次等同于镜流80%最大生命值的冰属性伤害。"
+  },
+  {
+   "rank": 2,
+   "name": "朔晕七星",
+   "text": "施放终结技后，下一次强化战技的伤害提高80%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1212-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1212-2-art.webp",
+   "enhancedText": "施放终结技后，下一次强化战技的伤害提高80%。"
+  },
+  {
+   "rank": 3,
+   "name": "半璧迫望",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1212-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1212-3-art.webp",
+   "enhancedText": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。"
+  },
+  {
+   "rank": 4,
+   "name": "持秉玄烛",
+   "text": "【转魄】状态下消耗队友生命值获得的攻击力额外提高，提高数值等同于我方全体生命值消耗总量的90%，获得的攻击力上限提高30%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1212-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1212-4-art.webp",
+   "enhancedText": "【转魄】状态下每层【月色】额外提高20%暴击伤害。"
+  },
+  {
+   "rank": 5,
+   "name": "晦入三台",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1212-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1212-5-art.webp",
+   "enhancedText": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。"
+  },
+  {
+   "rank": 6,
+   "name": "蚀变于娄",
+   "text": "镜流进入【转魄】状态时，【朔望】的上限层数提高1层并额外获得1层【朔望】。【转魄】状态下，暴击伤害提高50%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1212-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1212-6-art.webp",
+   "enhancedText": "镜流进入【转魄】状态时，【朔望】的上限层数提高1层并额外获得2层【朔望】。【转魄】状态下，冰属性抗性穿透提高30%。"
+  }
+ ],
+ "1213": [
+  {
+   "rank": 1,
+   "name": "萦天",
+   "text": "使【亢心】的可叠加层数增加4层。且每段攻击额外获得1层【亢心】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1213-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1213-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "九斿",
+   "text": "施放终结技后丹恒•饮月行动提前100%，并且会额外获得1个【逆鳞】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1213-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1213-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "云旂",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1213-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1213-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "嘲风",
+   "text": "【叱咤】的增益效果会持续到下一个自身回合结束。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1213-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1213-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "偃蹇",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1213-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1213-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "见谯",
+   "text": "我方其他角色施放终结技后，丹恒•饮月下一次施放【盘拏耀跃】时虚数属性抗性穿透提高20%，该效果最多叠加3层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1213-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1213-6-art.webp"
+  }
+ ],
+ "1214": [
+  {
+   "rank": 1,
+   "name": "缚心魔",
+   "text": "天赋的追加攻击造成的伤害提高40%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1214-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1214-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "破五尘",
+   "text": "天赋的追加攻击无视弱点属性削减敌方的韧性，同时为自身恢复等同于雪衣5%生命上限的生命值。击破弱点时，触发量子属性的弱点击破效果。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1214-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1214-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "止苦谛",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1214-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1214-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "断业根",
+   "text": "施放终结技时，击破特攻提高40%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1214-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1214-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "勾灵神",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1214-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1214-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "司死生",
+   "text": "【恶报】的层数上限降低至6层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1214-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1214-6-art.webp"
+  }
+ ],
+ "1215": [
+  {
+   "rank": 1,
+   "name": "一心",
+   "text": "持有终结技效果的我方目标消灭敌方目标时，寒鸦行动提前15%，该效果每回合只能触发1次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1215-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1215-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "二观",
+   "text": "施放战技后，速度提高20%，持续1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1215-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1215-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "三尘",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1215-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1215-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "四谛",
+   "text": "终结技的持续时间额外增加1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1215-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1215-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "五阴",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1215-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1215-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "六正",
+   "text": "天赋的伤害提高效果额外提高10%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1215-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1215-6-art.webp"
+  }
+ ],
+ "1217": [
+  {
+   "rank": 1,
+   "name": "岁阳寄体，妖邪凭依",
+   "text": "天赋产生的【禳命】持续时间延长1回合，且当藿藿拥有【禳命】时我方全体提高12%的速度。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1217-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1217-1-art.webp",
+   "enhancedText": "天赋产生的【禳命】持续时间延长1回合，当藿藿拥有【禳命】时自身治疗量提高20%，并使我方全体速度提高12%。"
+  },
+  {
+   "rank": 2,
+   "name": "判官书符，镇尾锁灵",
+   "text": "当藿藿拥有【禳命】时，若我方目标受到致命攻击，不会陷入无法战斗状态，并立即回复等同于其自身生命上限50%的生命值，使【禳命】的持续回合数减1。该效果单场战斗中可以触发2次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1217-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1217-2-art.webp",
+   "enhancedText": "当藿藿拥有【禳命】时，若我方目标受到致命攻击，不会陷入无法战斗状态，并立即回复等同于其自身生命上限50%的生命值，使【禳命】的持续回合数减1。该效果单场战斗中可以触发2次。"
+  },
+  {
+   "rank": 3,
+   "name": "贞凶体质，烛火招萤",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1217-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1217-3-art.webp",
+   "enhancedText": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。"
+  },
+  {
+   "rank": 4,
+   "name": "坐卧不离，争拗难宁",
+   "text": "施放战技或触发天赋为我方目标提供治疗时，目标的当前生命值越低治疗量越高，最多使藿藿提供的治疗量提高80%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1217-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1217-4-art.webp",
+   "enhancedText": "施放战技或触发天赋为我方目标提供治疗时，目标的当前生命值越低治疗量越高，最多使藿藿提供的治疗量提高80%。"
+  },
+  {
+   "rank": 5,
+   "name": "降妖捉鬼，十王敕令",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1217-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1217-5-art.webp",
+   "enhancedText": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。"
+  },
+  {
+   "rank": 6,
+   "name": "同休共戚，相须而行",
+   "text": "为我方目标提供治疗时，使目标造成的伤害提高50%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1217-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1217-6-art.webp",
+   "enhancedText": "为我方目标提供治疗时，使目标造成的伤害提高50%，持续2回合。"
+  }
+ ],
+ "1218": [
+  {
+   "rank": 1,
+   "name": "五味五走，生熟有定",
+   "text": "我方目标对处于【烬煨】状态的敌方目标造成的伤害提高40%。每当触发天赋效果使敌方目标陷入【烬煨】状态时，使本次叠加的【烬煨】层数额外提高1层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1218-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1218-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "爽口作疾，厚味措毒",
+   "text": "敌方目标处于【烬煨】状态时，【烬煨】对其造成的火属性持续伤害倍率提高300%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1218-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1218-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "和合之妙，敌不及拒",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1218-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1218-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "藏腑和平，血气资荣",
+   "text": "结界存在时，敌方目标的攻击力降低15%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1218-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1218-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "明争天地，暗斗变击",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1218-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1218-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "九沸九变，火为之纪",
+   "text": "敌方目标被消灭时，其持有的【烬煨】会叠加给场上存活的【烬煨】层数最低的敌人。【烬煨】的层数上限提升至9，每层【烬煨】会使目标的全属性抗性降低3%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1218-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1218-6-art.webp"
+  }
+ ],
+ "1220": [
+  {
+   "rank": 1,
+   "name": "镇绥天钧",
+   "text": "发动【闪裂刃舞】或【钺贯天冲】后，使飞霄造成的终结技伤害额外提高，提高数值等同于原伤害的10%，最多叠加5层，持续至终结技行动结束。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1220-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1220-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "礼辰祷月",
+   "text": "天赋效果中，我方目标每施放1次追加攻击即可使飞霄获得1点【飞黄】。该效果每回合最多触发6次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1220-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1220-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "景星出宿",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1220-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1220-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "驱飓听冰",
+   "text": "天赋的追加攻击的削韧值提高100%，并且发动时使自身速度提高8%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1220-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1220-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "擢登霄汉",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1220-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1220-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "惟首正丘",
+   "text": "飞霄造成的终结技伤害的全属性抗性穿透提高20%。天赋的追加攻击伤害同时视为终结技伤害，并且伤害倍率提高140%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1220-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1220-6-art.webp"
+  }
+ ],
+ "1221": [
+  {
+   "rank": 1,
+   "name": "沉锋离垢",
+   "text": "【勘破•斩】与【勘破•灭】造成的伤害提高20%，【勘破•灭】的额外伤害次数增加3次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1221-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1221-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "初芒破生",
+   "text": "发动反击造成伤害时无视敌方目标20%的防御力。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1221-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1221-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "九尺运斤",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1221-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1221-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "大匠击橐",
+   "text": "发动【勘破•斩】或【勘破•灭】后使自身效果抵抗提高50%，持续1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1221-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1221-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "恒兵匪石",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1221-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1221-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "剑胆琴心",
+   "text": "【格挡】状态期间，敌方主动施放技能时无论是否攻击云璃，都会触发【勘破•灭】同时移除【格挡】效果，发动【勘破•斩】或【勘破•灭】造成伤害时暴击率提高15%，物理属性抗性穿透提高20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1221-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1221-6-art.webp"
+  }
+ ],
+ "1222": [
+  {
+   "rank": 1,
+   "name": "馨气当盛，除邪避讳",
+   "text": "灵砂的弱点击破效率提高50%。当有敌方单位的弱点被击破时，使其防御力降低20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1222-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1222-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "欹枕垂云，烟奁红雪",
+   "text": "施放终结技时，使我方全体击破特攻提高40%，持续3回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1222-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1222-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "含芽细炷，浪蕊浓焚",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1222-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1222-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "横垂宝幄，半拂琼筵",
+   "text": "【浮元】行动时，为当前生命值最低的我方目标回复等同于灵砂40%攻击力的生命值。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1222-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1222-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "纵横圆转，内常不倾",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1222-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1222-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "晓兰深藏，宿香暗贮",
+   "text": "【浮元】在场时，使敌方全体全属性抗性降低20%，【浮元】攻击时，额外造成4次伤害，每次伤害对随机敌方单体造成等同于灵砂50%攻击力的火属性伤害和5点削韧值，优先选择韧性值大于0且有火属性弱点的目标。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1222-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1222-6-art.webp"
+  }
+ ],
+ "1223": [
+  {
+   "rank": 1,
+   "name": "矢志",
+   "text": "进入战斗后，貊泽恢复20点能量。每触发1次天赋的附加伤害，貊泽恢复2点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1223-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1223-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "惩膺",
+   "text": "我方全体目标对成为【猎物】的敌方目标造成伤害时，暴击伤害提高40%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1223-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1223-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "追奔",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1223-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1223-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "逐薮",
+   "text": "施放终结技时，貊泽造成的伤害提高30%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1223-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1223-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "闪诳",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1223-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1223-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "丹心",
+   "text": "天赋的追加攻击的伤害倍率提高25%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1223-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1223-6-art.webp"
+  }
+ ],
+ "1224": [
+  {
+   "rank": 1,
+   "name": "初花学剑动星芒",
+   "text": "场上存在【师父】时，三月七的速度提高10%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1224-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1224-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "白刃耀雪舞骇浪",
+   "text": "每当【师父】施放普攻或战技攻击敌方目标后，三月七立即发动追加攻击，对本次攻击的主目标造成等同于三月七60%攻击力的虚数属性伤害，并根据【师父】的命途触发对应效果，随后获得1点充能。若不存在可攻击的主目标，则攻击敌方随机单体。该效果每回合最多触发1次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1224-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1224-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "头脑机灵本领强",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1224-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1224-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "龙飞凤舞不窝囊",
+   "text": "回合开始时，恢复5点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1224-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1224-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "多练武术少吃糖",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1224-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1224-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "天下第一本姑娘",
+   "text": "施放终结技后，下一次强化普攻造成的暴击伤害提高50%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1224-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1224-6-art.webp"
+  }
+ ],
+ "1225": [
+  {
+   "rank": 1,
+   "name": "狐尘已去，云驾有期",
+   "text": "持有【狐祈】的我方目标，弱点击破效率提高50%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1225-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1225-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "瑞应之來，必昭有德",
+   "text": "当有敌方目标的弱点被击破时，为忘归人恢复3点能量。施放终结技后，我方全体行动提前24%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1225-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1225-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "正色鸿焘，神思化伐",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1225-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1225-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "自我离形，而今几姓",
+   "text": "持有【狐祈】的我方目标，造成的击破伤害提高20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1225-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1225-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "五色云生，穹施后承",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1225-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1225-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "肇素未来，晦明兴灭",
+   "text": "忘归人的弱点击破效率提高50%。当忘归人处于【炽灼】状态时，【狐祈】效果对我方全体生效。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1225-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1225-6-art.webp"
+  }
+ ],
+ "1301": [
+  {
+   "rank": 1,
+   "name": "盐与犬",
+   "text": "加拉赫进入战斗后会恢复20点能量，效果抵抗提高50%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1301-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1301-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "狮子之尾",
+   "text": "施放战技时，解除指定我方单体的1个负面效果，同时使其效果抵抗提高30%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1301-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1301-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "逝者的新生",
+   "text": "战技等级+2，最多不超过15级，普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1301-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1301-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "临终的轻语",
+   "text": "加拉赫终结技造成的【酩酊】状态持续时间延长1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1301-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1301-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "午后之死",
+   "text": "终结技等级+2，最多不超过15级，天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1301-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1301-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "血与沙",
+   "text": "加拉赫的击破特攻提高20%，弱点击破效率提高20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1301-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1301-6-art.webp"
+  }
+ ],
+ "1302": [
+  {
+   "rank": 1,
+   "name": "审美王国的缺口",
+   "text": "每层【升格】额外使暴击伤害提高4%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1302-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1302-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "玛瑙石的谦卑",
+   "text": "施放终结技时，若敌方目标数量大于等于3个时，攻击力提高40%，持续1回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1302-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1302-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "荆棘路的荣光",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1302-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1302-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "号角的奉献",
+   "text": "战斗开始时，获得2层【升格】，并使天赋的效果可叠加上限提高2层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1302-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1302-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "宇宙某处的雪",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1302-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1302-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "「你」的光芒",
+   "text": "施放终结技时，无视敌方目标30%的防御力。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1302-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1302-6-art.webp"
+  }
+ ],
+ "1303": [
+  {
+   "rank": 1,
+   "name": "神经仿绣图",
+   "text": "终结技展开结界期间，我方全体造成伤害时无视目标20%的防御力。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1303-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1303-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "芦前漫步",
+   "text": "阮•梅在场时，我方全体对处于弱点击破状态的敌方目标造成伤害时，攻击力提高40%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1303-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1303-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "彩缎烟衫绿婆娑",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1303-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1303-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "寻神铜镜前",
+   "text": "当敌方目标的弱点被击破时，阮•梅自身击破特攻提高100%，持续3回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1303-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1303-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "手弄慵鬟玲珑钗",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1303-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1303-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "半脱纱巾落团扇",
+   "text": "终结技展开的结界持续时间延长1回合。天赋造成的击破伤害倍率额外提高200%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1303-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1303-6-art.webp"
+  }
+ ],
+ "1304": [
+  {
+   "rank": 1,
+   "name": "囚徒博弈",
+   "text": "持有【坚垣筹码】的我方目标暴击伤害提高20%。施放终结技后，为我方全体提供护盾【坚垣筹码】，护盾量等同于战技提供的护盾量的100%，持续3回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1304-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1304-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "有限理性",
+   "text": "施放普攻时使目标的全属性抗性降低12%，持续3回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1304-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1304-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "最高倍率",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1304-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1304-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "意外绞刑",
+   "text": "触发天赋的追加攻击时，会先使砂金防御力提高40%，持续2回合，并使天赋的追加攻击额外增加3段攻击段数。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1304-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1304-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "模糊厌恶",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1304-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1304-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "猎鹿游戏",
+   "text": "每有1个队友持有护盾，砂金造成的伤害提高50%，最高不超过150%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1304-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1304-6-art.webp"
+  }
+ ],
+ "1305": [
+  {
+   "rank": 1,
+   "name": "倨傲生祸患",
+   "text": "行迹【归纳】的叠加层数上限提高4层。战斗开始时，立即获得4层【归纳】。需要先解锁行迹【归纳】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1305-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1305-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "显微而阐幽",
+   "text": "天赋的追加攻击击中目标时，目标每有1个负面效果，则额外造成等同于真理医生20%攻击力的虚数属性附加伤害。该效果在每次追加攻击中最多触发4次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1305-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1305-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "认识你自己",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1305-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1305-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "盲目造痴愚",
+   "text": "触发天赋时，真理医生额外恢复15点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1305-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1305-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "海阔舟无楫",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1305-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1305-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "永恒唯真理",
+   "text": "【智者的短见】的触发效果额外增加1次，天赋的追加攻击造成的伤害提高50%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1305-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1305-6-art.webp"
+  }
+ ],
+ "1306": [
+  {
+   "rank": 1,
+   "name": "悬置怀疑",
+   "text": "终结技施加的【谜诡】的持续时间额外增加1回合，持有【谜诡】的我方目标攻击力提高40%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1306-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1306-1-art.webp",
+   "enhancedText": "持有【谜诡】的我方目标攻击力提高40%，战斗开始时或施放战技时，花火的速度提高15%，持续2回合。"
+  },
+  {
+   "rank": 2,
+   "name": "虚构无端",
+   "text": "天赋每层效果额外使我方目标造成伤害时无视目标8%的防御力。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1306-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1306-2-art.webp",
+   "enhancedText": "天赋每层效果额外使敌方目标的防御力降低10%。"
+  },
+  {
+   "rank": 3,
+   "name": "梦幻泡影",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1306-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1306-3-art.webp",
+   "enhancedText": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。"
+  },
+  {
+   "rank": 4,
+   "name": "游戏人间",
+   "text": "终结技可以额外恢复1点战技点，天赋的战技点上限增加效果额外增加1点。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1306-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1306-4-art.webp",
+   "enhancedText": "终结技可以额外恢复1点战技点，天赋的战技点上限增加效果额外增加1点。"
+  },
+  {
+   "rank": 5,
+   "name": "双面真相",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1306-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1306-5-art.webp",
+   "enhancedText": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。"
+  },
+  {
+   "rank": 6,
+   "name": "多重解答",
+   "text": "战技的暴击伤害提高效果额外提高，提高数值等同于花火暴击伤害的30%，花火施放战技时，使战技的暴击伤害提高效果对持有【谜诡】的队友都会生效，花火施放终结技时，若我方单体中有目标持有战技的暴击伤害提高效果，使该效果扩散至持有【谜诡】的队友。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1306-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1306-6-art.webp",
+   "enhancedText": "战技的暴击伤害提高效果额外提高，提高数值等同于花火暴击伤害的30%，花火施放战技时，使战技的暴击伤害提高效果对持有【谜诡】的队友都会生效，花火施放终结技时，若我方单体中有目标持有战技的暴击伤害提高效果，使该效果扩散至持有【谜诡】的队友。"
+  }
+ ],
+ "1307": [
+  {
+   "rank": 1,
+   "name": "三磅石，七阶柱",
+   "text": "当黑天鹅处于可战斗状态时，处于风化、裂伤、灼烧、触电状态下的敌方目标对应的风、物理、火、雷属性抗性分别降低25%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1307-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1307-1-art.webp",
+   "enhancedText": "当黑天鹅处于可战斗状态时，处于风化、裂伤、灼烧、触电状态下的敌方目标对应的风、物理、火、雷属性抗性分别降低25%。"
+  },
+  {
+   "rank": 2,
+   "name": "羔羊，请勿为我恸哭",
+   "text": "【奥迹】状态下的敌方目标被消灭时，有100%的基础概率使相邻目标陷入6层【奥迹】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1307-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1307-2-art.webp",
+   "enhancedText": "敌方目标进入战斗时，有100%的基础概率陷入30层【奥迹】。"
+  },
+  {
+   "rank": 3,
+   "name": "上界如此，下界亦然",
+   "text": "战技等级+2，最多不超过15级，天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1307-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1307-3-art.webp",
+   "enhancedText": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。"
+  },
+  {
+   "rank": 4,
+   "name": "泪水，亦是礼物",
+   "text": "【揭露】状态下，敌方目标效果抵抗降低10%，且每回合开始时或被消灭时使黑天鹅恢复8点能量。能量恢复效果在【揭露】状态持续时间内最多触发1次，再次陷入【揭露】状态会刷新触发次数。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1307-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1307-4-art.webp",
+   "enhancedText": "【揭露】状态下，敌方目标受到的伤害额外提高20%，且每回合开始时或被消灭时使黑天鹅恢复8点能量。"
+  },
+  {
+   "rank": 5,
+   "name": "候鸟之路",
+   "text": "终结技等级+2，最多不超过15级，普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1307-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1307-5-art.webp",
+   "enhancedText": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。"
+  },
+  {
+   "rank": 6,
+   "name": "万神皆善，苦役者未知",
+   "text": "当敌方目标受到黑天鹅的队友的攻击时，黑天鹅有65%的基础概率使目标陷入1层【奥迹】。\n每当黑天鹅使敌方目标陷入【奥迹】时，有50%的固定概率使本次叠加的【奥迹】层数额外提高1层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1307-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1307-6-art.webp",
+   "enhancedText": "【奥迹】可以叠加的层数提高30层。\n当敌方目标受到黑天鹅的队友的攻击时，黑天鹅有65%的基础概率使目标陷入1层【奥迹】。\n每当黑天鹅使敌方目标陷入1层【奥迹】时，使本次叠加层数额外提高1层。"
+  }
+ ],
+ "1308": [
+  {
+   "rank": 1,
+   "name": "高天廖落真言始",
+   "text": "对处于负面效果的敌方目标造成伤害时暴击率提高18%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1308-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1308-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "霆鼓俱寂，瑟风亦止",
+   "text": "行迹【奈落】最高数值所需求「虚无」命途角色的数量减少1名，自身回合开始时获得1点【残梦】，同时为【集真赤】最多的敌方附上1层【集真赤】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1308-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1308-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "寒肃惊永蛰",
+   "text": "终结技等级+2，最多不超过15级，普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1308-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1308-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "亘焰燎照镜中人",
+   "text": "在敌方目标进入战斗时，使其陷入终结技伤害易伤状态，受到的终结技伤害提高8%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1308-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1308-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "崇岩支离，千身飘零",
+   "text": "战技等级+2，最多不超过15级，天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1308-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1308-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "灾咎解桎梏",
+   "text": "黄泉造成的终结技伤害全属性抗性穿透提高20%，施放普攻、战技造成的伤害同时视为终结技伤害，并无视弱点属性削减敌方韧性。击破弱点时，触发雷属性的弱点击破效果。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1308-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1308-6-art.webp"
+  }
+ ],
+ "1309": [
+  {
+   "rank": 1,
+   "name": "微笑的国度",
+   "text": "处于【协奏】状态时，我方全体全属性抗性穿透提高24%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1309-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1309-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "两者的午茶",
+   "text": "处于【协奏】状态时，我方全体速度提高16%。天赋的能量恢复效果额外提高1点。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1309-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1309-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "倒悬的弦宫",
+   "text": "战技等级+2，最多不超过15级，终结技等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1309-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1309-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "雨滴的钥匙",
+   "text": "施放终结技时，解除我方全体的控制类负面状态，使我方全体在知更鸟处于【协奏】状态期间的效果抵抗提高50%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1309-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1309-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "孤星的眼泪",
+   "text": "普攻等级+1，最多不超过10级，天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1309-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1309-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "月隐的午夜",
+   "text": "处于【协奏】状态时，终结技造成的物理属性附加伤害的暴击伤害额外提高450%。【月隐的午夜】效果最多触发8次，每次施放终结技时重置触发次数。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1309-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1309-6-art.webp"
+  }
+ ],
+ "1310": [
+  {
+   "rank": 1,
+   "name": "我曾安眠，赤染之茧",
+   "text": "施放强化战技时无视目标15%的防御，且强化战技不消耗战技点。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1310-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1310-1-art.webp",
+   "enhancedText": "施放强化战技时无视目标15%的防御，且强化战技不消耗战技点。"
+  },
+  {
+   "rank": 2,
+   "name": "自破碎的天空坠落",
+   "text": "「完全燃烧」状态下施放强化普攻、强化战技消灭敌方目标或使目标陷入弱点击破状态时，装甲「萨姆」立即获得1个额外回合。该效果在1回合后可再次触发。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1310-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1310-2-art.webp",
+   "enhancedText": "「完全燃烧」状态下施放强化普攻、强化战技消灭敌方目标或使目标陷入弱点击破状态时，装甲「萨姆」立即获得1个额外回合。该效果每回合可触发1次，装甲「萨姆」回合开始时重置可触发次数。"
+  },
+  {
+   "rank": 3,
+   "name": "沉睡在静默的星河",
+   "text": "战技等级+2，最多不超过15级，普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1310-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1310-3-art.webp",
+   "enhancedText": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。"
+  },
+  {
+   "rank": 4,
+   "name": "我会看见，飞萤之火",
+   "text": "「完全燃烧」状态下，装甲「萨姆」的效果抵抗提高50%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1310-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1310-4-art.webp",
+   "enhancedText": "「完全燃烧」状态下，装甲「萨姆」的效果抵抗提高50%。"
+  },
+  {
+   "rank": 5,
+   "name": "自无梦的长夜亮起",
+   "text": "终结技等级+2，最多不超过15级，天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1310-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1310-5-art.webp",
+   "enhancedText": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。"
+  },
+  {
+   "rank": 6,
+   "name": "绽放在终竟的明天",
+   "text": "「完全燃烧」状态下装甲「萨姆」的火属性抗性穿透提高20%。施放强化普攻、强化战技时弱点击破效率提高50%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1310-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1310-6-art.webp",
+   "enhancedText": "「完全燃烧」状态下装甲「萨姆」的火属性抗性穿透提高20%。施放强化普攻、强化战技时弱点击破效率提高50%。"
+  }
+ ],
+ "1312": [
+  {
+   "rank": 1,
+   "name": "飘忽的幻影",
+   "text": "施放终结技时，场上每有1个敌方目标，本次终结技的攻击段数额外增加1段，最多额外增加5段。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1312-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1312-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "青春的怅望",
+   "text": "终结技每段攻击前，有24%的基础概率使目标防御力降低16%，持续3回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1312-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1312-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "欢乐年光的影子",
+   "text": "终结技等级+2，最多不超过15级，普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1312-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1312-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "亲挚的音容",
+   "text": "终结技每段攻击的伤害倍率提高6%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1312-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1312-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "最初的爱与友谊",
+   "text": "战技等级+2，最多不超过15级，天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1312-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1312-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "久已生疏的憧憬",
+   "text": "施放终结技时，使自身造成的伤害提高30%，持续至自身回合结束，且下一次施放战技后为我方恢复1个战技点。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1312-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1312-6-art.webp"
+  }
+ ],
+ "1313": [
+  {
+   "rank": 1,
+   "name": "千纪沉寂之末",
+   "text": "星期日施放战技时，使目标角色造成伤害时无视目标16%的防御力，召唤物造成伤害时无视目标40%的防御力，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1313-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1313-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "笃信补完微缺",
+   "text": "首次施放终结技后恢复2个战技点。【蒙福者】造成的伤害提高30%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1313-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1313-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "荆棘的静修所",
+   "text": "终结技等级+2，最多不超过15级，普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1313-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1313-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "雕塑的卷首语",
+   "text": "回合开始时，恢复8点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1313-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1313-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "纸筏漂流银湾",
+   "text": "战技等级+2，最多不超过15级，天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1313-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1313-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "群星喧哗之始",
+   "text": "天赋的暴击率提高效果可以叠加，最多叠加3层，并使天赋的持续时间增加1回合。星期日施放终结技时，也可以为目标添加天赋的暴击率提高效果。天赋的暴击率提高效果生效时，当目标的暴击率超过100%，每溢出1%暴击率提高2%暴击伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1313-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1313-6-art.webp"
+  }
+ ],
+ "1314": [
+  {
+   "rank": 1,
+   "name": "无私？亦可交割",
+   "text": "翡翠天赋的追加攻击伤害提高32%，持有【收债人】状态的角色施放攻击后击中敌方目标数量等于2/1名时，翡翠额外获得1/2点充能。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1314-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1314-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "道德？谨此核押",
+   "text": "【当品】叠加至15层时，翡翠暴击率提高18%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1314-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1314-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "坦率？只待典当",
+   "text": "战技等级+2，最多不超过15级，天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1314-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1314-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "真诚？唯凭认沽",
+   "text": "施放终结技时，使翡翠造成的伤害无视敌方目标12%的防御力，持续3回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1314-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1314-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "希冀？已然绝卖",
+   "text": "终结技等级+2，最多不超过15级，普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1314-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1314-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "公平？仍须保荐",
+   "text": "场上有【收债人】状态的角色时，翡翠量子属性抗性穿透提高20%，同时翡翠获得【收债人】状态。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1314-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1314-6-art.webp"
+  }
+ ],
+ "1315": [
+  {
+   "rank": 1,
+   "name": "扬尘孤星",
+   "text": "战斗开始时，获得1层【优势口袋】。波提欧造成伤害时无视敌方目标16%的防御力。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1315-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1315-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "里程碑贩子",
+   "text": "处于【绝命对峙】并获得【优势口袋】时，恢复1个战技点，并且击破特攻提高30%，持续2回合。该效果单个回合内不可重复触发，在获得溢出的【优势口袋】时也会触发。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1315-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1315-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "大理石果园守卫",
+   "text": "终结技等级+2，最多不超过15级，普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1315-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1315-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "冷肉名厨",
+   "text": "处于【绝命对峙】的敌方目标受到波提欧攻击时，受到的伤害额外提高12%。波提欧受到处于【绝命对峙】的敌方目标的攻击时，受到的伤害提高效果降低12%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1315-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1315-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "树桩演说家",
+   "text": "战技等级+2，最多不超过15级，天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1315-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1315-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "撬棍旅馆的浣熊",
+   "text": "触发天赋造成击破伤害时，对目标额外造成等同于原伤害倍率40%的击破伤害，对相邻目标额外造成等同于原伤害倍率70%的击破伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1315-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1315-6-art.webp"
+  }
+ ],
+ "1317": [
+  {
+   "rank": 1,
+   "name": "常世道返三途无六钱",
+   "text": "施放终结技进入【结印】状态期间，乱破造成的伤害无视目标15%的防御，退出【结印】状态后恢复20点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1317-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1317-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "俳句暗记有识无挂碍",
+   "text": "强化普攻的前2段攻击对指定敌方单体的削韧值提高50%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1317-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1317-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "堂塔伽蓝末法无间狱",
+   "text": "战技等级+2，最多不超过15级，天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1317-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1317-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "经年劣化任侠无忍义",
+   "text": "【结印】状态期间，我方全体速度提高12%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1317-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1317-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "一心不乱鸣弦无徒矢",
+   "text": "终结技等级+2，最多不超过15级，普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1317-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1317-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "破邪显正应报无慈悲",
+   "text": "战斗开始时乱破获得5点天赋效果的充能，且充能上限增加5点。发动【忍具•降魔花弁】第3段攻击后获得5点充能。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1317-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1317-6-art.webp"
+  }
+ ],
+ "1321": [
+  {
+   "rank": 1,
+   "name": "当一朵花含苞待放",
+   "text": "天赋为【共舞者】提供的超击破伤害倍率对我方全体角色生效，其中【共舞者】的倍率额外提高40%。【共舞者】施放攻击后，对受到攻击的敌方目标额外造成等同于其韧性上限25%的固定削韧（至少10点，至多300点）。该效果每个敌方目标只能触发1次，敌方目标受到致命攻击后重置该目标的可触发次数。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1321-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1321-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "新生，鲜灵，爱怜",
+   "text": "大丽花在场时，敌方全体全属性抗性降低20%。敌方目标入场时，立即陷入【败谢】状态，持续3回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1321-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1321-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "可惜花瓣薄如蝉翼",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1321-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1321-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "可惜花蕊为虫剥蚀",
+   "text": "天赋的追加攻击的伤害次数增加5次，并且每次击中时使目标受到的伤害提高12%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1321-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1321-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "凋落，腐烂，憎恨",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1321-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1321-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "然而它总是，致命美丽",
+   "text": "【共舞者】的击破特攻提高150%。施放天赋的追加攻击时，使所有【共舞者】下一次行动提前20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1321-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1321-6-art.webp"
+  }
+ ],
+ "1401": [
+  {
+   "rank": 1,
+   "name": "群星岸落之夜",
+   "text": "强化战技计算【解读】层数时，额外计算主目标及相邻目标中层数最高的1个目标当前【解读】层数的50%。施放强化战技重置【解读】时，改为将层数重置为15层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1401-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1401-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "穿过锁孔之风",
+   "text": "大黑塔进入战斗和施放终结技后，额外获得1层【灵感】。施放强化战技后，大黑塔的下一次行动提前35%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1401-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1401-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "进入盛夏之门",
+   "text": "战技等级+2，最多不超过15级，天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1401-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1401-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "第十六把钥匙",
+   "text": "队伍中的「智识」命途角色的速度提高12%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1401-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1401-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "苦药似的真理",
+   "text": "终结技等级+2，最多不超过15级，普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1401-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1401-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "甜饵般的答案",
+   "text": "大黑塔的冰属性抗性穿透提高20%，当场上敌方目标数量等于3或以上/2/1名时，终结技的伤害倍率提高140%/250%/400%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1401-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1401-6-art.webp"
+  }
+ ],
+ "1402": [
+  {
+   "rank": 1,
+   "name": "飘曳金星的行列",
+   "text": "处于【间隙织线】状态下的敌人受到的伤害提高15%，阿格莱雅或衣匠攻击该目标后额外恢复20点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1402-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1402-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "行舟命运的眼睑",
+   "text": "当阿格莱雅或衣匠行动时，使阿格莱雅与衣匠造成的伤害无视目标14%的防御力，该效果最多叠加3层，持续至除自身与衣匠以外的任意单位主动施放技能时。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1402-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1402-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "华珠凝滞的礼物",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级；忆灵天赋等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1402-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1402-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "大理石内的闪烁",
+   "text": "忆灵天赋的速度提高效果层数上限提高1层。阿格莱雅施放攻击后也能使衣匠获得忆灵天赋的速度提高效果。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1402-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1402-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "漆黑苦难的织者",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级；忆灵技等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1402-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1402-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "盈虚无常的金线",
+   "text": "当阿格莱雅处于【至高之姿】状态时，自身与衣匠的雷属性抗性穿透提高20%，当阿格莱雅或衣匠的速度高于160/240/320点时，其造成的连携攻击伤害提高10%/30%/60%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1402-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1402-6-art.webp"
+  }
+ ],
+ "1403": [
+  {
+   "rank": 1,
+   "name": "拾起砂糖的祭典",
+   "text": "结界持续期间，我方目标攻击敌人后，对结界造成附加伤害的目标额外造成等同于本次攻击总伤害值24%的真实伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1403-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1403-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "探访佳梦的向导",
+   "text": "结界造成的附加伤害提高至原伤害的120%。结界造成附加伤害时，会额外造成1次附加伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1403-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1403-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "盛满晨曦的宝藏",
+   "text": "终结技等级+2，最多不超过15级，普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1403-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1403-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "心意相契的安宁",
+   "text": "【神启】持续期间，我方全体造成伤害时无视目标18%的防御力。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1403-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1403-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "开启奇迹的时钟",
+   "text": "战技等级+2，最多不超过15级，天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1403-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1403-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "星月满天的明日",
+   "text": "缇宝施放终结技后，对敌方全体发动天赋的追加攻击。天赋的追加攻击造成的伤害提高729%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1403-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1403-6-art.webp"
+  }
+ ],
+ "1404": [
+  {
+   "rank": 1,
+   "name": "寒风雕琢不屈的脊梁",
+   "text": "【弑神登神】对主目标造成的伤害倍率提高30%，且变成对敌方全体造成等同于主目标伤害倍率的虚数属性伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1404-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1404-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "纷争见证尸骸的喉鸣",
+   "text": "【血仇】状态期间，万敌造成的伤害无视敌方目标15%的防御力，且接受治疗后会将40%的治疗数值转化为充能，累计转化的充能不超过40点。任意单位行动后重置可累计的充能。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1404-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1404-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "荣耀辉映不渝的筵宴",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1404-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1404-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "号角惊觉缄默的狂狮",
+   "text": "【血仇】状态期间暴击伤害提高30%，且受到来自敌方目标的攻击后回复等同于自身10%生命上限的生命值。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1404-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1404-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "兵戈雕刻躯身的烈焰",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1404-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1404-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "往日攀陟沉积的血山",
+   "text": "进入战斗时立刻进入【血仇】状态且【弑神登神】所需的充能值降低至100点。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1404-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1404-6-art.webp"
+  }
+ ],
+ "1405": [
+  {
+   "rank": 1,
+   "name": "月掩星夜的魔术师",
+   "text": "首次施放战技后，恢复1个战技点。施放战技击中敌方目标时，使目标防御力降低16%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1405-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1405-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "真实历史的自然人",
+   "text": "敌方目标入场时，触发1次天赋的弱点添加效果，并使其全属性抗性降低20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1405-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1405-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "镌刻进深空的瞳孔",
+   "text": "终结技等级+2，最多不超过15级，普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1405-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1405-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "坠落在山谷的炽热",
+   "text": "施放战技时，攻击力提高30%，持续2回合。该效果最多叠加2层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1405-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1405-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "离心漩涡外的胚种",
+   "text": "战技等级+2，最多不超过15级，天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1405-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1405-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "万物皆在万物之中",
+   "text": "那刻夏造成的伤害为原伤害的130%。行迹【必要的留白】的2种效果都会直接触发，不再依赖我方队伍中「智识」命途角色的数量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1405-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1405-6-art.webp"
+  }
+ ],
+ "1406": [
+  {
+   "rank": 1,
+   "name": "察言观色看笑脸",
+   "text": "赛飞儿记录的伤害值为原记录值的150%。施放天赋的追加攻击时，赛飞儿的攻击力提高80%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1406-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1406-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "焦头烂额顺手牵",
+   "text": "赛飞儿击中敌方目标时，有120%的基础概率使其受到的伤害提高30%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1406-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1406-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "无中生有难分辨",
+   "text": "终结技等级+2，最多不超过15级，普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1406-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1406-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "东窗事发一溜烟",
+   "text": "【老主顾】受到我方目标攻击后，赛飞儿对其造成等同于赛飞儿50%攻击力的量子属性附加伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1406-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1406-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "狡兔三窟轻如燕",
+   "text": "战技等级+2，最多不超过15级，天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1406-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1406-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "大盗无名天地间",
+   "text": "赛飞儿天赋的追加攻击造成的伤害提高350%，记录时额外记录该攻击造成的非溢出伤害的16%。施放终结技清空记录值后，返还本次清除记录值的20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1406-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1406-6-art.webp"
+  }
+ ],
+ "1407": [
+  {
+   "rank": 1,
+   "name": "雪地的圣女，付记忆入殓",
+   "text": "敌方目标当前生命值小于等于自身生命上限80%/50%时，【骸爪，冥龙之环拥】、【擘裂冥茫的爪痕】、【燎尽黯泽的焰息】、【灼掠幽墟的晦翼】对其造成的伤害为原伤害的120%/140%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1407-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1407-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "以扑翼繁花加冕",
+   "text": "召唤忆灵死龙后，遐蝶获得2层【炽意】，【炽意】最多持有2层，可用来抵扣死龙忆灵技【燎尽黯泽的焰息】的生命值消耗，并使遐蝶行动提前100%，下一次施放强化战技遐蝶获得等同于【新蕊】上限30%点数的【新蕊】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1407-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1407-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "虔敬的旅人，于死境翩跹",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级；忆灵天赋等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1407-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1407-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "拥悲怜哀歌安眠",
+   "text": "遐蝶在场时，我方全体受到治疗时的回复量提高20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1407-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1407-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "素白的新篇，以预言装点",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级；忆灵技等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1407-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1407-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "待流年奔涌破茧",
+   "text": "遐蝶与死龙造成伤害时，量子属性抗性穿透提高20%。死龙攻击期间可以无视弱点属性削减敌方韧性，击破弱点时，触发量子属性的弱点击破效果，触发天赋【灼掠幽墟的晦翼】的弹射次数额外增加3次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1407-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1407-6-art.webp"
+  }
+ ],
+ "1408": [
+  {
+   "rank": 1,
+   "name": "火与光，善恶的化身",
+   "text": "卡厄斯兰那的额外回合的基础速度继承比例提高至66%。单场战斗中每有1个敌方目标被消灭，使其额外提高1.5%，最多提高至84%。\n施放终结技时，暴击伤害提高50%，持续3回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1408-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1408-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "天与地，世间的泡沫",
+   "text": "卡厄斯兰那的物理属性抗性穿透提高20%。单次施放【支柱•死星天裁】消耗【毁伤】点数达到 4 点时，获得1个额外回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1408-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1408-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "几重寂静深埋归墟",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1408-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1408-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "多少泰坦面目模糊",
+   "text": "施放【灾厄•弑魂焚诏】时，额外获得4层【弑魂之炽】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1408-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1408-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "永劫时针，三千万转",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1408-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1408-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "亘古长升，蚀火残阳",
+   "text": "【火种】的可溢出点数不再拥有上限。战斗开始时，获得6点【火种】。\n施放【支柱•死星天裁】的攻击后，对生命值最高的敌方目标额外造成等同于本次攻击总伤害值36%的真实伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1408-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1408-6-art.webp"
+  }
+ ],
+ "1409": [
+  {
+   "rank": 1,
+   "name": "呵护黑夜中的烛火",
+   "text": "风堇处于【雨过天晴】状态时，我方全体目标生命上限额外提高50%，并且施放攻击后立即回复等同于风堇8%生命上限的生命值。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1409-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1409-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "请来我的庭院坐坐",
+   "text": "我方目标生命值降低时，速度提高30%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1409-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1409-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "出发！向阳的历险",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级；忆灵技等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1409-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1409-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "送你一颗橙晖琥珀",
+   "text": "行迹【暴风停歇】获得强化，每超过1点速度，风堇和小伊卡的暴击伤害额外提高2%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1409-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1409-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "红霞映入海的背面",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级；忆灵天赋等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1409-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1409-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "天空…应我的祈愿",
+   "text": "小伊卡施放忆灵技清空累计治疗数值改为12%，小伊卡在场时，我方全体目标的全属性抗性穿透提高20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1409-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1409-6-art.webp"
+  }
+ ],
+ "1410": [
+  {
+   "rank": 1,
+   "name": "你问我心为何悲伤",
+   "text": "海瑟音在场时，我方目标造成的持续伤害为原伤害的116%，当海瑟音通过天赋使敌人陷入风化/裂伤/灼烧/触电状态时，有100%的基础概率额外使其陷入一次与原天赋效果相同，且可同时存在的风化/裂伤/灼烧/触电状态。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1410-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1410-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "你说浪花为何喧响",
+   "text": "结界持续期间，行迹【珍珠的琴弦】的造成伤害提高效果对我方全体生效。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1410-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1410-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "可知灯火为何遗忘",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1410-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1410-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "看呀，时间为何流淌",
+   "text": "结界持续期间，使敌方全体全属性抗性降低20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1410-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1410-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "于梳洗中，我轻吟浅唱",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1410-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1410-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "沉没的你，何日返乡",
+   "text": "结界持续期间，每回合开始时或我方目标单次攻击内，触发海瑟音物理持续伤害效果的次数上限提高至12次，且造成的伤害倍率提高20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1410-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1410-6-art.webp"
+  }
+ ],
+ "1412": [
+  {
+   "rank": 1,
+   "name": "夺走一切王冠",
+   "text": "持有【军功】的角色造成伤害时无视目标16%的防御力。若当前【军功】已升级为【爵位】，则该角色造成战技伤害时额外无视目标20%的防御力。刻律德菈施放战技时，为指定我方目标恢复2点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1412-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1412-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "凝聚万众宏愿",
+   "text": "持有【军功】的角色造成的伤害提高40%。场上存在持有【军功】的队友时，刻律德菈造成的伤害提高160%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1412-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1412-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "燃尽旧日律法",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1412-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1412-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "重塑天地人间",
+   "text": "终结技的伤害倍率提高240%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1412-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1412-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "帮助与加害，全数奉还",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1412-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1412-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "征途只在，星辰大海",
+   "text": "持有【军功】的角色全属性抗性穿透提高20%，且【军功】触发的附加伤害倍率提高300%。场上存在持有【军功】的队友时，刻律德菈全属性抗性穿透提高20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1412-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1412-6-art.webp"
+  }
+ ],
+ "1413": [
+  {
+   "rank": 1,
+   "name": "睡吧，长夜有所梦",
+   "text": "长夜月在场时，场上敌方目标数量等于4或以上/3/2/1名时，我方忆灵造成的伤害为原伤害的120%/125%/130%/150%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1413-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1413-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "听，沉眠中的呓语",
+   "text": "长夜月和忆灵「长夜」的暴击伤害提高40%，每当长夜月获得【忆质】时，使获得的【忆质】数量提高2点。施放终结技时，额外获得2点【至暗之谜】的充能。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1413-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1413-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "别怕，噩梦已成过去",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级；忆灵天赋等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1413-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1413-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "醒来，便是你的明天",
+   "text": "长夜月在场时，我方忆灵的弱点击破效率提高25%，忆灵「长夜」的弱点击破效率额外提高25%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1413-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1413-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "忘却，记忆中的「我」",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级；忆灵技等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1413-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1413-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "就这样，一直",
+   "text": "长夜月在场时，我方全体目标的全属性抗性穿透提高20%。忆灵「长夜」施放【迷梦，流失，如露】后，长夜月获得本次攻击消耗【忆质】数量的30%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1413-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1413-6-art.webp"
+  }
+ ],
+ "1414": [
+  {
+   "rank": 1,
+   "name": "蜕却旧鳞的荒龙",
+   "text": "丹恒•腾荒施放终结技时，恢复1个战技点，使【同袍】全属性抗性穿透提高18%，持续3回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1414-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1414-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "守望开拓的赤子",
+   "text": "终结技的强化龙灵行动效果额外增加2次，丹恒•腾荒施放终结技后【龙灵】行动提前100%。强化【龙灵】行动时，【同袍】造成的附加伤害为原伤害的200%，且本次提供的护盾量为原护盾量的200%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1414-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1414-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "日月山河的托付",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1414-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1414-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "金石立誓，此身为舟",
+   "text": "【同袍】受到的伤害降低20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1414-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1414-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "不朽之途万里绵延",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1414-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1414-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "草木微尘皆入梦中",
+   "text": "场上存在【同袍】时，使敌方全体受到的伤害提高20%，【同袍】造成伤害时，无视敌方目标12%的防御力。丹恒•腾荒施放终结技时，【同袍】会对敌方全体造成等同于【同袍】330%攻击力的相应属性附加伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1414-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1414-6-art.webp"
+  }
+ ],
+ "1415": [
+  {
+   "rank": 1,
+   "name": "空白，在诗篇的起点",
+   "text": "德谬歌触发忆灵技【献予「真我」之诗】施放【花与箭的舞曲】时获得6点【追忆】并使本次攻击的弹射次数额外增加12次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1415-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1415-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "十三种光彩，倒映明天",
+   "text": "进入战斗时，额外获得12点【追忆】。每有1名不同的我方角色获得德谬歌忆灵技的增益效果，我方目标通过战技的结界造成的真实伤害倍率提高6%，最多提高24%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1415-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1415-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "因你而在，如我所书",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级；忆灵技等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1415-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1415-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "请笑着，写就下一页",
+   "text": "德谬歌每施放1次【花与箭的舞曲】后，本场战斗中触发忆灵技【献予「真我」之诗】的弹射伤害倍率提高6%，最多可叠加24层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1415-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1415-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "目光，流溢昨日的花圃",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级；忆灵天赋等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1415-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1415-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "记忆，化作涟漪片片♪",
+   "text": "昔涟首次施放终结技时，使我方全体行动提前100%。德谬歌每次触发忆灵技【献予「真我」之诗】施放【花与箭的舞曲】时，根据本场战斗中已触发的次数获得以下效果：\n1次：德谬歌在场时，敌方全体目标的防御力降低20%；\n至少2次：使我方全体行动提前24%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1415-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1415-6-art.webp"
+  }
+ ],
+ "1501": [
+  {
+   "rank": 1,
+   "name": "#全网热搜：她是谁？",
+   "text": "阿哈时刻结束时获得5个笑点。当前每拥有1个笑点，使我方全体全属性抗性穿透提高1.5%，最多提高15%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1501-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1501-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "#观众的眼睛是雪亮的",
+   "text": "阿哈时刻结束时使火花获得1个额外回合和2个【爆点】。每消耗1个【爆点】使自身暴击伤害提高10%，持续2回合，最多叠加4层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1501-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1501-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "#请点击：心跳超链接",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1501-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1501-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "#硬控！顶级表情管理",
+   "text": "施放终结技时额外获得5个笑点，使自身欢愉度提高36%，持续3回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1501-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1501-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "#世界破烂，小花缝补",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1501-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1501-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "#锵锵，即将绝版的我",
+   "text": "全属性抗性穿透提高20%。欢愉技每计入1个笑点使其造成的额外伤害次数增加1次，最多增加至40次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1501-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1501-6-art.webp"
+  }
+ ],
+ "1502": [
+  {
+   "rank": 1,
+   "name": "何处落玉，盈盈笑语",
+   "text": "终结技触发的阿哈的额外回合固定计入笑点数提高至40个。我方全体目标造成欢愉伤害时无视目标20%防御力。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1502-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1502-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "飞箭无目，青翎为瞳",
+   "text": "结界持续期间，我方全体目标速度提高12%，欢愉度额外提高16%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1502-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1502-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "十方世界，光映符中",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1502-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1502-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "命若素绡，拈羽点彩",
+   "text": "爻光终结技触发的阿哈的额外回合中，我方全体角色欢愉技造成的伤害为原伤害的150%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1502-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1502-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "璎珞严饰，身如琉璃",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1502-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1502-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "牵丝渡引，天星垂虹",
+   "text": "我方全体目标的欢愉伤害增笑25%。爻光欢愉技的伤害倍率提高原倍率的100%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1502-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1502-6-art.webp"
+  }
+ ],
+ "1503": [
+  {
+   "rank": 1,
+   "name": "珍珠，藏在海的留白处",
+   "text": "队伍中「欢愉」命途角色数量等于2/3/4或以上时，使我方全体欢愉度提高10%/20%/60%。若我方目标受到致命伤害，不会陷入无法战斗状态，并立即回复等同于其生命上限50%的生命值。该效果单场战斗中可以触发2次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1503-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1503-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "截取，顷刻破晓的光斑",
+   "text": "我方全体目标的欢愉伤害增笑15%。施放终结技时，使除真珠和【美学底本】外的其他我方「欢愉」命途角色也触发行动提前效果，并使终结技提供的额外回合开始时获得的【好活当赏】和笑点提高100%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1503-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1503-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "速写，惊涛悬停的刹那",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1503-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1503-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "解译，唇角模糊的笑意",
+   "text": "欢愉技为我方全体目标提供的欢愉伤害倍率提高原倍率的100%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1503-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1503-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "透视，笔端星夜的肌理",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1503-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1503-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "用一副躯壳，演算生命",
+   "text": "【深度学习】时，我方全体目标的全属性抗性穿透提高20%。真珠的强化普攻额外造成240%的冰属性欢愉伤害，该次欢愉伤害使用【美学底本】的属性值计算。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1503-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1503-6-art.webp"
+  }
+ ],
+ "1504": [
+  {
+   "rank": 1,
+   "name": "小心，满月不可外出",
+   "text": "不死途在场时，敌方全体受到的伤害提高24%。当敌方目标当前生命值百分比小于等于50%时，其受到的伤害提高至36%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1504-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1504-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "敲门，屋内空余窃笑",
+   "text": "【婪酣】叠加上限提高至18层，每当不死途发动强化天赋追加攻击后，返还所移除【婪酣】层数的35%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1504-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1504-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "沉默，老友各怀心事",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1504-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1504-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "切记，不必咀嚼真相",
+   "text": "不死途施放终结技时，攻击力提高40%，持续3回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1504-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1504-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "提醒，侦探亦是凶手",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1504-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1504-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "结局，或许无人生还",
+   "text": "当场上存在【饲饵】时，敌方全体的全属性抗性降低20%。不死途每获得过1层【婪酣】，造成的伤害提高4%，该效果最多叠加30层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1504-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1504-6-art.webp"
+  }
+ ],
+ "1505": [
+  {
+   "rank": 1,
+   "name": "故乡，为祈福起舞",
+   "text": "全属性抗性穿透提高20%，【狐狸老师】施放攻击后会额外触发一次欢愉技。欢愉技会使自身额外获得10点【好活当赏】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1505-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1505-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "遥途，求长开不谢",
+   "text": "暴击伤害提高36%，触发行迹【瞰众乐】/行迹【开不败】的获得【好活当赏】效果时，额外获得等同于本次获得的【好活当赏】50%/100%的【好活当赏】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1505-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1505-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "尺剑，吞赤月妖邪",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1505-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1505-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "花田，遭恶徒摘落",
+   "text": "绯英造成的伤害无视敌方目标15%的防御力。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1505-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1505-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "乐园，见悲喜苦乐",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1505-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1505-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "少女，见浮生入梦",
+   "text": "绯英的【好活当赏】的持续时间增加1回合。绯英造成的欢愉伤害增笑15%，每持有100点【好活当赏】额外增笑2.0%，最高计入1000点【好活当赏】。进入战斗首次施放终结技后，为绯英固定恢复120点能量，该效果每再施放4次终结技可触发1次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1505-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1505-6-art.webp"
+  }
+ ],
+ "1506": [
+  {
+   "rank": 1,
+   "name": "以太编辑：星魂+1",
+   "text": "结界中的敌方目标受到的伤害提高20%。\n退出【无敌玩家】状态时不会清空【隐藏分】，改为保留20%的【隐藏分】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1506-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1506-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "是机制，不是BUG",
+   "text": "进入【无敌玩家】状态后，使自身所有增益效果延长1回合。本次【无敌玩家】状态下每使【隐藏分】提高120点（含初始【隐藏分】），「银狼LV.999」获得1个额外回合并恢复1次强化普攻的可施放次数。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1506-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1506-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "只有15级？谁填的",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1506-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1506-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "我来，我见，我..秒了",
+   "text": "【崩坏级伤害演示】造成的欢愉伤害额外计入5倍的笑点。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1506-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1506-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "平A即是大招",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1506-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1506-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "我独自满级！",
+   "text": "强化普攻期间造成的欢愉伤害增笑50%。\n敌方目标进入战斗时，会被植入【禁限弱点】：拥有全属性弱点并且全属性基础抗性降低至0（若基础抗性为0则改为对应属性抗性降低20%）。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1506-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1506-6-art.webp"
+  }
+ ],
+ "1507": [
+  {
+   "rank": 1,
+   "name": "我殁之前，我仍未成形",
+   "text": "结界持续期间，使敌方全体全属性抗性降低20%，施放天赋的额外战技后使【无量忿怒】倒计时行动延后15%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1507-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1507-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "心若死灰，而炉火未熄",
+   "text": "我方角色施放终结技造成伤害时，被视为发动了追加攻击，我方目标造成的追加攻击伤害提高75%。千冶•刃充能点的上限降低至7。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1507-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1507-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "身渡彼岸，现忿怒本相",
+   "text": "终结技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1507-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1507-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "锻打遗恨，后剑骨自成",
+   "text": "【万淬心】使我方目标造成的伤害额外提高50%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1507-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1507-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "自断苦己，知死所由生",
+   "text": "战技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1507-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1507-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "神若当殒，自誓弑寿瘟",
+   "text": "结界持续期间，千冶•刃受到伤害或消耗生命值时，获得1点充能，该效果在任意目标回合结束后可再次触发。【千冶铸一，万劫烬灭】的伤害倍率提高为原倍率的150%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1507-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1507-6-art.webp"
+  }
+ ],
+ "1508": [
+  {
+   "rank": 1,
+   "name": "宝石翁的学徒",
+   "text": "若单次强化战技消耗的【宝石能量】数量大于等于30点,远坂凛获得与消耗的【宝石能量】数量相同的【影子宝石】。 持有【影子宝石】时,战技强化为【第二魔法实验】,强化战技会消耗所有【影子宝石】,不触发将战技点转化为【宝石 能量】的效果且不消耗【宝石能量】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1508-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1508-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "位面的旅行者",
+   "text": "远坂凛造成的战技伤害提高30%。远坂凛在场时,我方全体造成的战技伤害为原伤害的130%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1508-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1508-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "圣杯战争:胜利纪念",
+   "text": "战技等级+2,最多不超过15级;普攻等级+1,最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1508-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1508-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "红色•恶魔•三倍速",
+   "text": "天赋【宝石魔术】的暴击伤害提高效果对远坂凛生效时,效果可以叠加,最多可叠加2层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1508-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1508-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "金星神的青睐",
+   "text": "终结技等级+2,最多不超过15级;天赋等级+2,最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1508-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1508-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "这次没掉链子!",
+   "text": "远坂凛的全属性抗性穿透提高20%。施放终结技时,获得24点【宝石能量】和1个额外回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1508-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1508-6-art.webp"
+  }
+ ],
+ "1509": [
+  {
+   "rank": 1,
+   "name": "见证一切之人",
+   "text": "当吉尔伽美什持有【王来承认】时,【王来承认】无视防御力的效果对其他队友也生效,且【王来承认】额外使吉尔伽美什攻击力提高60%。施放战技时额外固定恢复40能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1509-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1509-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "通晓万物之智",
+   "text": "吉尔伽美什进入战斗时获得5点【兴致】,施放终结技时额外获得5点【兴致】。战技【王之财宝】对主目标造成的伤害 倍率提高100%,对相邻目标造成的伤害倍率提高50%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1509-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1509-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "跋涉千里之旅",
+   "text": "战技等级+2,最多不超过15级;普攻等级+1,最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1509-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1509-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "唯我独尊之王",
+   "text": "吉尔伽美什的能量恢复效率提高20%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1509-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1509-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "人神诀别之剑",
+   "text": "终结技等级+2,最多不超过15级;天赋等级+2,最多不超过15级",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1509-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1509-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "挚友淬锻之魂",
+   "text": "终结技【天地乖离·开辟之星】的弹射伤害倍率提高80%。吉尔伽美什在场时,使我方角色的全属性抗性穿透提高 20%。队友施放终结技时,吉尔伽美什获得1点【黄金律】,最多累计3点。自身施放终结技时消耗全部【黄金律】,每 消耗1点【黄金律】使造成的终结技伤害的暴击伤害提高100%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1509-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1509-6-art.webp"
+  }
+ ],
+ "1510": [
+  {
+   "rank": 1,
+   "name": "我们称之为路的，是开拓",
+   "text": "天赋额外发动助战技效果的次数额外增加1次。【同行协议：裁决】状态下，发动助战技所需的终结技施放次数减少1次。【同行协议：歼破】状态下，发动助战技所需的充能减少3点。姬子•启行发动助战技时，造成额外伤害的效果次数增加1次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1510-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1510-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "旗帜，永不降下的帆",
+   "text": "姬子•启行助战技的使用上限提高至2次，终结技和助战技造成的伤害为原伤害的130%。【领航旗语】状态下每个回合开始时，立即额外恢复1次助战技使用次数。行迹【列车的脉搏在轰鸣】效果非开拓同行角色使用助战技时，也会获得1个额外回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1510-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1510-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "星辰之子，也在思索繁星",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1510-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1510-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "握住所有伸向天空的手",
+   "text": "天赋【共赴灼热的远征】使用助战技时，全属性抗性穿透提高效果对我方全体生效，姬子•启行获得该效果时全属性抗性穿透额外提高10%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1510-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1510-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "去跨越宇宙的全境",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1510-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1510-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "铭记，终抵群星的誓约",
+   "text": "姬子•启行火属性抗性穿透提高20%。【源能】的上限提高至6点，我方使用或发动助战技时，助战技造成的伤害提高75%，姬子•启行会获得1点【源能】。终结技期间发动【超频粒子光束】攻击时，额外获得1点【源能】。发动【轨道歼灭脉冲】时，若当前【源能】大于等于6点，则额外对敌方全体造成1次等同于姬子•启行160%攻击力的火属性伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1510-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1510-6-art.webp"
+  }
+ ],
+ "1511": [
+  {
+   "rank": 1,
+   "name": "谁在太初噤声时笑场",
+   "text": "进入战斗时，立即获得5点【愿力】。星神★阿哈在场时，我方全体目标造成的欢愉伤害增笑15%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1511-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1511-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "在祂的眼睛和你之间",
+   "text": "使「欢愉」命途升格效果获得加强：\n· 银狼LV.999：当「欢愉」命途升格时，【隐藏分】达到上限后可溢出至999，暴击伤害提高40%，每获得1点【绝活共赏】，同时获得相当于该点数40%的【隐藏分】。\n· 绯英：当「欢愉」命途升格时，可积攒最多240点溢出能量，施放终结技后清空并恢复相应的能量值，本次恢复不会触发天赋的获得好活当赏效果。造成的伤害无视敌方目标24%的防御力，每累计获得480点【绝活共赏】，使下一次终结技的伤害倍率及本次终结技通过天赋造成的欢愉伤害倍率提高原倍率的150%，该效果无法叠加。\n· 火花：当「欢愉」命途升格时，欢愉技的伤害倍率提高原倍率的120%，我方目标造成伤害时无视敌方目标20%防御力，每持有10点【绝活共赏】【红红火火】触发时，额外提供1点爽点，最多额外提高12点。\n· 爻光：当「欢愉」命途升格时，【大吉大利】效果的伤害倍率提高，提高数值等同于原伤害倍率的40%。爻光施放终结技后固定恢复30点能量并获得10爽点。\n· 真珠：当「欢愉」命途升格时，真珠的【绝活共赏】持有上限提高至75点。终结技提供的额外回合开始时获得的【好活当赏】和笑点，在额外回合结束时会保留20%和20%。\n· 砂金•戏浪：当「欢愉」命途升格时，若只有星神★阿哈1位「欢愉」命途的队友，则行迹[纵享惊涛]中只存在砂金·戏浪1名「欢愉」命途角色时的效果也会生效，且该效果获得加强：我方全体速度提高25%，队友施放攻击后，砂金·戏浪额外获得2点【热意】以及2个爽点。\n· 普通开拓者：当「欢愉」命途升格时，终结技的暴击伤害提高效果额外提高30%，并对我方全体生效。终结技触发星神★阿哈的欢愉技前，额外触发一次开拓者的欢愉技，本次欢愉技的伤害倍率提高原倍率的300%，并基于我方角色持有的【绝活共赏】最高值进行计算。随后触发的星神★阿哈欢愉技，其真实伤害改为按上述开拓者欢愉技造成伤害的20%计算，由敌方全体均分。\n· 星神★阿哈：持有【欢愉万相】状态时，星神★阿哈使我方「欢愉」命途升格，笑点与【好活当赏】状态强化为爽点和【绝活共赏】状态。爽点会在阿哈时刻结束时，重新获得消耗爽点的10%。【欢愉万相】期间，星神★阿哈暴击率提高20%，造成的伤害无视敌方目标60%的防御力。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1511-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1511-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "牌叠起，令悲喜轮回",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1511-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1511-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "黑箱一个玩笑的命运",
+   "text": "欢愉技造成的真实伤害倍率提高原倍率的25%。星神★阿哈造成的欢愉伤害，会额外计入队友持有的【好活当赏】总和的100%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1511-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1511-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "台前幕后，是我非我",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1511-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1511-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "因为神说：你就是欢愉",
+   "text": "敌方目标始终拥有至少等同于该目标生命上限20%的【欢愉负债】效果。星神★阿哈首次施放终结技后，使阿哈行动提前100%并获得100笑点。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1511-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1511-6-art.webp"
+  }
+ ],
+ "1512": [
+  {
+   "rank": 1,
+   "name": "夏日离群飞鸟",
+   "text": "「晴空乐手」会记录我方目标造成的非真实伤害的100%，施放忆灵技时对生命值最高的敌方目标额外造成记录伤害总额11%+当前气氛值点数*0.1%的真实伤害，随后清空记录值的50%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1512-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1512-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "心似一片湖水",
+   "text": "我方目标的全属性抗性穿透提高18%。知更鸟•晴歌的气氛值上限提高20点，我方目标在任意目标回合内第一次施放技能使知更鸟•晴歌获得气氛值时额外获得2点。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1512-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1512-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "拾取沿途遗音",
+   "text": "战技等级+2，最多不超过15级：天赋等级+2，最多不超过15级：忆灵天赋等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1512-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1512-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "聆听众弦的变奏",
+   "text": "进入【Fever】状态时，立即获得12点气氛值，「晴空乐手」的速度提高20%+当前气氛值*0.5%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1512-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1512-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "然后再次共逐新晨",
+   "text": "终结技等级+2，最多不超过15级：普攻等级+1，最多不超过10级：忆灵技等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1512-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1512-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "唱一首未命名的歌",
+   "text": "忆灵技的伤害倍率提高原倍率的100%。处于【Fever】状态时，知更鸟•晴歌的终结技可以最多储存2次，本场战斗中第一次进入【Fever】状态后或【Fever】倒计时回合开始时，固定恢复140点能量。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1512-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1512-6-art.webp"
+  }
+ ],
+ "1513": [
+  {
+   "rank": 1,
+   "name": "抵作筹码的假日",
+   "text": "全属性抗性穿透提高24%。\n天赋获得强化：【热意】达到10点/20点/30点时，都会立即施放【举杯！敬炽烈一夏】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1513-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1513-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "闲情如海潮涨落",
+   "text": "【热意】上限提高至50点，达到40点/50点时，也会触发天赋施放【举杯！敬炽烈一夏】。施放欢愉技后额外获得4点【热意】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1513-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1513-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "冰镇的午后邀约",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1513-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1513-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "无需同阳光交易",
+   "text": "砂金•戏浪施放战技时，使我方全体造成的伤害无视敌方目标18%的防御力，持续3回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1513-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1513-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "掷身于满贯风暴",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1513-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1513-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "将往日兑作一场狂飙",
+   "text": "砂金•戏浪造成的欢愉伤害增笑25%。砂金•戏浪施放2次欢愉技后，其后续施放的所有欢愉技均为【All in！敬炽烈一夏】，且在阿哈时刻外施放欢愉技【All in！敬炽烈一夏】造成额外伤害时不再消耗【热意】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1513-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1513-6-art.webp"
+  }
+ ],
+ "8001": [
+  {
+   "rank": 1,
+   "name": "坠临万界的星芒",
+   "text": "施放终结技消灭敌方目标时，开拓者额外恢复10点能量，该效果每次攻击只能触发1次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8001-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8001-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "因缘假合的人身",
+   "text": "施放攻击后，若击中的敌方目标弱点为物理属性，则回复等同于开拓者5%攻击力的生命值。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8001-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8001-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "揭示前路的言灵",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8001-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8001-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "凝眸毁灭的瞬间",
+   "text": "击中处于弱点击破状态的敌方目标时，暴击率提高25%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8001-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8001-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "劫余重生的希望",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8001-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8001-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "拓宇行天的意志",
+   "text": "开拓者消灭敌方目标时，也会触发天赋。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8001-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8001-6-art.webp"
+  }
+ ],
+ "8003": [
+  {
+   "rank": 1,
+   "name": "大地芯髓的鸣动",
+   "text": "施放普攻时，额外造成等同于开拓者25%防御力的火属性伤害；施放强化普攻时，额外造成等同于开拓者50%防御力的火属性伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8003-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8003-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "古老寒铁的坚守",
+   "text": "触发天赋时，为我方全体提供的护盾能够额外抵消等同于开拓者防御力2%+27的伤害。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8003-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8003-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "砌造未来的蓝图",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8003-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8003-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "驻留文明的誓言",
+   "text": "战斗开始时，立即获得4层【灼热意志】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8003-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8003-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "点燃光焰的勇气",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8003-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8003-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "永屹城垣的壁垒",
+   "text": "施放强化普攻或终结技后，开拓者的防御力提高10%，最多叠加3层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8003-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8003-6-art.webp"
+  }
+ ],
+ "8005": [
+  {
+   "rank": 1,
+   "name": "您的最佳观众席",
+   "text": "施放首次战技后立即回复1点战技点。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8005-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8005-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "越狱的跨洋彩虹",
+   "text": "战斗开始时，开拓者的能量恢复效率提高25%，持续3回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8005-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8005-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "休止符的疗养院",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8005-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8005-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "袒护白鸽的冠冕",
+   "text": "开拓者在场时，使除自身以外的队友击破特攻提高，提高数值等同于开拓者15%的击破特攻。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8005-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8005-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "包庇旧节拍的诗",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8005-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8005-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "明天，栖息聚光之下",
+   "text": "战技的额外伤害次数增加2次。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8005-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8005-6-art.webp"
+  }
+ ],
+ "8007": [
+  {
+   "rank": 1,
+   "name": "现在的记叙者",
+   "text": "持有【迷迷的声援】的我方目标暴击率提高10%。当我方目标持有【迷迷的声援】时，【迷迷的声援】的效果对该目标的忆灵/忆师也生效，该效果不可叠加。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8007-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8007-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "过往的拾遗者",
+   "text": "除迷迷以外的我方忆灵行动时，开拓者恢复8点能量。该效果每回合最多触发1次，开拓者回合开始时重置可触发次数。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8007-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8007-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "未来的咏唱者",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级；忆灵天赋等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8007-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8007-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "缪斯的新舞伴",
+   "text": "使能量上限为0的我方目标主动施放技能时，迷迷也能够获得3%充能，并且该目标通过【迷迷的声援】造成的真实伤害倍率额外提高6%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8007-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8007-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "诗篇的裁缝匠",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级；忆灵技等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8007-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8007-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "神启的转呈者",
+   "text": "终结技的暴击率固定为100%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8007-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8007-6-art.webp"
+  }
+ ],
+ "8009": [
+  {
+   "rank": 1,
+   "name": "相信光的时间",
+   "text": "施放战技后，下一次终结技使我方目标获得的【好活当赏】提高2点，该效果最多叠加3层。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8009-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8009-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "名场面酝酿中……",
+   "text": "终结技额外使指定我方单体的欢愉度提高12%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8009-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8009-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "来吧，镜头的焦点",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8009-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8009-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "拯救世界，无需理由",
+   "text": "施放欢愉技时，使敌方目标受到的伤害提高10%，持续2回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8009-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8009-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "爱与勇气，永不过时",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级；欢愉技等级+1，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8009-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8009-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "银河传奇，登场！",
+   "text": "施放欢愉技时，使自身暴击伤害提高100%，持续3回合。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/8009-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/8009-6-art.webp"
+  }
+ ]
+}

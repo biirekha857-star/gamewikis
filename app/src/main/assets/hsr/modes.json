@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "name": "崩铁各模式轮次结构",
+    "version": "2026.10",
+    "source": "行动值 = 10000 / 速度；混沌回忆等模式首轮 150 AV、其后每轮 100 AV。异相仲裁按实测：首轮 300 AV、其后每轮 100 AV。",
+    "note": "T 数按社区口径：0T = 只打第一轮。总行动值 = 该模式首轮行动值 + T × 该模式每轮行动值。",
+    "warning": "玩法若调整轮次，改这个文件即可；每个模式可以有自己的首轮/每轮行动值。"
+  },
+  "cycles": {
+    "firstCycleAV": 150,
+    "cycleAV": 100,
+    "distancePerAction": 10000
+  },
+  "modes": [
+    {
+      "id": "moc",
+      "name": "混沌回忆",
+      "shortName": "混沌",
+      "firstCycleAV": 150,
+      "cycleAV": 100,
+      "maxT": 3,
+      "note": "首轮 150 AV，之后每轮 100 AV；常用 0T~3T。"
+    },
+    {
+      "id": "yixiang",
+      "name": "异相仲裁·普通王棋",
+      "shortName": "王棋",
+      "firstCycleAV": 300,
+      "cycleAV": 100,
+      "maxT": 6,
+      "note": "骑士关与普通王棋同结构：共 7 轮（游戏配置的轮数上限），首轮 300 AV，其后每轮 100 AV（0T=300、1T=400、2T=500 … 6T=900）。"
+    },
+    {
+      "id": "yixiang_juejing",
+      "name": "异相仲裁·绝境王棋",
+      "shortName": "绝境",
+      "firstCycleAV": 300,
+      "cycleAV": 100,
+      "maxT": 2,
+      "note": "绝境只有 3 轮（游戏配置的轮数上限，普通王棋是 7 轮）：首轮 300 AV，其后每轮 100 AV（0T=300、1T=400、2T=500）。"
+    },
+    {
+      "id": "xugou",
+      "name": "虚构叙事",
+      "shortName": "虚构",
+      "firstCycleAV": 150,
+      "cycleAV": 100,
+      "maxT": 3,
+      "note": "共 4 轮（150 + 3×100 = 450 AV）。"
+    },
+    {
+      "id": "xugou_five_rounds",
+      "name": "虚构叙事·五轮",
+      "shortName": "虚构",
+      "firstCycleAV": 150,
+      "cycleAV": 100,
+      "maxT": 4,
+      "note": "其一、其二共 5 轮（150 + 4×100 = 550 AV）。"
+    },
+    {
+      "id": "mori",
+      "name": "末日幻影",
+      "shortName": "末日",
+      "firstCycleAV": 150,
+      "cycleAV": 100,
+      "maxT": 4,
+      "avPool": 2000,
+      "note": "没有轮的说法：一个节点一共 2000 行动值（开战时右上角的剩余行动值），打死首领为止；分数 = 2000 × 对首领造成伤害的比例 + 剩余行动值（4.7 实战结算页逐项核对过三个节点）。模拟窗口按 avPool（引擎最多模拟 1000），不按 maxT 选轮；firstCycleAV、cycleAV 只留给引擎内部记轮次。"
+    }
+  ],
+  "targets": {
+    "minActions": 1,
+    "maxActions": 8
+  }
+}

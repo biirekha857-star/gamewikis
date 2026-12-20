@@ -1,0 +1,19 @@
+# Gradle / Android 构建产物
+.gradle/
+.kotlin/
+build/
+**/build/
+local.properties
+
+# 临时工作目录与缓存
+_work/
+pipeline/.cache/
+**/__pycache__/
+*.pyc
+
+# 根目录的调试截图与界面转储
+/shot*.png
+/ui.xml
+
+# Worker 脚本由 scripts/build_worker.py 从 site/ 生成
+/worker/index.js

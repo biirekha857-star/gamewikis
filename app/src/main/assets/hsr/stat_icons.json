@@ -1,0 +1,21 @@
+{
+ "hp": "/modules/honkai-star-rail/assets/stat/hp.png",
+ "atk": "/modules/honkai-star-rail/assets/stat/atk.png",
+ "def": "/modules/honkai-star-rail/assets/stat/def.png",
+ "spd": "/modules/honkai-star-rail/assets/stat/spd.png",
+ "critRate": "/modules/honkai-star-rail/assets/stat/critRate.png",
+ "critDmg": "/modules/honkai-star-rail/assets/stat/critDmg.png",
+ "breakEffect": "/modules/honkai-star-rail/assets/stat/breakEffect.png",
+ "ehr": "/modules/honkai-star-rail/assets/stat/ehr.png",
+ "effectRes": "/modules/honkai-star-rail/assets/stat/effectRes.png",
+ "healBoost": "/modules/honkai-star-rail/assets/stat/healBoost.png",
+ "err": "/modules/honkai-star-rail/assets/stat/err.png",
+ "elation": "/modules/honkai-star-rail/assets/stat/elation.png",
+ "dmgPhysical": "/modules/honkai-star-rail/assets/stat/dmgPhysical.png",
+ "dmgFire": "/modules/honkai-star-rail/assets/stat/dmgFire.png",
+ "dmgIce": "/modules/honkai-star-rail/assets/stat/dmgIce.png",
+ "dmgLightning": "/modules/honkai-star-rail/assets/stat/dmgLightning.png",
+ "dmgWind": "/modules/honkai-star-rail/assets/stat/dmgWind.png",
+ "dmgQuantum": "/modules/honkai-star-rail/assets/stat/dmgQuantum.png",
+ "dmgImaginary": "/modules/honkai-star-rail/assets/stat/dmgImaginary.png"
+}
