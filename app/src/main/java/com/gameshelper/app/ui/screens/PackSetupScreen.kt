@@ -47,7 +47,7 @@ import com.gameshelper.app.ui.theme.TextPrimary
 import com.gameshelper.app.ui.theme.TextSecondary
 
 /**
- * 空壳首次启动页：检测手机里已安装的游戏 → 从 GitHub 下载对应资源包 → 自动导入。
+ * 空壳首次启动页：检测手机里已安装的游戏 → 从 Gitee / GitHub 下载对应资源包 → 自动导入。
  * 应用本体不携带任何游戏数据；资源包安装完成后由 AppRoot 自动切换到主界面。
  */
 @Composable
@@ -72,7 +72,7 @@ fun PackSetupScreen(
             Text("首次使用 · 安装资源包", color = Accent, fontSize = 13.sp, fontWeight = FontWeight.Medium)
             Spacer(Modifier.height(10.dp))
             Text(
-                "应用本体不内置游戏数据。启动时会检测手机里已安装的游戏，从 GitHub 下载对应的资源包并自动导入。",
+                "应用本体不内置游戏数据。启动时会检测手机里已安装的游戏，从 Gitee（国内镜像）/ GitHub 下载对应的资源包并自动导入。",
                 color = TextSecondary,
                 fontSize = 13.sp,
                 lineHeight = 20.sp
@@ -186,7 +186,7 @@ fun PackSetupScreen(
                 }
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "资源包托管在 GitHub Releases，单个包约几十 MB；下载完成后会校验并自动导入到应用。",
+                    "资源包托管在 Gitee 与 GitHub Releases（互为镜像），单个包约几十 MB；下载完成后会校验并自动导入到应用。",
                     color = Dim,
                     fontSize = 11.sp,
                     lineHeight = 16.sp
@@ -280,7 +280,7 @@ private fun PackSetupCard(
                 when {
                     download?.installing == true -> "校验并导入中…"
                     progress != null && progress > 0f -> "下载中 ${(progress * 100).toInt()}%"
-                    else -> "正在连接 GitHub…"
+                    else -> "正在连接资源包服务…"
                 },
                 color = TextSecondary,
                 fontSize = 12.sp

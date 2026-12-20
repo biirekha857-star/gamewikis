@@ -50,11 +50,26 @@ class PackInstaller(context: Context) {
     suspend fun install(pack: RemotePack, onProgress: (Float?, Long, Long) -> Unit): WikiMeta =
         withContext(Dispatchers.IO) {
             require(pack.gameId.isNotBlank()) { "资源包缺少 gameId" }
-            require(pack.url.startsWith("http")) { "资源包下载地址无效" }
+            val urls = (listOf(pack.url) + pack.mirrors).filter { it.startsWith("http") }.distinct()
+            require(urls.isNotEmpty()) { "资源包下载地址无效" }
             val cacheZip = File(appContext.cacheDir, "pack_${pack.gameId}.zip.tmp")
             if (cacheZip.exists()) cacheZip.delete()
             try {
-                val total = download(pack, cacheZip, onProgress)
+                var total = 0L
+                var lastError: Exception? = null
+                // 主源失败时自动切换镜像源（如 Gitee ↔ GitHub）
+                for (u in urls) {
+                    try {
+                        if (cacheZip.exists()) cacheZip.delete()
+                        total = download(u, pack, cacheZip, onProgress)
+                        lastError = null
+                        break
+                    } catch (e: Exception) {
+                        lastError = e
+                        if (cacheZip.exists()) cacheZip.delete()
+                    }
+                }
+                if (lastError != null) throw lastError
                 if (pack.size > 0 && cacheZip.length() != pack.size) {
                     throw IllegalStateException("资源包大小不符（应为 ${pack.size} 字节，实际 ${cacheZip.length()} 字节）")
                 }
@@ -75,9 +90,9 @@ class PackInstaller(context: Context) {
         PackAssets.remove(gameId)
     }
 
-    private fun download(pack: RemotePack, dst: File, onProgress: (Float?, Long, Long) -> Unit): Long {
+    private fun download(url: String, pack: RemotePack, dst: File, onProgress: (Float?, Long, Long) -> Unit): Long {
         val request = Request.Builder()
-            .url(pack.url)
+            .url(url)
             .header("Cache-Control", "no-cache")
             .build()
         client.newCall(request).execute().use { resp ->

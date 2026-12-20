@@ -204,7 +204,7 @@ fun PacksScreen(
                 }
                 Spacer(Modifier.height(18.dp))
                 Text(
-                    "应用本体不内置游戏数据；资源包从 GitHub Releases 下载，校验大小与 sha256 后自动解压并导入。" +
+                    "应用本体不内置游戏数据；资源包从 Gitee / GitHub Releases（互为镜像）下载，校验大小与 sha256 后自动解压并导入。" +
                         "手动导入的 .db 仅含图鉴文本数据，不含图标与计算数据；完整功能请下载在线资源包。",
                     color = Dim,
                     fontSize = 11.sp,
@@ -376,7 +376,7 @@ private fun PackRemoteRow(
                             when {
                                 download?.installing == true -> "校验并导入中…"
                                 progress != null && progress > 0f -> "下载中 ${(progress * 100).toInt()}%"
-                                else -> "正在连接 GitHub…"
+                                else -> "正在连接资源包服务…"
                             },
                             color = TextSecondary,
                             fontSize = 11.sp

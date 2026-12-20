@@ -19,6 +19,8 @@ data class RemotePack(
     val gameName: String = "",
     val packVersion: String = "",
     val url: String = "",
+    /** 备用下载源（如 GitHub 镜像）；主源失败时按顺序重试 */
+    val mirrors: List<String> = emptyList(),
     val size: Long = 0L,
     val sha256: String = "",
     val packages: List<String> = emptyList(),
@@ -55,7 +57,9 @@ object PackCatalogFetcher {
     }
 
     suspend fun fetch(): PackCatalog? = withContext(Dispatchers.IO) {
-        fetchFrom(AppLinks.PACK_CATALOG) ?: fetchFrom(AppLinks.PACK_CATALOG_FALLBACK)
+        fetchFrom(AppLinks.PACK_CATALOG)
+            ?: fetchFrom(AppLinks.PACK_CATALOG_FALLBACK)
+            ?: fetchFrom(AppLinks.PACK_CATALOG_FALLBACK_GITEE)
     }
 
     private fun fetchFrom(url: String): PackCatalog? = runCatching {

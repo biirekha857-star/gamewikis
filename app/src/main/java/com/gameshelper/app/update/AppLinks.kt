@@ -32,8 +32,15 @@ object AppLinks {
     const val PACK_CATALOG_FALLBACK =
         "https://raw.githubusercontent.com/biirekha857-star/gamewikis/main/site/packs.json"
 
-    /** 清单里 apkUrl 为空时的兜底下载页。 */
-    const val DOWNLOAD_FALLBACK_URL = "https://github.com/biirekha857-star/gamewikis/releases"
+    /** 国内镜像：Gitee 仓库里的同一份清单。 */
+    const val PACK_CATALOG_FALLBACK_GITEE =
+        "https://gitee.com/miguan443/gamewikis/raw/main/site/packs.json"
+
+    /** 清单里 apkUrl 为空时的兜底下载页（Gitee 镜像优先）。 */
+    const val DOWNLOAD_FALLBACK_URL = "https://gitee.com/miguan443/gamewikis/releases"
+
+    /** GitHub 主仓下载页。 */
+    const val DOWNLOAD_FALLBACK_URL_GITHUB = "https://github.com/biirekha857-star/gamewikis/releases"
 
     const val FEEDBACK_EMAIL = "miguan443@outlook.com"
     const val QQ_GROUP_NUMBER = "1076860738"

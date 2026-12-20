@@ -8,9 +8,9 @@
 目录约定:
     packs_src/<gameId>/         资源包解压后的根目录（hsr/*.json、modules/、wiki_icons/、*.db）
     构建产物 → build/packs/GameWIKIS-<gameId>-<version>.zip
-    packages 清单 → site/packs.json（随后由 scripts/deploy_pack.py 发布到 GitHub Releases）
+    packages 清单 → site/packs.json（url 指向 Gitee 镜像，mirrors 列 GitHub）
 
-只打包，不上传。发布用 scripts/deploy_pack.py。
+只打包，不上传。发布用 scripts/deploy_release.py（同时上传软件本体 APK 与资源包）。
 """
 
 from __future__ import annotations
@@ -30,6 +30,7 @@ OUT_DIR = ROOT / "build" / "packs"
 SITE = ROOT / "site"
 CATALOG = SITE / "packs.json"
 GITHUB_REPO = "biirekha857-star/gamewikis"
+GITEE_REPO = "miguan443/gamewikis"
 
 
 def read_meta(db_path: Path) -> dict[str, str]:
@@ -81,12 +82,16 @@ def build_game(game_id: str) -> tuple[Path, dict]:
             arc = p.relative_to(src_dir).as_posix()
             zf.write(p, arc)
 
-    url = f"https://github.com/{GITHUB_REPO}/releases/download/pack-{game_id}-{version}/{zip_path.name}"
+    tag = f"pack-{game_id}-{version}"
+    gitee_url = f"https://gitee.com/{GITEE_REPO}/releases/download/{tag}/{zip_path.name}"
+    github_url = f"https://github.com/{GITHUB_REPO}/releases/download/{tag}/{zip_path.name}"
     entry = {
         "gameId": game_id,
         "gameName": game_name,
         "packVersion": version,
-        "url": url,
+        # Gitee 为主源（国内访问快），GitHub 作为镜像；客户端会在主源失败时重试 mirrors
+        "url": gitee_url,
+        "mirrors": [github_url],
         "size": zip_path.stat().st_size,
         "sha256": sha256_of(zip_path),
         "packages": packages,
