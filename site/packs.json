@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "gameId": "hsr",
+      "gameName": "崩坏：星穹铁道",
+      "packVersion": "2026.12.19.7",
+      "url": "https://github.com/biirekha857-star/gamewikis/releases/download/pack-hsr-2026.12.19.7/GameWIKIS-hsr-2026.12.19.7.zip",
+      "size": 28785147,
+      "sha256": "b04a7fbfb64dff4174f334b81a9f526c55761bd300a5b7d47a1ab59284ec7846",
+      "packages": [
+        "com.miHoYo.hkrpg",
+        "com.miHoYo.hkrpg.bilibili",
+        "com.HoYoverse.hkrpgoversea"
+      ],
+      "updatedAt": "2026-12-20"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 package com.gameshelper.app.hsr
 
 import android.content.Context
+import com.gameshelper.app.pack.PackAssets
 import org.json.JSONObject
 
 data class VideoLineupChar(
@@ -63,10 +64,11 @@ object HsrCommunityData {
     @Synchronized
     fun ensure(ctx: Context) {
         if (loaded) return
-        val assets = ctx.applicationContext.assets
+        val videosRaw = PackAssets.readText(ctx, "hsr/score_videos.json") ?: return
+        val archiveRaw = PackAssets.readText(ctx, "hsr/records_archive.json") ?: "{}"
 
         runCatching {
-            val arr = org.json.JSONArray(assets.open("hsr/score_videos.json").bufferedReader().use { it.readText() })
+            val arr = org.json.JSONArray(videosRaw)
             for (i in 0 until arr.length()) {
                 val o = arr.optJSONObject(i) ?: continue
                 val line = ArrayList<VideoLineupChar>()
@@ -99,7 +101,7 @@ object HsrCommunityData {
         }
 
         runCatching {
-            val root = JSONObject(assets.open("hsr/records_archive.json").bufferedReader().use { it.readText() })
+            val root = JSONObject(archiveRaw)
             val arr = root.optJSONArray("targets") ?: org.json.JSONArray()
             for (i in 0 until arr.length()) {
                 val o = arr.optJSONObject(i) ?: continue
@@ -143,5 +145,14 @@ object HsrCommunityData {
             }
         }
         loaded = true
+    }
+
+    /** 资源包安装 / 更新后强制重新加载。 */
+    @Synchronized
+    fun reload(ctx: Context) {
+        loaded = false
+        videos.clear()
+        targets.clear()
+        ensure(ctx)
     }
 }

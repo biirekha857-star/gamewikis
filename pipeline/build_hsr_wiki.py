@@ -7,7 +7,7 @@
     python pipeline/build_hsr_wiki.py            # 抓取(带缓存) + 解析 + 生成 db + 拷贝到 assets
 
 缓存目录: pipeline/.cache/  (wikitext 原文, 可删除重抓)
-输出:     app/src/main/assets/wikipacks/hsr_wiki.db
+输出:     packs_src/hsr/hsr_wiki.db（由 scripts/build_pack.py 打包后发布到 GitHub Releases）
 数据源:   https://wiki.biligame.com/sr/  (MediaWiki API, 只读公开页面)
 """
 import os, sys, json, re, time, sqlite3, hashlib, html
@@ -19,7 +19,7 @@ from pypinyin import lazy_pinyin, Style
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "pipeline", ".cache")
 PAGES_CACHE = os.path.join(CACHE, "pages.json")
-OUT_DB = os.path.join(ROOT, "app", "src", "main", "assets", "wikipacks", "hsr_wiki.db")
+OUT_DB = os.path.join(ROOT, "packs_src", "hsr", "hsr_wiki.db")
 
 API = "https://wiki.biligame.com/sr/api.php"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"

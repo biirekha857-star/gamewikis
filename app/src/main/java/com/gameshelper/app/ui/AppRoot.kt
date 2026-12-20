@@ -62,6 +62,7 @@ import com.gameshelper.app.ui.screens.HomeScreen
 import com.gameshelper.app.ui.screens.MaterialDetailScreen
 import com.gameshelper.app.ui.screens.MaterialsScreen
 import com.gameshelper.app.ui.screens.PacksScreen
+import com.gameshelper.app.ui.screens.PackSetupScreen
 import com.gameshelper.app.ui.screens.AxisScreen
 import com.gameshelper.app.ui.screens.BackupScreen
 import com.gameshelper.app.ui.screens.MysImportScreen
@@ -135,16 +136,19 @@ fun AppRoot() {
     val settings by vm.settings.collectAsState()
     val announcement by vm.announcement.collectAsState()
     val updatePrompt by vm.updatePrompt.collectAsState()
+    val packCenter by vm.packCenter.collectAsState()
+    val initialLoadDone by vm.initialLoadDone.collectAsState()
 
     val context = LocalContext.current
     // 全局预载 HSR 数据：米游社导入/行动轴等入口可能不经过角色列表页
     LaunchedEffect(Unit) {
         withContext(Dispatchers.IO) { HsrData.ensure(context) }
     }
-    // 启动时自动检查公告与更新（失败静默）
+    // 启动时自动检查公告与更新（失败静默），并检测已安装游戏 / 自动下载缺失资源包
     LaunchedEffect(Unit) {
         vm.checkAnnouncementOnLaunch()
         vm.checkUpdate(auto = true)
+        vm.refreshPackCenter(autoInstall = true)
     }
     val uriHandler = LocalUriHandler.current
     val overlayRunning by OverlayState.running.collectAsState()
@@ -242,51 +246,53 @@ fun AppRoot() {
     val m = meta
     val r = repo
     if (m == null || r == null) {
-        Box(
-            modifier = Modifier.fillMaxSize().background(AppBg),
-            contentAlignment = Alignment.Center
-        ) {
-            val err = error
-            if (err != null) {
-                Text("数据包加载失败：$err", color = Danger, fontSize = 14.sp)
-            } else {
+        Box(Modifier.fillMaxSize().background(AppBg), contentAlignment = Alignment.Center) {
+            if (!initialLoadDone) {
                 CircularProgressIndicator(color = Accent, strokeWidth = 2.dp)
-            }
-        }
-        return
-    }
-
-    Scaffold(
-        containerColor = AppBg,
-        bottomBar = { if (isTop) AppBottomBar(current) { switchTab(it) } }
-    ) { inner ->
-        Box(Modifier.fillMaxSize().padding(inner)) {
-            val renderRoute: @Composable (Route) -> Unit = { route ->
-                AppRouteContent(
-                    route = route,
-                    meta = m,
-                    repo = r,
-                    packs = packs,
-                    settings = settings,
-                    overlayRunning = overlayRunning,
-                    accessibilityOn = accessibilityOn,
-                    vm = vm,
-                    rosterStore = rosterStore,
-                    teamStore = teamStore,
-                    axisSaveStore = axisSaveStore,
-                    mysSession = mysSession,
-                    go = ::go,
-                    back = ::back,
-                    switchTab = ::switchTab,
-                    onToggleOverlay = toggleOverlay,
-                    onToggleAutoDetect = toggleAutoDetect,
-                    onOpenUrl = { url -> runCatching { uriHandler.openUri(url) } }
+            } else {
+                // 空壳首次启动：还没有可用资源包，显示检测 + 下载安装页
+                PackSetupScreen(
+                    state = packCenter,
+                    onRetry = { vm.refreshPackCenter(autoInstall = true) },
+                    onDownload = { vm.installPack(it) },
+                    onImportUri = vm::importPack
                 )
             }
-            if (settings.animationsEnabled) {
-                Crossfade(targetState = current, label = "route") { route -> renderRoute(route) }
-            } else {
-                renderRoute(current)
+        }
+    } else {
+        Scaffold(
+            containerColor = AppBg,
+            bottomBar = { if (isTop) AppBottomBar(current) { switchTab(it) } }
+        ) { inner ->
+            Box(Modifier.fillMaxSize().padding(inner)) {
+                val renderRoute: @Composable (Route) -> Unit = { route ->
+                    AppRouteContent(
+                        route = route,
+                        meta = m,
+                        repo = r,
+                        packs = packs,
+                        packCenter = packCenter,
+                        settings = settings,
+                        overlayRunning = overlayRunning,
+                        accessibilityOn = accessibilityOn,
+                        vm = vm,
+                        rosterStore = rosterStore,
+                        teamStore = teamStore,
+                        axisSaveStore = axisSaveStore,
+                        mysSession = mysSession,
+                        go = ::go,
+                        back = ::back,
+                        switchTab = ::switchTab,
+                        onToggleOverlay = toggleOverlay,
+                        onToggleAutoDetect = toggleAutoDetect,
+                        onOpenUrl = { url -> runCatching { uriHandler.openUri(url) } }
+                    )
+                }
+                if (settings.animationsEnabled) {
+                    Crossfade(targetState = current, label = "route") { route -> renderRoute(route) }
+                } else {
+                    renderRoute(current)
+                }
             }
         }
     }
@@ -340,6 +346,7 @@ private fun AppRouteContent(
     meta: WikiMeta,
     repo: WikiRepository,
     packs: List<WikiPackEntry>,
+    packCenter: PackCenterState,
     settings: AppSettings,
     overlayRunning: Boolean,
     accessibilityOn: Boolean,
@@ -450,10 +457,13 @@ private fun AppRouteContent(
         Route.Packs -> PacksScreen(
             packs = packs,
             currentId = meta.gameId,
+            center = packCenter,
             onSelect = vm::selectGame,
+            onDownload = { vm.installPack(it) },
+            onRefreshCatalog = { vm.refreshPackCenter(autoInstall = false) },
+            onRemove = vm::removePack,
             onImportUri = vm::importPack,
             onExportUri = vm::exportPack,
-            onDelete = vm::deleteImportedPack,
             onBack = back
         )
         is Route.CharacterDetail -> CharacterDetailScreen(

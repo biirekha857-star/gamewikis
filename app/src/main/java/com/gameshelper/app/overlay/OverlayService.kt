@@ -39,6 +39,7 @@ import com.gameshelper.app.MainActivity
 import com.gameshelper.app.R
 import com.gameshelper.app.data.GameStateStore
 import com.gameshelper.app.data.SettingsStore
+import com.gameshelper.app.pack.PackAssets
 import com.gameshelper.app.ui.theme.GamesHelperTheme
 import com.gameshelper.app.wiki.WikiMeta
 import com.gameshelper.app.wiki.WikiPackManager
@@ -88,6 +89,7 @@ class OverlayService : Service() {
         startForegroundCompat()
         OverlayState.running.value = true
 
+        PackAssets.refresh(this)
         val manager = WikiPackManager(this)
         packManager = manager
         val opened = openCurrentPack(manager)

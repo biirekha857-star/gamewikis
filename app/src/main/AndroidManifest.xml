@@ -14,6 +14,11 @@
         <package android:name="moe.shizuku.privileged.api" />
         <package android:name="roro.stellar.manager" />
         <package android:name="com.tencent.mm" />
+        <!-- 用于检测手机里已安装的游戏（从桌面启动项枚举包名） -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
     </queries>
 
     <application

@@ -11,8 +11,8 @@
     gamewikis.workerName         默认 gamewikis
     gamewikis.workersDevSubdomain 可选，想占用的 workers.dev 子域
 
-APK 体积远超 Workers 单文件限制（25 MB），安装包仍然走 GitHub Release，
-这里只放几 KB 的公告和更新清单。
+APK 和资源包体积远超 Workers 单文件限制，安装包 / 资源包走 GitHub Release，
+这里只放几 KB 的公告、更新清单和资源包索引。
 """
 
 from __future__ import annotations
@@ -222,7 +222,7 @@ def main() -> int:
     # 4. 回读校验：wrangler/API 报成功不代表用户能看到新内容
     print(f"🔍 回读校验 {base}")
     ok = True
-    for path in ("update.md", "update.json", "announcement_zh.md", "announcement_en.md"):
+    for path in ("update.md", "update.json", "announcement_zh.md", "announcement_en.md", "packs.json"):
         code, text = fetch_text(base + path)
         status = "✅" if code == 200 and text.strip() else "❌"
         if status == "❌":

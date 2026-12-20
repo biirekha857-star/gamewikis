@@ -1,6 +1,7 @@
 package com.gameshelper.app.hsr
 
 import android.content.Context
+import com.gameshelper.app.pack.PackAssets
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -69,10 +70,10 @@ object EnemyDb {
     @Synchronized
     fun ensure(ctx: Context) {
         if (loaded) return
-        val assets = ctx.applicationContext.assets
+        val enemiesRaw = PackAssets.readText(ctx, "hsr/enemies.json") ?: return
 
         runCatching {
-            val e = JSONObject(assets.open("hsr/enemies.json").bufferedReader().use { it.readText() })
+            val e = JSONObject(enemiesRaw)
             e.optJSONObject("levels")?.let { lt ->
                 val gk = lt.keys()
                 while (gk.hasNext()) {
@@ -132,7 +133,7 @@ object EnemyDb {
         }
 
         runCatching {
-            val s = JSONObject(assets.open("hsr/enemy_stages.json").bufferedReader().use { it.readText() })
+            val s = JSONObject(PackAssets.readText(ctx, "hsr/enemy_stages.json") ?: "{}")
             val modes = s.optJSONObject("modes") ?: JSONObject()
             val mk = modes.keys()
             while (mk.hasNext()) {
@@ -178,7 +179,7 @@ object EnemyDb {
         }
 
         runCatching {
-            val d = JSONObject(assets.open("hsr/damage_data.json").bufferedReader().use { it.readText() })
+            val d = JSONObject(PackAssets.readText(ctx, "hsr/damage_data.json") ?: "{}")
             val sk = d.optJSONObject("skills") ?: JSONObject()
             val ck = sk.keys()
             while (ck.hasNext()) {
@@ -205,6 +206,21 @@ object EnemyDb {
         }
         loaded = true
     }
+
+    /** 资源包安装 / 更新后强制重新加载。 */
+    @Synchronized
+    fun reload(ctx: Context) {
+        loaded = false
+        monsters.clear()
+        stageModes.clear()
+        allStages.clear()
+        levelTable.clear()
+        eliteTable.clear()
+        dmgSkills.clear()
+        ensure(ctx)
+    }
+
+    val isLoaded: Boolean get() = loaded
 
     private fun levelCoef(levelGroup: Int, level: Int): DoubleArray {
         val m = levelTable[levelGroup.toString()] ?: return DoubleArray(5) { 1.0 }

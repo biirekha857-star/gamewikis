@@ -1,6 +1,7 @@
-package com.gameshelper.app.hsr
+﻿package com.gameshelper.app.hsr
 
 import android.content.Context
+import com.gameshelper.app.pack.PackAssets
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -122,27 +123,27 @@ object HsrData {
     @Volatile
     private var loaded = false
 
-    lateinit var characters: Map<String, HsrCharacter>
+    var characters: Map<String, HsrCharacter> = emptyMap()
         private set
-    lateinit var characterList: List<HsrCharacter>
+    var characterList: List<HsrCharacter> = emptyList()
         private set
-    lateinit var lightcones: Map<String, HsrLightcone>
+    var lightcones: Map<String, HsrLightcone> = emptyMap()
         private set
-    lateinit var lightconeList: List<HsrLightcone>
+    var lightconeList: List<HsrLightcone> = emptyList()
         private set
-    lateinit var pieces: Map<String, RelicPiece>
+    var pieces: Map<String, RelicPiece> = emptyMap()
         private set
-    lateinit var mainAffixes: Map<String, Map<String, AffixDef>>
+    var mainAffixes: Map<String, Map<String, AffixDef>> = emptyMap()
         private set
-    lateinit var subAffixes: Map<String, Map<String, AffixDef>>
+    var subAffixes: Map<String, Map<String, AffixDef>> = emptyMap()
         private set
-    lateinit var relicSets: Map<String, HsrRelicSet>
+    var relicSets: Map<String, HsrRelicSet> = emptyMap()
         private set
-    lateinit var skills: Map<String, HsrCharSkills>
+    var skills: Map<String, HsrCharSkills> = emptyMap()
         private set
-    lateinit var eidolons: Map<String, List<HsrEidolon>>
+    var eidolons: Map<String, List<HsrEidolon>> = emptyMap()
         private set
-    lateinit var eidolonLevels: Map<String, Map<String, Map<String, Int>>>
+    var eidolonLevels: Map<String, Map<String, Map<String, Int>>> = emptyMap()
         private set
     /** 角色能量上限（来自 axis_data.json） */
     var energyMax: Map<String, Int> = emptyMap()
@@ -165,11 +166,12 @@ object HsrData {
     @Synchronized
     fun ensure(ctx: Context) {
         if (loaded) return
-        val assets = ctx.applicationContext.assets
+        // 资源包未安装时直接返回：不初始化任何字段，等下载完成后再 reload
+        val charsRaw = PackAssets.readText(ctx, "hsr/characters.json") ?: return
 
         // ---- 角色 ----
         val chars = LinkedHashMap<String, HsrCharacter>()
-        JSONArray(assets.open("hsr/characters.json").bufferedReader().use { it.readText() }).let { arr ->
+        JSONArray(charsRaw).let { arr ->
             for (i in 0 until arr.length()) {
                 val o = arr.getJSONObject(i)
                 val id = o.optString("id")
@@ -225,7 +227,7 @@ object HsrData {
 
         // ---- 光锥 ----
         val lcs = LinkedHashMap<String, HsrLightcone>()
-        JSONArray(assets.open("hsr/lightcones.json").bufferedReader().use { it.readText() }).let { arr ->
+        JSONArray(PackAssets.readText(ctx, "hsr/lightcones.json") ?: "[]").let { arr ->
             for (i in 0 until arr.length()) {
                 val o = arr.getJSONObject(i)
                 val id = o.optString("id")
@@ -276,7 +278,7 @@ object HsrData {
         lightconeList = lcs.values.toList()
 
         // ---- 遗器 ----
-        val relicObj = JSONObject(assets.open("hsr/relic_pieces.json").bufferedReader().use { it.readText() })
+        val relicObj = JSONObject(PackAssets.readText(ctx, "hsr/relic_pieces.json") ?: "{}")
         val pieceMap = LinkedHashMap<String, RelicPiece>()
         relicObj.optJSONObject("pieces")?.let { po ->
             val keys = po.keys()
@@ -300,7 +302,7 @@ object HsrData {
 
         // ---- 遗器套装 ----
         val sets = LinkedHashMap<String, HsrRelicSet>()
-        JSONArray(assets.open("hsr/relic_sets.json").bufferedReader().use { it.readText() }).let { arr ->
+        JSONArray(PackAssets.readText(ctx, "hsr/relic_sets.json") ?: "[]").let { arr ->
             for (i in 0 until arr.length()) {
                 val o = arr.getJSONObject(i)
                 val id = o.optString("id")
@@ -324,7 +326,7 @@ object HsrData {
         // ---- 技能 / 星魂 ----
         val skl = LinkedHashMap<String, HsrCharSkills>()
         runCatching {
-            val so = JSONObject(assets.open("hsr/skills.json").bufferedReader().use { it.readText() })
+            val so = JSONObject(PackAssets.readText(ctx, "hsr/skills.json") ?: "{}")
             val co = so.optJSONObject("characters") ?: JSONObject()
             val keys = co.keys()
             while (keys.hasNext()) {
@@ -340,7 +342,7 @@ object HsrData {
 
         val eids = LinkedHashMap<String, List<HsrEidolon>>()
         runCatching {
-            val eo = JSONObject(assets.open("hsr/eidolons.json").bufferedReader().use { it.readText() })
+            val eo = JSONObject(PackAssets.readText(ctx, "hsr/eidolons.json") ?: "{}")
             val keys = eo.keys()
             while (keys.hasNext()) {
                 val k = keys.next()
@@ -364,7 +366,7 @@ object HsrData {
         // 星魂加级表：{eidolonLevels:{charId:{rank:{skillKey:add}}}}
         val elv = LinkedHashMap<String, Map<String, Map<String, Int>>>()
         runCatching {
-            val root = JSONObject(assets.open("hsr/eidolon_levels.json").bufferedReader().use { it.readText() })
+            val root = JSONObject(PackAssets.readText(ctx, "hsr/eidolon_levels.json") ?: "{}")
             val b = root.optJSONObject("eidolonLevels") ?: JSONObject()
             val keys = b.keys()
             while (keys.hasNext()) {
@@ -386,7 +388,7 @@ object HsrData {
         eidolonLevels = elv
 
         runCatching {
-            val root = JSONObject(assets.open("hsr/axis_data.json").bufferedReader().use { it.readText() })
+            val root = JSONObject(PackAssets.readText(ctx, "hsr/axis_data.json") ?: "{}")
             val co = root.optJSONObject("characters") ?: JSONObject()
             val em = HashMap<String, Int>()
             val eg = HashMap<String, List<Int>>()
@@ -407,7 +409,7 @@ object HsrData {
         }
 
         runCatching {
-            val root = JSONObject(assets.open("hsr/modes.json").bufferedReader().use { it.readText() })
+            val root = JSONObject(PackAssets.readText(ctx, "hsr/modes.json") ?: "{}")
             root.optJSONObject("cycles")?.let {
                 defaultFirstCycleAV = it.optDouble("firstCycleAV", 150.0)
                 defaultCycleAV = it.optDouble("cycleAV", 100.0)
@@ -432,11 +434,11 @@ object HsrData {
         }
 
         runCatching {
-            val di = JSONObject(assets.open("hsr/data_info.json").bufferedReader().use { it.readText() })
+            val di = JSONObject(PackAssets.readText(ctx, "hsr/data_info.json") ?: "{}")
             gameVersion = di.optString("gameVersion", "4.7")
         }
         runCatching {
-            val o = JSONObject(assets.open("hsr/relic_piece_icons.json").bufferedReader().use { it.readText() })
+            val o = JSONObject(PackAssets.readText(ctx, "hsr/relic_piece_icons.json") ?: "{}")
             val m = HashMap<String, String>()
             val keys = o.keys()
             while (keys.hasNext()) {
@@ -449,10 +451,37 @@ object HsrData {
         loaded = true
     }
 
-    fun character(id: String): HsrCharacter? = if (::characters.isInitialized) characters[id] else null
-    fun lightcone(id: String): HsrLightcone? = if (::lightcones.isInitialized) lightcones[id] else null
-    fun piece(id: String): RelicPiece? = if (::pieces.isInitialized) pieces[id] else null
-    fun relicSet(id: String): HsrRelicSet? = if (::relicSets.isInitialized) relicSets[id] else null
+    /** 资源包安装 / 更新 / 移除后强制重新加载；资源包不存在时清空为默认空数据。 */
+    @Synchronized
+    fun reload(ctx: Context) {
+        loaded = false
+        characters = emptyMap()
+        characterList = emptyList()
+        lightcones = emptyMap()
+        lightconeList = emptyList()
+        pieces = emptyMap()
+        mainAffixes = emptyMap()
+        subAffixes = emptyMap()
+        relicSets = emptyMap()
+        skills = emptyMap()
+        eidolons = emptyMap()
+        eidolonLevels = emptyMap()
+        energyMax = emptyMap()
+        energyGains = emptyMap()
+        modes = emptyList()
+        defaultFirstCycleAV = 150.0
+        defaultCycleAV = 100.0
+        gameVersion = "4.7"
+        relicPieceIcons = emptyMap()
+        ensure(ctx)
+    }
+
+    val isLoaded: Boolean get() = loaded
+
+    fun character(id: String): HsrCharacter? = characters[id]
+    fun lightcone(id: String): HsrLightcone? = lightcones[id]
+    fun piece(id: String): RelicPiece? = pieces[id]
+    fun relicSet(id: String): HsrRelicSet? = relicSets[id]
 
     // ---------- 素材路径（全部为 assets 下相对路径，可直接交给 WikiIcon） ----------
 
@@ -463,7 +492,7 @@ object HsrData {
             .replace("•", "").replace("·", "").replace("・", "").replace(" ", "").trim()
 
     fun characterByName(name: String?): HsrCharacter? {
-        if (name.isNullOrBlank() || !::characters.isInitialized) return null
+        if (name.isNullOrBlank()) return null
         val n = normCharName(name)
         characters.values.firstOrNull { it.id == name || it.name == name || normCharName(it.name) == n }?.let { return it }
         // 兼容「开拓者 (记忆)」「三月七 (巡猎)」这类「名字 (命途)」写法

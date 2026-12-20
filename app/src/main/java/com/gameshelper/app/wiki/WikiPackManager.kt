@@ -11,54 +11,27 @@ data class WikiPackEntry(
 )
 
 /**
- * Wiki 数据包管理：
- * - 内置包：assets/wikipacks 目录下的 db 文件，更新 App 后自动同步到 filesDir/bundled_wikipacks/
- * - 导入包：filesDir/wikipacks/<game_id>.db（同 game_id 覆盖内置包）
+ * Wiki 数据包管理（空壳模式）：
+ * - 应用不再内置游戏数据，资源包由下载器解压到 filesDir/packs/<game_id>/ 并把 db 导入到 filesDir/wikipacks/<game_id>.db
+ * - 手动导入的 .db 也落在 filesDir/wikipacks/<game_id>.db（同 game_id 覆盖）
  * - 统一校验：只读打开 + schema 校验（缺表 / schemaVersion 不符直接拒绝）
  */
 class WikiPackManager(private val context: Context) {
 
-    private val prefs = context.getSharedPreferences("wiki_packs", Context.MODE_PRIVATE)
-    private val bundledDir: File get() = File(context.filesDir, "bundled_wikipacks")
     private val importedDir: File get() = File(context.filesDir, "wikipacks")
 
-    private fun assetPackNames(): List<String> =
-        runCatching { context.assets.list("wikipacks")?.filter { it.endsWith(".db") }.orEmpty() }
-            .getOrDefault(emptyList())
-            .sorted()
-
-    /** 应用安装/更新后把内置数据包同步到私有目录（覆盖旧副本）。 */
-    private fun syncBundledIfNeeded() {
-        val stamp = runCatching {
-            context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
-        }.getOrDefault(0L)
-        if (prefs.getLong(KEY_SYNC_STAMP, -1L) == stamp && bundledDir.isDirectory) return
-        bundledDir.mkdirs()
-        assetPackNames().forEach { name ->
-            runCatching {
-                context.assets.open("wikipacks/$name").use { input ->
-                    File(bundledDir, name).outputStream().use { input.copyTo(it) }
-                }
-            }
-        }
-        prefs.edit().putLong(KEY_SYNC_STAMP, stamp).apply()
+    init {
+        // 0.3.x 及更早版本会把内置数据包同步到这个目录；升级到空壳后清掉旧副本
+        runCatching { File(context.filesDir, "bundled_wikipacks").deleteRecursively() }
     }
 
     fun availablePacks(): List<WikiPackEntry> {
-        syncBundledIfNeeded()
         val byId = LinkedHashMap<String, WikiPackEntry>()
-        // 导入包优先（同 game_id 覆盖内置）
         importedDir.listFiles { f -> f.isFile && f.name.endsWith(".db") }
             ?.sortedBy { it.name }
             ?.forEach { file ->
                 val meta = WikiRepository.readMetaOnly(file) ?: return@forEach
                 byId[meta.gameId] = WikiPackEntry(meta, file, imported = true)
-            }
-        bundledDir.listFiles { f -> f.isFile && f.name.endsWith(".db") }
-            ?.sortedBy { it.name }
-            ?.forEach { file ->
-                val meta = WikiRepository.readMetaOnly(file) ?: return@forEach
-                if (!byId.containsKey(meta.gameId)) byId[meta.gameId] = WikiPackEntry(meta, file, imported = false)
             }
         return byId.values.sortedWith(compareBy({ it.meta.gameId != DEFAULT_GAME_ID }, { it.meta.gameId }))
     }
@@ -77,26 +50,35 @@ class WikiPackManager(private val context: Context) {
             val input = context.contentResolver.openInputStream(uri) ?: throw IllegalArgumentException("无法读取所选文件")
             input.use { ins -> tmp.outputStream().use { ins.copyTo(it) } }
             if (tmp.length() == 0L) throw IllegalArgumentException("所选文件为空")
-            val repo = WikiRepository.open(tmp)
-            val meta = try {
-                repo.meta
-            } finally {
-                repo.close()
-            }
-            if (meta.countCharacters + meta.countEquipment + meta.countSets + meta.countMaterials + meta.countGuides == 0) {
-                throw IllegalArgumentException("数据包内没有任何条目")
-            }
-            importedDir.mkdirs()
-            val dst = File(importedDir, "${meta.gameId}.db")
-            if (dst.exists()) dst.delete()
-            if (!tmp.renameTo(dst)) {
-                tmp.copyTo(dst, overwrite = true)
-                tmp.delete()
-            }
-            return meta
+            return importLocalFile(tmp)
         } finally {
             if (tmp.exists()) tmp.delete()
         }
+    }
+
+    /**
+     * 导入本地 .db 文件（资源包解压出来的，或上面 importPack 复制的临时文件）：
+     * 校验通过后落到 filesDir/wikipacks/<gameId>.db，文件被移走。
+     */
+    fun importLocalFile(dbFile: File): WikiMeta {
+        if (!dbFile.isFile || dbFile.length() == 0L) throw IllegalArgumentException("所选文件为空")
+        val repo = WikiRepository.open(dbFile)
+        val meta = try {
+            repo.meta
+        } finally {
+            repo.close()
+        }
+        if (meta.countCharacters + meta.countEquipment + meta.countSets + meta.countMaterials + meta.countGuides == 0) {
+            throw IllegalArgumentException("数据包内没有任何条目")
+        }
+        importedDir.mkdirs()
+        val dst = File(importedDir, "${meta.gameId}.db")
+        if (dst.exists()) dst.delete()
+        if (!dbFile.renameTo(dst)) {
+            dbFile.copyTo(dst, overwrite = true)
+            dbFile.delete()
+        }
+        return meta
     }
 
     /** 导出当前数据包（复制当前生效的 .db 文件）。 */
@@ -107,7 +89,7 @@ class WikiPackManager(private val context: Context) {
         out.use { os -> entry.file.inputStream().use { it.copyTo(os) } }
     }
 
-    /** 仅允许删除导入的数据包（内置包删不掉，删除后回退到内置版本）。 */
+    /** 删除已下载 / 导入的数据包（当前游戏随后由调用方切换或回到资源包设置页）。 */
     fun deleteImported(gameId: String): Boolean {
         val f = File(importedDir, "$gameId.db")
         if (!f.isFile) return false
@@ -116,6 +98,5 @@ class WikiPackManager(private val context: Context) {
 
     companion object {
         const val DEFAULT_GAME_ID = "hsr"
-        private const val KEY_SYNC_STAMP = "bundled_sync_stamp"
     }
 }

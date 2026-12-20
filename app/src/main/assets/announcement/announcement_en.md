@@ -6,19 +6,17 @@
 
 ## Current Version
 
-**0.3.0**
+**0.4.0 (Shell Edition)**
 
 ---
 
 ## Highlights
 
-- Renamed the app to **GameWIKIS**
-- Home header now shows the current data pack's game name, with a switch button next to it
-- Settings page redesigned with cards; added author, feedback email, QQ group and data source / copyright section
-- Gacha records are archived locally per UID and merged by record ID, so multiple fetches accumulate full history
-- Fixed HSR collab pool detection (21 / 22), standard 5-star lists and 5-star category summary
-- Moved MiYouShe import into "My Characters"; removed standalone Light Cone library entry from Toolbox
-- Relic editor: fixed 0% main affix display, prevented affix type conflicts, save button always visible
+- The app is now a lightweight shell and no longer bundles game data, cutting the APK size significantly
+- On first launch it detects games installed on your phone, downloads the matching data pack from GitHub and imports it automatically
+- The Data Packs page supports downloading, updating and removing online packs, re-detecting installed games, and importing local .db files
+- Upgrading from 0.3.x clears the old bundled data and re-downloads the pack on launch (network required; HSR pack is about 28 MB)
+- 0.3.0: renamed to GameWIKIS, redesigned settings, per-UID gacha archive and relic editor fixes
 
 ---
 

@@ -25,6 +25,13 @@ object AppLinks {
     /** 更新清单 JSON 回退，由 scripts/update_manifest.py 从 update.md 生成。 */
     const val UPDATE_MANIFEST_JSON = "${SITE_BASE}update.json"
 
+    /** 资源包清单，由 scripts/build_pack.py 生成、scripts/deploy_pack.py 部署。 */
+    const val PACK_CATALOG = "${SITE_BASE}packs.json"
+
+    /** 站点不可用时的资源包清单兜底（GitHub 仓库里的同一份文件）。 */
+    const val PACK_CATALOG_FALLBACK =
+        "https://raw.githubusercontent.com/biirekha857-star/gamewikis/main/site/packs.json"
+
     /** 清单里 apkUrl 为空时的兜底下载页。 */
     const val DOWNLOAD_FALLBACK_URL = "https://github.com/biirekha857-star/gamewikis/releases"
 

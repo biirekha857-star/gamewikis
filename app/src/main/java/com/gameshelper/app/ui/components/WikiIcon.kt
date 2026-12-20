@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.gameshelper.app.pack.PackAssets
 import com.gameshelper.app.ui.theme.AppSurfaceHi
 import com.gameshelper.app.ui.theme.Dim
 
@@ -33,14 +34,14 @@ private fun loadIconBitmap(ctx: Context, path: String): Bitmap? {
     if (path.isBlank()) return null
     iconCache.get(path)?.let { return it }
     val bmp = runCatching {
-        ctx.assets.open(path).use { BitmapFactory.decodeStream(it) }
+        PackAssets.open(ctx, path)?.use { BitmapFactory.decodeStream(it) }
     }.getOrNull() ?: return null
     iconCache.put(path, bmp)
     return bmp
 }
 
 /**
- * 本地 Wiki 图标（assets 下 wiki_icons 目录的 webp 文件），带内存 LRU 缓存。
+ * 本地 Wiki 图标（资源包 wiki_icons / modules 目录的 webp 文件），带内存 LRU 缓存。
  * 缺失时显示圆角占位块（可放一个单字）。
  */
 @Composable
