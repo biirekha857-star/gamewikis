@@ -95,7 +95,9 @@ object MysImporter {
     val currentDeviceFp: String get() = deviceFp
 
 
-    data class HttpResult(val code: Int, val text: String, val setCookies: List<String>)
+    data class HttpResult(val code: Int, val text: String, val setCookies: List<String>, val traceId: String = "")
+
+    data class CaptchaChallenge(val gt: String, val challenge: String, val newCaptcha: Boolean)
 
     data class QrTicket(val url: String, val ticket: String)
 
@@ -107,7 +109,11 @@ object MysImporter {
         val ok: Boolean,
         val message: String,
         val characters: List<RosterCharacter> = emptyList(),
-        val skipped: Int = 0
+        val skipped: Int = 0,
+        /** 非 0 表示战绩接口触发风控：10035 / 1034 可走人机验证，10041 为账号限制。 */
+        val riskCode: Int = 0,
+        val traceId: String = "",
+        val riskPath: String = ""
     )
 
     private fun http(method: String, url: String, headers: Map<String, String>, body: String? = null): HttpResult {
@@ -128,8 +134,11 @@ object MysImporter {
         val setCookies = c.headerFields.entries
             .filter { it.key != null && it.key.equals("Set-Cookie", ignoreCase = true) }
             .flatMap { it.value }
+        val traceId = c.headerFields.entries
+            .firstOrNull { it.key != null && it.key.equals("x-trace-id", ignoreCase = true) }
+            ?.value?.firstOrNull().orEmpty()
         c.disconnect()
-        return HttpResult(code, text, setCookies)
+        return HttpResult(code, text, setCookies, traceId)
     }
 
     /** DS2：t,r,md5(salt=...&t=...&r=...)，取自开源米游社客户端实现 */
@@ -430,13 +439,14 @@ object MysImporter {
         roleUid: String,
         region: String,
         devId: String = deviceId,
-        devFp: String = deviceFp
+        devFp: String = deviceFp,
+        challengeToken: String = ""
     ): ImportOutcome {
         if (roleUid.isBlank()) return ImportOutcome(false, "没有星铁 UID，请先登录或粘贴 Cookie")
         val srv = region.ifBlank { "prod_gf_cn" }
         val query = "need_wiki=true&role_id=$roleUid&server=$srv"
         val url = "https://api-takumi-record.mihoyo.com/game_record/app/hkrpg/api/avatar/info?$query"
-        val headers = mapOf(
+        val headers = mutableMapOf(
             "User-Agent" to "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 miHoYoBBS/2.118.1",
             "Accept" to "application/json, text/plain, */*",
             "Referer" to "https://www.miyoushe.com/",
@@ -448,12 +458,22 @@ object MysImporter {
             "DS" to dsX4("", query),
             "Cookie" to cookieHeader(cookies)
         )
+        if (challengeToken.isNotBlank()) {
+            // 验证通过后拿到的 challenge 令牌，重试原请求时带上（官方拼写 x-rpc-challenge；历史版本有 chellange 拼写，两个都带）
+            headers["x-rpc-challenge"] = challengeToken
+            headers["x-rpc-chellange"] = challengeToken
+        }
         val resp = runCatching { http("GET", url, headers) }.getOrElse { return ImportOutcome(false, "网络错误：${it.message}") }
         val root = runCatching { JSONObject(resp.text) }.getOrNull()
             ?: return ImportOutcome(false, "战绩数据解析失败")
         val code = root.optInt("retcode", -1)
-        if (code == 10035 || code == 1034 || code == 10041)
-            return ImportOutcome(false, "米游社战绩接口触发风控（$code 需人机验证）。请稍后再试，或先在米游社里打开一次战绩页面通过验证")
+        if (code == 10041) return ImportOutcome(false, "米游社账号暂时被限制访问战绩（10041），请稍后再试", riskCode = code)
+        if (code == 10035 || code == 1034)
+            return ImportOutcome(
+                false,
+                "米游社战绩接口触发风控（$code），需要人机验证",
+                riskCode = code, traceId = resp.traceId, riskPath = RECORD_CAPTCHA_PATH
+            )
         if (code != 0) return ImportOutcome(false, root.optString("message").ifBlank { "战绩接口返回 $code" })
         val list = root.optJSONObject("data")?.optJSONArray("avatar_list")
             ?: return ImportOutcome(false, "没有读取到角色数据")
@@ -554,6 +574,86 @@ object MysImporter {
         }
         if (out.isEmpty()) return ImportOutcome(false, "战绩接口里没有可识别的角色（数据未收录）", skipped = skipped)
         return ImportOutcome(true, "全部角色读取成功：${out.size} 名（含遗器/光锥）", out, skipped)
+    }
+
+    // ---------------- 战绩接口风控：应用内人机验证（不破解，官方极验页面让用户自己过） ----------------
+
+    /** 重试原战绩请求时用于 x-rpc-challenge_path 的路径（不含 query）。 */
+    const val RECORD_CAPTCHA_PATH = "https://api-takumi-record.mihoyo.com/game_record/app/hkrpg/api/avatar/info"
+
+    /** 创建验证：GET card/wapi/createVerification?is_high=true，返回 gt / challenge / new_captcha。 */
+    fun createRecordCaptcha(
+        cookies: Map<String, String>,
+        traceId: String,
+        challengePath: String = RECORD_CAPTCHA_PATH,
+        devId: String = deviceId,
+        devFp: String = deviceFp
+    ): Result<CaptchaChallenge> = runCatching {
+        val query = "is_high=true"
+        val url = "https://api-takumi-record.mihoyo.com/game_record/app/card/wapi/createVerification?$query"
+        val extra = HashMap<String, String>()
+        extra["x-rpc-challenge_path"] = challengePath
+        if (traceId.isNotBlank()) extra["x-rpc-challenge_trace"] = traceId
+        val headers = recordHeaders(query, "", cookies, devId, devFp, extra)
+        val resp = http("GET", url, headers)
+        val root = runCatching { JSONObject(resp.text) }.getOrNull()
+            ?: error("验证接口返回异常")
+        val code = root.optInt("retcode", -1)
+        if (code != 0) error(root.optString("message").ifBlank { "创建验证失败（$code）" })
+        val d = root.optJSONObject("data") ?: error("验证响应缺少 data")
+        val gt = d.optString("gt")
+        val ch = d.optString("challenge")
+        if (gt.isBlank() || ch.isBlank()) error("验证响应缺少 gt / challenge")
+        CaptchaChallenge(gt, ch, d.optBoolean("new_captcha", true))
+    }
+
+    /** 提交极验结果：POST card/wapi/verifyVerification，返回用于重试的 challenge 令牌。 */
+    fun verifyRecordCaptcha(
+        cookies: Map<String, String>,
+        geetestJson: String,
+        traceId: String,
+        challengePath: String = RECORD_CAPTCHA_PATH,
+        devId: String = deviceId,
+        devFp: String = deviceFp
+    ): Result<String> = runCatching {
+        val url = "https://api-takumi-record.mihoyo.com/game_record/app/card/wapi/verifyVerification"
+        val extra = HashMap<String, String>()
+        extra["Content-Type"] = "application/json; charset=UTF-8"
+        extra["x-rpc-challenge_path"] = challengePath
+        if (traceId.isNotBlank()) extra["x-rpc-challenge_trace"] = traceId
+        val headers = recordHeaders("", geetestJson, cookies, devId, devFp, extra)
+        val resp = http("POST", url, headers, geetestJson)
+        val root = runCatching { JSONObject(resp.text) }.getOrNull()
+            ?: error("验证接口返回异常")
+        val code = root.optInt("retcode", -1)
+        if (code != 0) error(root.optString("message").ifBlank { "人机验证未通过（$code）" })
+        val token = root.optJSONObject("data")?.optString("challenge").orEmpty()
+        if (token.isBlank()) error("验证响应缺少 challenge")
+        token
+    }
+
+    /** 战绩接口统一请求头（与 avatar/info 原始请求保持同一上下文）。 */
+    private fun recordHeaders(
+        query: String,
+        body: String,
+        cookies: Map<String, String>,
+        devId: String,
+        devFp: String,
+        extra: Map<String, String> = emptyMap()
+    ): Map<String, String> {
+        val h = LinkedHashMap<String, String>()
+        h["User-Agent"] = "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 miHoYoBBS/2.118.1"
+        h["Accept"] = "application/json, text/plain, */*"
+        h["Referer"] = "https://www.miyoushe.com/"
+        h["x-rpc-client_type"] = "5"
+        h["x-rpc-app_version"] = "2.118.1"
+        h["x-rpc-signgame"] = "hkrpg"
+        h["x-rpc-device_id"] = devId
+        h["x-rpc-device_fp"] = devFp
+        h["DS"] = dsX4(body, query)
+        h["Cookie"] = cookieHeader(cookies)
+        h.putAll(extra)
+        return h
     }
 
     /** 米游社战绩 property_type → 面板词条类型名 */

@@ -437,8 +437,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setAnimations(enabled: Boolean) = updateSettings { it.copy(animationsEnabled = enabled) }
 
-    fun setAutoDetect(enabled: Boolean) = updateSettings { it.copy(autoDetect = enabled) }
-
     fun setPanelOpacity(value: Float) = updateSettings { it.copy(panelOpacity = value.coerceIn(0.5f, 1f)) }
 
     private fun updateSettings(transform: (AppSettings) -> AppSettings) {

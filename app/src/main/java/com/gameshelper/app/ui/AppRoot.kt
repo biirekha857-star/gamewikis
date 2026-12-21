@@ -4,12 +4,34 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.Crossfade
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import com.gameshelper.app.ui.components.AlertDialog
 import com.gameshelper.app.ui.components.ChangelogDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -50,7 +72,6 @@ import com.gameshelper.app.hsr.RosterStore
 import com.gameshelper.app.hsr.AxisSaveStore
 import com.gameshelper.app.hsr.TeamStore
 import com.gameshelper.app.data.AppSettings
-import com.gameshelper.app.detect.GameDetectService
 import com.gameshelper.app.overlay.OverlayService
 import com.gameshelper.app.overlay.OverlayState
 import com.gameshelper.app.ui.screens.CharactersScreen
@@ -73,12 +94,18 @@ import com.gameshelper.app.ui.screens.ScoreVideosScreen
 import com.gameshelper.app.ui.screens.RosterDetailScreen
 import com.gameshelper.app.ui.screens.RosterListScreen
 import com.gameshelper.app.ui.screens.SearchScreen
+import com.gameshelper.app.ui.screens.SEARCH_CATEGORY_ALL
 import com.gameshelper.app.ui.screens.SetDetailScreen
 import com.gameshelper.app.ui.screens.SetsScreen
 import com.gameshelper.app.ui.screens.SettingsScreen
 import com.gameshelper.app.ui.screens.PanelCalcScreen
 import com.gameshelper.app.ui.screens.TeamBuilderScreen
 import com.gameshelper.app.ui.screens.ToolHubScreen
+import com.gameshelper.app.ui.screens.TrainPlanScreen
+import com.gameshelper.app.ui.screens.RelicScoreScreen
+import com.gameshelper.app.ui.screens.GachaPlanScreen
+import com.gameshelper.app.ui.screens.EndgameGuideScreen
+import com.gameshelper.app.ui.screens.BuildCompareScreen
 import com.gameshelper.app.ui.theme.Accent
 import com.gameshelper.app.ui.theme.AccentSoft
 import com.gameshelper.app.ui.theme.AppBg
@@ -119,6 +146,11 @@ sealed interface Route {
     data object Odyssey : Route
     data object Videos : Route
     data object Records : Route
+    data object TrainPlan : Route
+    data object RelicScore : Route
+    data object GachaPlan : Route
+    data object EndgameGuide : Route
+    data object BuildCompare : Route
     data class CharacterDetail(val id: String) : Route
     data class EquipmentDetail(val id: String) : Route
     data class SetDetail(val id: String) : Route
@@ -153,8 +185,6 @@ fun AppRoot() {
     val uriHandler = LocalUriHandler.current
     val overlayRunning by OverlayState.running.collectAsState()
     var pendingOverlayStart by remember { mutableStateOf(false) }
-    var accessibilityOn by remember { mutableStateOf(GameDetectService.isEnabled(context)) }
-    var pendingAutoEnable by remember { mutableStateOf(false) }
     val lifecycleOwner = LocalLifecycleOwner.current
     val rosterStore = remember { RosterStore(context.applicationContext).also { it.load() } }
     val teamStore = remember { TeamStore(context.applicationContext).also { it.load() } }
@@ -164,13 +194,6 @@ fun AppRoot() {
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
-                accessibilityOn = GameDetectService.isEnabled(context)
-                if (pendingAutoEnable) {
-                    pendingAutoEnable = false
-                    if (accessibilityOn) {
-                        vm.setAutoDetect(true)
-                    }
-                }
                 if (pendingOverlayStart) {
                     pendingOverlayStart = false
                     if (Settings.canDrawOverlays(context)) {
@@ -181,20 +204,6 @@ fun AppRoot() {
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
-
-    val toggleAutoDetect: (Boolean) -> Unit = { enable ->
-        when {
-            !enable -> vm.setAutoDetect(false)
-            GameDetectService.isEnabled(context) -> {
-                accessibilityOn = true
-                vm.setAutoDetect(true)
-            }
-            else -> {
-                pendingAutoEnable = true
-                runCatching { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
-            }
-        }
     }
 
     val toggleOverlay: () -> Unit = {
@@ -217,7 +226,9 @@ fun AppRoot() {
 
     val stack = remember { mutableStateListOf<Route>(Route.Home) }
     val current = stack.last()
-    val isTop = current is Route.Home || current is Route.Search || current is Route.Settings
+    val isTop = current is Route.Home || current is Route.Search ||
+        current is Route.Tools || current is Route.Settings
+    var searchCategory by remember { mutableStateOf(SEARCH_CATEGORY_ALL) }
 
     fun go(route: Route) {
         stack.add(route)
@@ -274,22 +285,38 @@ fun AppRoot() {
                         packCenter = packCenter,
                         settings = settings,
                         overlayRunning = overlayRunning,
-                        accessibilityOn = accessibilityOn,
                         vm = vm,
                         rosterStore = rosterStore,
                         teamStore = teamStore,
                         axisSaveStore = axisSaveStore,
                         mysSession = mysSession,
+                        searchCategory = searchCategory,
+                        onSearchCategoryChange = { searchCategory = it },
                         go = ::go,
                         back = ::back,
                         switchTab = ::switchTab,
                         onToggleOverlay = toggleOverlay,
-                        onToggleAutoDetect = toggleAutoDetect,
                         onOpenUrl = { url -> runCatching { uriHandler.openUri(url) } }
                     )
                 }
                 if (settings.animationsEnabled) {
-                    Crossfade(targetState = current, label = "route") { route -> renderRoute(route) }
+                    AnimatedContent(
+                        targetState = current,
+                        transitionSpec = {
+                            val forward = targetState !is Route.Home && (
+                                initialState is Route.Home || initialState is Route.Search ||
+                                    initialState is Route.Settings || initialState is Route.Tools
+                                )
+                            val enter = fadeIn(tween(240)) + slideInHorizontally(tween(280)) { full ->
+                                if (forward) full / 8 else -full / 10
+                            }
+                            val exit = fadeOut(tween(170)) + slideOutHorizontally(tween(240)) { full ->
+                                if (forward) -full / 14 else full / 16
+                            }
+                            enter togetherWith exit
+                        },
+                        label = "route"
+                    ) { route -> renderRoute(route) }
                 } else {
                     renderRoute(current)
                 }
@@ -349,17 +376,17 @@ private fun AppRouteContent(
     packCenter: PackCenterState,
     settings: AppSettings,
     overlayRunning: Boolean,
-    accessibilityOn: Boolean,
     vm: AppViewModel,
     rosterStore: RosterStore,
     teamStore: TeamStore,
     axisSaveStore: AxisSaveStore,
     mysSession: MysSession,
+    searchCategory: String,
+    onSearchCategoryChange: (String) -> Unit,
     go: (Route) -> Unit,
     back: () -> Unit,
     switchTab: (Route) -> Unit,
     onToggleOverlay: () -> Unit,
-    onToggleAutoDetect: (Boolean) -> Unit,
     onOpenUrl: (String) -> Unit
 ) {
     when (route) {
@@ -367,35 +394,57 @@ private fun AppRouteContent(
             meta = meta,
             overlayRunning = overlayRunning,
             onToggleOverlay = onToggleOverlay,
-            onOpenSearch = { switchTab(Route.Search) },
-            onOpenCharacters = { go(Route.Characters) },
-            onOpenEquipment = { go(Route.Equipment) },
-            onOpenSets = { go(Route.Sets) },
-            onOpenMaterials = { go(Route.Materials) },
-            onOpenGuides = { go(Route.Guides) },
-            onOpenTools = { go(Route.Tools) },
-            onOpenSettings = { go(Route.Settings) },
+            onOpenSearch = {
+                onSearchCategoryChange(SEARCH_CATEGORY_ALL)
+                switchTab(Route.Search)
+            },
+            onOpenCategory = { type ->
+                onSearchCategoryChange(type)
+                switchTab(Route.Search)
+            },
+            onOpenTool = { key ->
+                when (key) {
+                    "panel" -> go(Route.ToolPanel)
+                    "axis" -> go(Route.Axis())
+                    "relic" -> go(Route.RelicLib)
+                    "roster" -> go(Route.RosterList)
+                }
+            },
+            onOpenTools = { switchTab(Route.Tools) },
             onOpenPacks = { go(Route.Packs) }
         )
-        Route.Search -> SearchScreen(repo = repo, meta = meta, onOpenHit = { hit ->
-            when (hit.entityType) {
-                WikiTypes.CHARACTER -> go(Route.CharacterDetail(hit.entityId))
-                WikiTypes.EQUIPMENT -> go(Route.EquipmentDetail(hit.entityId))
-                WikiTypes.SET -> go(Route.SetDetail(hit.entityId))
-                WikiTypes.MATERIAL -> go(Route.MaterialDetail(hit.entityId))
-                WikiTypes.GUIDE -> repo.getGuide(hit.entityId)?.url?.let(onOpenUrl)
+        Route.Search -> SearchScreen(
+            repo = repo,
+            meta = meta,
+            category = searchCategory,
+            onCategoryChange = onSearchCategoryChange,
+            onOpenHit = { hit ->
+                when (hit.entityType) {
+                    WikiTypes.CHARACTER -> go(Route.CharacterDetail(hit.entityId))
+                    WikiTypes.EQUIPMENT -> go(Route.EquipmentDetail(hit.entityId))
+                    WikiTypes.SET -> go(Route.SetDetail(hit.entityId))
+                    WikiTypes.MATERIAL -> go(Route.MaterialDetail(hit.entityId))
+                    WikiTypes.GUIDE -> repo.getGuide(hit.entityId)?.url?.let(onOpenUrl)
+                }
+            },
+            onOpenList = { type ->
+                when (type) {
+                    WikiTypes.CHARACTER -> go(Route.Characters)
+                    WikiTypes.EQUIPMENT -> go(Route.Equipment)
+                    WikiTypes.SET -> go(Route.Sets)
+                    WikiTypes.MATERIAL -> go(Route.Materials)
+                    WikiTypes.GUIDE -> go(Route.Guides)
+                }
             }
-        })
+        )
         Route.Settings -> SettingsScreen(
             settings = settings,
             meta = meta,
             overlayRunning = overlayRunning,
-            accessibilityOn = accessibilityOn,
             onToggleOverlay = onToggleOverlay,
             onBlur = vm::setBlur,
             onAnimations = vm::setAnimations,
             onPanelOpacity = vm::setPanelOpacity,
-            onToggleAutoDetect = onToggleAutoDetect,
             onOpenPacks = { go(Route.Packs) },
             onOpenAnnouncement = vm::openAnnouncementManually,
             onCheckUpdate = { vm.checkUpdate(auto = false) }
@@ -406,7 +455,7 @@ private fun AppRouteContent(
         Route.Materials -> MaterialsScreen(repo, meta, onBack = back, onOpen = { go(Route.MaterialDetail(it)) })
         Route.Guides -> GuidesScreen(repo, meta, onBack = back, onOpenUrl = onOpenUrl)
         Route.Tools -> ToolHubScreen(
-            meta, onBack = back,
+            meta, onBack = null,
             onOpenRoster = { go(Route.RosterList) },
             onOpenRelicLib = { go(Route.RelicLib) },
             onOpenAxis = { go(Route.Axis()) },
@@ -415,6 +464,11 @@ private fun AppRouteContent(
             onOpenRecords = { go(Route.Records) },
             onOpenBackup = { go(Route.Backup) },
             onOpenGachaLinks = { go(Route.GachaLinks) },
+            onOpenTrainPlan = { go(Route.TrainPlan) },
+            onOpenRelicScore = { go(Route.RelicScore) },
+            onOpenGachaPlan = { go(Route.GachaPlan) },
+            onOpenEndgameGuide = { go(Route.EndgameGuide) },
+            onOpenBuildCompare = { go(Route.BuildCompare) },
             onOpenPanel = { go(Route.ToolPanel) }
         )
         Route.ToolPanel -> PanelCalcScreen(repo, meta, onBack = back)
@@ -454,6 +508,15 @@ private fun AppRouteContent(
         )
         Route.Videos -> ScoreVideosScreen(rosterStore, teamStore, onBack = back)
         Route.Records -> RecordsScreen(rosterStore, teamStore, onBack = back)
+        Route.TrainPlan -> TrainPlanScreen(onBack = back, rosterStore = rosterStore)
+        Route.RelicScore -> RelicScoreScreen(onBack = back, repo = repo, rosterStore = rosterStore)
+        Route.GachaPlan -> GachaPlanScreen(onBack = back)
+        Route.EndgameGuide -> EndgameGuideScreen(
+            onBack = back,
+            onOpenAxis = { go(Route.Axis()) },
+            onOpenOdyssey = { go(Route.Odyssey) }
+        )
+        Route.BuildCompare -> BuildCompareScreen(onBack = back, rosterStore = rosterStore)
         Route.Packs -> PacksScreen(
             packs = packs,
             currentId = meta.gameId,
@@ -479,36 +542,67 @@ private fun AppRouteContent(
 
 @Composable
 private fun AppBottomBar(current: Route, onSelect: (Route) -> Unit) {
-    Column {
+    Column(Modifier.fillMaxWidth().background(Color(0xF7FBFCF9))) {
         HorizontalDivider(color = AppBorder, thickness = 1.dp)
-        NavigationBar(containerColor = AppSurface, tonalElevation = 0.dp) {
-            val colors = NavigationBarItemDefaults.colors(
-                selectedIconColor = Accent,
-                selectedTextColor = Accent,
-                indicatorColor = AccentSoft,
-                unselectedIconColor = TextSecondary,
-                unselectedTextColor = TextSecondary
-            )
-            BottomItem("首页", AppIcons.Home, current is Route.Home, colors) { onSelect(Route.Home) }
-            BottomItem("搜索", AppIcons.Search, current is Route.Search, colors) { onSelect(Route.Search) }
-            BottomItem("设置", AppIcons.Tune, current is Route.Settings, colors) { onSelect(Route.Settings) }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .height(62.dp)
+                .padding(horizontal = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            BottomItem("首页", AppIcons.Home, current is Route.Home) { onSelect(Route.Home) }
+            BottomItem("搜索", AppIcons.Search, current is Route.Search) { onSelect(Route.Search) }
+            BottomItem("工具箱", AppIcons.Tools, current is Route.Tools) { onSelect(Route.Tools) }
+            BottomItem("设置", AppIcons.Tune, current is Route.Settings) { onSelect(Route.Settings) }
         }
     }
 }
 
 @Composable
-private fun androidx.compose.foundation.layout.RowScope.BottomItem(
+private fun RowScope.BottomItem(
     label: String,
     icon: ImageVector,
     selected: Boolean,
-    colors: androidx.compose.material3.NavigationBarItemColors,
     onClick: () -> Unit
 ) {
-    NavigationBarItem(
-        selected = selected,
-        onClick = onClick,
-        icon = { Icon(icon, contentDescription = label) },
-        label = { Text(label, fontSize = 11.sp) },
-        colors = colors
-    )
+    val pillBg by animateColorAsState(if (selected) AccentSoft else Color.Transparent, tween(180), label = "navBg")
+    val tint by animateColorAsState(if (selected) Accent else TextSecondary, tween(180), label = "navTint")
+    val iconScale by animateFloatAsState(if (selected) 1f else 0.9f, tween(180), label = "navScale")
+    Column(
+        modifier = Modifier
+            .weight(1f)
+            .fillMaxHeight()
+            .clickable(onClick = onClick)
+            .padding(vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .graphicsLayer {
+                    scaleX = iconScale
+                    scaleY = iconScale
+                }
+                .clip(RoundedCornerShape(10.dp))
+                .background(pillBg)
+                .padding(horizontal = 18.dp, vertical = 3.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                icon,
+                contentDescription = label,
+                tint = tint,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+        Spacer(Modifier.height(3.dp))
+        Text(
+            label,
+            color = tint,
+            fontSize = 10.sp,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
+        )
+    }
 }

@@ -6,17 +6,18 @@
 
 ## Current Version
 
-**0.4.0 (Shell Edition)**
+**0.5.5-beta**
 
 ---
 
 ## Highlights
 
-- The app is now a lightweight shell and no longer bundles game data, cutting the APK size significantly
-- On first launch it detects games installed on your phone, downloads the matching data pack from GitHub and imports it automatically
-- The Data Packs page supports downloading, updating and removing online packs, re-detecting installed games, and importing local .db files
-- Upgrading from 0.3.x clears the old bundled data and re-downloads the pack on launch (network required; HSR pack is about 28 MB)
-- 0.3.0: renamed to GameWIKIS, redesigned settings, per-UID gacha archive and relic editor fixes
+- 0.5.5-beta: Editorial Minimal redesign with four bottom tabs (Home / Search / Tools / Settings) and smoother page transitions
+- Removed the accessibility service to reduce false positives from security software
+- Gacha analysis now includes in-app official web login; users complete verification on the official page themselves
+- MyHoYo import handles challenge verification in-app and retries automatically
+- New tools: upgrade planner, relic scoring with farming advice, build comparison, endgame stage lookup, gacha planner
+- 0.4.0: shell edition; game data is delivered as downloadable packs from Gitee / GitHub
 
 ---
 

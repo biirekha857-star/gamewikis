@@ -34,6 +34,16 @@ object GachaCore {
         }
         return out
     }
+
+    /** 从 Cookie 里挑出账号 mid：兼容 App 登录态与 user.mihoyo.com 通行证登录态。 */
+    fun pickMid(cookies: Map<String, String>): String = listOf(
+        "mid", "stmid", "ltmid_v2", "ltmid", "account_mid_v2", "account_mid",
+        "stuid", "stuid_v2", "login_uid", "ltuid_v2", "ltuid", "account_id_v2", "account_id"
+    ).firstNotNullOfOrNull { k -> cookies[k]?.takeIf { it.isNotBlank() } } ?: ""
+
+    /** 从 Cookie 里挑出 stoken（经典或 v2）。 */
+    fun pickStoken(cookies: Map<String, String>): String = listOf("stoken", "stoken_v2")
+        .firstNotNullOfOrNull { k -> cookies[k]?.takeIf { it.isNotBlank() } } ?: ""
 }
 
 object GachaLog {

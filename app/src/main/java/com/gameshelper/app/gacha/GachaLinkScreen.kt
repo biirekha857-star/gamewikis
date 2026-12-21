@@ -108,7 +108,8 @@ fun GachaLinkScreen(onBack: () -> Unit) {
     fun refresh() { ver++ }
 
     // ---- 账号登录 ----
-    var loginMode by remember { mutableStateOf(-1) } // -1 无 0 扫码 1 Cookie 2 短信 3 密码
+    var loginMode by remember { mutableStateOf(-1) } // -1 无 0 网页 1 扫码 2 Cookie 3 短信 4 密码
+    var showWebLogin by remember { mutableStateOf(false) }
     var roles by remember { mutableStateOf<List<GachaRole>>(emptyList()) }
     var link by remember { mutableStateOf<String?>(null) }
 
@@ -174,6 +175,41 @@ fun GachaLinkScreen(onBack: () -> Unit) {
         return
     }
 
+    if (showWebLogin) {
+        // 应用内官方 H5 登录：人机验证由官方页面完成，这里只读取登录后的 Cookie
+        GachaWebLoginScreen(
+            onBack = { showWebLogin = false },
+            onCookies = { cookies ->
+                showWebLogin = false
+                val mid = GachaCore.pickMid(cookies)
+                val stoken = GachaCore.pickStoken(cookies)
+                val ticket = cookies["login_ticket"].orEmpty()
+                val uid = cookies["login_uid"] ?: cookies["stuid"] ?: mid
+                when {
+                    stoken.isNotBlank() && mid.isNotBlank() -> {
+                        busy = true; msg = null
+                        afterStoken(api, session, stoken, mid, "") { ok, m -> busy = false; msgOk = ok; msg = m; refresh() }
+                    }
+                    ticket.isNotBlank() && uid.isNotBlank() -> {
+                        busy = true; msg = null
+                        scope.launch {
+                            val t = withContext(Dispatchers.IO) {
+                                runCatching { api.exchangeLoginTicket(ticket, uid) }.getOrNull()
+                            }
+                            if (t.isNullOrBlank()) {
+                                busy = false; msgOk = false; msg = "未读取到登录状态，请在官方页面确认登录成功后再试"
+                            } else {
+                                afterStoken(api, session, t, mid.ifBlank { uid }, "") { ok, m -> busy = false; msgOk = ok; msg = m; refresh() }
+                            }
+                        }
+                    }
+                    else -> { msgOk = false; msg = "未读取到登录状态，请在官方页面完成登录后再点「已完成登录」" }
+                }
+            }
+        )
+        return
+    }
+
     Column(Modifier.fillMaxWidth()) {
         ScreenTopBar("抽卡链接", onBack = onBack, trailing = {
             if (session.loggedIn) {
@@ -220,12 +256,13 @@ fun GachaLinkScreen(onBack: () -> Unit) {
                         }
                     },
                     onCancelQr = { qrTicket = null; qrImg = null; qrStatus = "" },
+                    onOpenWebLogin = { showWebLogin = true },
                     onCookieSave = {
                         val cookies = GachaCore.parseCookieText(cookieText)
                         if (cookies.isEmpty()) { msgOk = false; msg = "没有解析到 Cookie（应为 k=v; k=v 或 JSON）"; return@AccountTab }
-                        val mid = cookies["mid"] ?: cookies["stmid"] ?: cookies["ltmid"] ?: cookies["ltmid_v2"] ?: cookies["account_mid_v2"]
-                        val stoken = cookies["stoken"] ?: cookies["stoken_v2"]
-                        if (mid.isNullOrBlank() || stoken.isNullOrBlank()) { msgOk = false; msg = "Cookie 缺少 mid 或 stoken"; return@AccountTab }
+                        val mid = GachaCore.pickMid(cookies)
+                        val stoken = GachaCore.pickStoken(cookies)
+                        if (mid.isBlank() || stoken.isBlank()) { msgOk = false; msg = "Cookie 缺少 mid 或 stoken"; return@AccountTab }
                         afterStoken(api, session, stoken, mid, "") { ok, m -> msgOk = ok; msg = m; refresh(); cookieText = "" }
                     },
                     onSendSms = {
@@ -331,6 +368,7 @@ private fun AccountTab(
     setMsg: (Boolean, String) -> Unit,
     scope: kotlinx.coroutines.CoroutineScope, api: GachaApi,
     onCreateQr: () -> Unit, onCancelQr: () -> Unit,
+    onOpenWebLogin: () -> Unit,
     onCookieSave: () -> Unit, onSendSms: () -> Unit, onLoginSms: () -> Unit,
     onLoginPwd: () -> Unit, onFetchLink: (GachaRole) -> Unit
 ) {
@@ -355,11 +393,11 @@ private fun AccountTab(
 
     if (!logged) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            val modes = listOf("扫码", "Cookie", "短信", "密码")
+            val modes = listOf("网页登录", "扫码", "Cookie", "短信", "密码")
             for (i in modes.indices) {
                 val sel = loginMode == i
                 Text(
-                    modes[i], color = if (sel) Color.White else TextPrimary, fontSize = 12.sp,
+                    modes[i], color = if (sel) Color.White else TextPrimary, fontSize = 11.sp,
                     modifier = Modifier.weight(1f).clip(RoundedCornerShape(8.dp))
                         .background(if (sel) Accent else AppSurfaceHi)
                         .clickable { setLoginMode(i) }.padding(vertical = 7.dp),
@@ -370,6 +408,19 @@ private fun AccountTab(
         Spacer(Modifier.height(10.dp))
         when (loginMode) {
             0 -> {
+                Text(
+                    "在应用内打开米游社官方登录页：人机验证与短信确认都在官方页面完成，登录后自动读取登录状态。",
+                    color = TextSecondary, fontSize = 12.sp, lineHeight = 18.sp
+                )
+                Spacer(Modifier.height(8.dp))
+                Button(
+                    onClick = onOpenWebLogin, shape = RoundedCornerShape(10.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = Color.White)
+                ) {
+                    Text("打开官方登录页", fontSize = 13.sp)
+                }
+            }
+            1 -> {
                 Text("用米游社 App 扫描二维码并确认登录。", color = TextSecondary, fontSize = 12.sp)
                 Spacer(Modifier.height(8.dp))
                 if (qrImg != null) {
@@ -392,7 +443,7 @@ private fun AccountTab(
                     }
                 }
             }
-            1 -> {
+            2 -> {
                 Text("浏览器登录米游社后，复制任意请求的 Cookie 请求头粘贴（至少包含 mid 与 stoken）。", color = TextSecondary, fontSize = 12.sp, lineHeight = 18.sp)
                 Spacer(Modifier.height(8.dp))
                 OutlinedTextField(
@@ -406,8 +457,8 @@ private fun AccountTab(
                     Text(if (busy) "验证中…" else "保存并登录", fontSize = 13.sp)
                 }
             }
-            2 -> {
-                Text("短信验证码登录（遇人机验证请改用扫码）。", color = TextSecondary, fontSize = 12.sp)
+            3 -> {
+                Text("短信验证码登录（遇人机验证请改用扫码或网页登录）。", color = TextSecondary, fontSize = 12.sp)
                 Spacer(Modifier.height(6.dp))
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedTextField(value = smsMobile, onValueChange = setSmsMobile, singleLine = true,

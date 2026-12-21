@@ -86,6 +86,8 @@ fun MysImportScreen(
     var msg by remember { mutableStateOf<String?>(null) }
     var msgOk by remember { mutableStateOf(true) }
     var outcome by remember { mutableStateOf<MysImporter.ImportOutcome?>(null) }
+    var captcha by remember { mutableStateOf<MysImporter.CaptchaChallenge?>(null) }
+    var pendingRisk by remember { mutableStateOf<MysImporter.ImportOutcome?>(null) }
     val scope = rememberCoroutineScope()
     val ctx = LocalContext.current
     var dataReady by remember { mutableStateOf(false) }
@@ -123,17 +125,33 @@ fun MysImportScreen(
         }
     }
 
-    fun runImportAll() {
+    fun runImportAll(challengeToken: String = "") {
         if (busy) return
         busy = true; msg = null
         scope.launch {
+            val devId = mysSession.deviceId.ifBlank { MysImporter.currentDeviceId }
+            val devFp = mysSession.deviceFp.ifBlank { MysImporter.currentDeviceFp }
             val r = withContext(Dispatchers.IO) {
                 MysImporter.fetchOwnedCharacters(
                     mysSession.cookies, mysSession.roleUid,
                     mysSession.region.ifBlank { "prod_gf_cn" },
-                    mysSession.deviceId.ifBlank { MysImporter.currentDeviceId },
-                    mysSession.deviceFp.ifBlank { MysImporter.currentDeviceFp }
+                    devId, devFp, challengeToken
                 )
+            }
+            // 10035 / 1034：战绩接口风控 → 应用内拉起米游社官方极验让用户自己过
+            if (!r.ok && (r.riskCode == 10035 || r.riskCode == 1034)) {
+                msgOk = false; msg = "米游社要求人机验证，正在打开验证页…"
+                val c = withContext(Dispatchers.IO) {
+                    MysImporter.createRecordCaptcha(
+                        mysSession.cookies, r.traceId,
+                        r.riskPath.ifBlank { MysImporter.RECORD_CAPTCHA_PATH },
+                        devId, devFp
+                    )
+                }
+                busy = false
+                c.onSuccess { ch -> pendingRisk = r; captcha = ch; msg = null }
+                    .onFailure { msgOk = false; msg = "获取人机验证失败：${it.message}" }
+                return@launch
             }
             busy = false; msgOk = r.ok; msg = r.message
             if (r.ok) outcome = r
@@ -178,6 +196,41 @@ fun MysImportScreen(
         }
     }
     DisposableEffect(Unit) { onDispose { qrTicket = null; qrImg = null } }
+
+    val cap = captcha
+    if (cap != null) {
+        RecordCaptchaScreen(
+            gt = cap.gt,
+            challenge = cap.challenge,
+            newCaptcha = cap.newCaptcha,
+            onCancel = { captcha = null; msgOk = true; msg = "已取消人机验证" },
+            onVerified = { json ->
+                captcha = null
+                busy = true; msg = "正在校验验证结果…"
+                scope.launch {
+                    val risk = pendingRisk
+                    val devId = mysSession.deviceId.ifBlank { MysImporter.currentDeviceId }
+                    val devFp = mysSession.deviceFp.ifBlank { MysImporter.currentDeviceFp }
+                    val r = withContext(Dispatchers.IO) {
+                        MysImporter.verifyRecordCaptcha(
+                            mysSession.cookies, json,
+                            risk?.traceId.orEmpty(),
+                            risk?.riskPath?.ifBlank { MysImporter.RECORD_CAPTCHA_PATH } ?: MysImporter.RECORD_CAPTCHA_PATH,
+                            devId, devFp
+                        )
+                    }
+                    busy = false
+                    r.onSuccess { token ->
+                        msgOk = true; msg = "验证通过，正在重新读取全部角色…"
+                        runImportAll(token)
+                    }.onFailure { err ->
+                        msgOk = false; msg = "人机验证未通过：${err.message}"
+                    }
+                }
+            }
+        )
+        return
+    }
 
     Column(Modifier.fillMaxWidth()) {
         ScreenTopBar("米游社导入", onBack = onBack, trailing = {

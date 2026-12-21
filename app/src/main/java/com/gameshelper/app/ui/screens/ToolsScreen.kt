@@ -1,36 +1,56 @@
 package com.gameshelper.app.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.gameshelper.app.ui.AppIcons
+import com.gameshelper.app.ui.components.EditorialCard
+import com.gameshelper.app.ui.components.GroupLabel
+import com.gameshelper.app.ui.components.Hairline
+import com.gameshelper.app.ui.components.PageHeading
 import com.gameshelper.app.ui.components.ScreenTopBar
-import com.gameshelper.app.ui.theme.AppBorder
-import com.gameshelper.app.ui.theme.AppSurface
+import com.gameshelper.app.ui.theme.Accent
+import com.gameshelper.app.ui.theme.AppBg
+import com.gameshelper.app.ui.theme.Dim
 import com.gameshelper.app.ui.theme.TextPrimary
 import com.gameshelper.app.ui.theme.TextSecondary
 import com.gameshelper.app.wiki.WikiMeta
 
 // ---------------- 工具箱首页 ----------------
 
+private data class ToolSpec(
+    val title: String,
+    val desc: String,
+    val onClick: () -> Unit
+)
+
+private data class ToolGroup(
+    val label: String,
+    val items: List<ToolSpec>
+)
+
 @Composable
 fun ToolHubScreen(
     meta: WikiMeta,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)? = null,
     onOpenRoster: () -> Unit,
     onOpenRelicLib: () -> Unit,
     onOpenAxis: () -> Unit,
@@ -39,78 +59,100 @@ fun ToolHubScreen(
     onOpenRecords: () -> Unit,
     onOpenBackup: () -> Unit,
     onOpenPanel: () -> Unit,
-    onOpenGachaLinks: () -> Unit
+    onOpenGachaLinks: () -> Unit,
+    onOpenTrainPlan: () -> Unit = {},
+    onOpenRelicScore: () -> Unit = {},
+    onOpenGachaPlan: () -> Unit = {},
+    onOpenEndgameGuide: () -> Unit = {},
+    onOpenBuildCompare: () -> Unit = {}
 ) {
-    Column(Modifier.fillMaxSize()) {
-        ScreenTopBar("工具箱", onBack = onBack)
-        Column(
-            Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
-        ) {
-            ToolCard(
-                title = "角色面板计算",
-                desc = "完整面板试算（不写入角色仓库）：任选角色，调整等级 / 星魂 / 行迹 / 光锥 / 遗器，实时计算完整面板并查看每项属性的来源明细。",
-                onClick = onOpenPanel
+    val groups = listOf(
+        ToolGroup(
+            "角色与装备",
+            listOf(
+                ToolSpec("角色面板计算", "组合等级、行迹、光锥与遗器，实时计算完整面板并查看属性来源。", onOpenPanel),
+                ToolSpec("我的角色", "管理已拥有角色、配装与多套培养方案，支持米游社导入。", onOpenRoster),
+                ToolSpec("养成规划", "按目标等级与行迹，估算还差多少经验、信用点与培养材料。", onOpenTrainPlan),
+                ToolSpec("遗器", "五星遗器库：按等级校验词条，录入、穿脱并查看套装效果。", onOpenRelicLib),
+                ToolSpec("遗器评分", "按角色配装推荐计算有效词条，判断遗器值得强化还是当狗粮。", onOpenRelicScore),
+                ToolSpec("配装对比", "对比光锥、叠影与已保存配装方案的属性差异。", onOpenBuildCompare)
             )
-            ToolCard(
-                title = "我的角色",
-                desc = "角色仓库：录入、米游社导入并管理已拥有角色与配装，按游戏公式计算完整面板（等级 / 星魂 / 行迹 / 光锥 / 遗器），可保存多套配装。",
-                onClick = onOpenRoster
+        ),
+        ToolGroup(
+            "队伍与攻略",
+            listOf(
+                ToolSpec("行动轴", "编队、自动轴与手动排轴同页：敌人配置、伤害报表与配速求解。", onOpenAxis),
+                ToolSpec("我见奇旅", "选出战池并逐幕安排四人队伍，支持一键配队与带到行动轴。", onOpenOdyssey),
+                ToolSpec("高难关卡", "当期混沌回忆 / 虚构叙事 / 末日幻影的机制、敌人弱点与配队入口。", onOpenEndgameGuide),
+                ToolSpec("攻略视频", "按类型、模式与期数筛选攻略视频，点卡片跳转 B 站播放。", onOpenVideos),
+                ToolSpec("角色顶分", "浏览角色顶分阵容快照，查看配装与命座并一键存入编队。", onOpenRecords)
             )
-            ToolCard(
-                title = "遗器",
-                desc = "五星遗器库：按等级校验主副词条次数，录入、编辑遗器，穿脱给角色并查看套装效果。",
-                onClick = onOpenRelicLib
+        ),
+        ToolGroup(
+            "数据与工具",
+            listOf(
+                ToolSpec("抽卡分析", "获取米家三游抽卡记录并分析出金率、UP 花费与五星历史。", onOpenGachaLinks),
+                ToolSpec("抽卡规划", "看当前垫抽与大保底状态，估算到目标卡池保底还差多少抽 / 星琼 / 天。", onOpenGachaPlan),
+                ToolSpec("存档管理", "把角色、遗器、光锥、编队与行动轴导出 JSON 备份，换机一键恢复。", onOpenBackup)
             )
-            ToolCard(
-                title = "行动轴",
-                desc = "编队、自动轴与手动排轴在同一页：按角色面板速度自动排轴，也可逐动选择普攻 / 战技 / 终结技，支持敌人配置、伤害报表、配速求解与各模式配速表。",
-                onClick = onOpenAxis
-            )
-            ToolCard(
-                title = "我见奇旅",
-                desc = "按当期规则选出战池，逐幕安排 4 人队伍与精力，支持一键配队、幕间增益/备注、复制配队摘要与带到行动轴。",
-                onClick = onOpenOdyssey
-            )
-            ToolCard(
-                title = "攻略视频",
-                desc = "按类型 / 模式 / 期数筛选攻略视频，也可只看我的编队角色；点卡片跳转 B 站播放。",
-                onClick = onOpenVideos
-            )
-            ToolCard(
-                title = "角色顶分",
-                desc = "浏览 The Herta 角色顶分阵容快照，查看配装与命座，一键存入编队。",
-                onClick = onOpenRecords
-            )
-            ToolCard(
-                title = "抽卡分析",
-                desc = "获取米家游戏（原神 / 绝区零 / 星铁）抽卡记录链接并直接分析：总抽数、出金率、小保底不歪率、每 UP 花费、各卡池五星历史；支持账号登录 / ADB / 云游戏 / 手动粘贴，也保留微信小程序兜底。",
-                onClick = onOpenGachaLinks
-            )
-            ToolCard(
-                title = "存档管理",
-                desc = "把角色、遗器库、光锥库、编队与行动轴打包导出成 JSON 备份；换机或重装后一键导入恢复。",
-                onClick = onOpenBackup
-            )
+        )
+    )
+
+    var counter = 0
+    val numberedGroups = groups.map { group ->
+        group to group.items.map { tool -> tool to (++counter) }
+    }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().background(AppBg),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 32.dp)
+    ) {
+        if (onBack != null) {
+            item(key = "top") { ScreenTopBar("工具箱", onBack = onBack) }
+            item { Spacer(Modifier.height(8.dp)) }
+        }
+        item(key = "heading") {
+            PageHeading("TOOLS & PLANNING", "工具箱", "让配装、计算与规划更直观。")
+            Spacer(Modifier.height(20.dp))
+        }
+        numberedGroups.forEach { (group, entries) ->
+            item(key = "label-${group.label}") {
+                GroupLabel(group.label)
+            }
+            item(key = "card-${group.label}") {
+                EditorialCard(radius = 15.dp) {
+                    Column(Modifier.padding(horizontal = 14.dp)) {
+                        entries.forEachIndexed { index, (tool, no) ->
+                            ToolRow(no = no, tool = tool)
+                            if (index != entries.lastIndex) Hairline()
+                        }
+                    }
+                }
+                Spacer(Modifier.height(14.dp))
+            }
         }
     }
 }
 
 @Composable
-private fun ToolCard(title: String, desc: String, onClick: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .padding(top = 14.dp)
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .background(AppSurface, RoundedCornerShape(14.dp))
-            .border(1.dp, AppBorder, RoundedCornerShape(14.dp))
-            .padding(16.dp)
+private fun ToolRow(no: Int, tool: ToolSpec) {
+    Row(
+        modifier = Modifier.fillMaxWidth().clickable(onClick = tool.onClick).padding(vertical = 14.dp),
+        verticalAlignment = Alignment.Top
     ) {
-        Text(title, color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-        Spacer(Modifier.height(6.dp))
-        Text(desc, color = TextSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+        Text(
+            no.toString().padStart(2, '0'),
+            color = Accent,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.width(24.dp).padding(top = 2.dp)
+        )
+        Column(Modifier.weight(1f)) {
+            Text(tool.title, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(3.dp))
+            Text(tool.desc, color = TextSecondary, fontSize = 11.sp, lineHeight = 16.sp)
+        }
+        Spacer(Modifier.width(8.dp))
+        Icon(AppIcons.Chevron, contentDescription = null, tint = Dim, modifier = Modifier.size(18.dp))
     }
 }

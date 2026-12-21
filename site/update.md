@@ -1,26 +1,35 @@
 ---
-versionCode: 4
-versionName: 0.4.0
-apkUrl: https://gitee.com/miguan443/gamewikis/releases/download/v0.4.0-beta/GameWIKIS-0.4.0-beta.apk
-apkUrlGithub: https://github.com/biirekha857-star/gamewikis/releases/download/v0.4.0-beta/GameWIKIS-0.4.0-beta.apk
+versionCode: 5
+versionName: 0.5.5-beta
+apkUrl: https://gitee.com/miguan443/gamewikis/releases/download/v0.5.5-beta/GameWIKIS-0.5.5-beta.apk
+apkUrlGithub: https://github.com/biirekha857-star/gamewikis/releases/download/v0.5.5-beta/GameWIKIS-0.5.5-beta.apk
 forceUpdate: false
 minSupportedVersionCode: 1
-publishedAt: 2026-12-20
+publishedAt: 2026-12-21
 ---
 
-**0.4.0 空壳版**：应用与资源包分离，自动检测手机游戏并下载对应资源包
+**0.5.5-beta**：全新界面、人机验证穿透与 5 个新工具
 
-**空壳与资源包**
+**界面与动效**
 
-- 应用本体不再内置游戏数据，APK 体积从约 45 MB 降到约 16 MB
-- 首次启动会检测手机里已安装的游戏（支持国服 / B 服 / 国际服包名），自动从 Gitee（国内镜像）/ GitHub 下载匹配的资源包并校验导入
-- 未检测到游戏或下载失败时，可在资源包页手动选择下载或导入本地 .db 数据包
-- 「数据包」页面新增在线资源包列表：显示版本 / 大小 / 更新状态，支持下载、更新、移除与重新检测本机游戏
-- 资源包独立更新：图鉴数据、图标与行动轴数据更新时无需重新安装 APK
-- Gitee 镜像仓库：https://gitee.com/miguan443/gamewikis （与 GitHub 同步发布 APK 与资源包）
+- 全新 Editorial Minimal 界面：底部四栏（首页 / 搜索 / 工具箱 / 设置），统一卡片、标题与筛选样式
+- 页面切换、底栏选中、筛选胶囊与遗器评分列表加入过渡动画（默认开启，可在设置中关闭）
 
-**说明**
+**安全与登录**
 
-- 首次启动需要联网下载资源包（星铁资源包约 28 MB），下载后离线可用
-- 从 0.3.x 升级后旧的内置数据包会被清理，启动时会按已安装的游戏重新下载资源包
-- 应用仍仅用于离线速查与配装计算，不读取、不修改任何游戏数据
+- 移除无障碍服务，降低安全软件误报
+- 抽卡分析新增「网页登录」：应用内打开米哈游官方登录页，人机验证由用户在官方页面自行完成
+- 米游社导入「读取全部角色」遇到 10035 / 1034 风控时，应用内弹出官方极验验证页，通过后自动重试
+
+**新增工具**
+
+- 养成规划：按目标等级估算经验书、信用点与突破材料缺口
+- 遗器评分：角色卡片总览，给出有效词条评分与套装 / 主副词条刷取建议
+- 配装对比：叠影提升、两套配装方案与推荐光锥对比
+- 高难关卡：混沌回忆 / 虚构叙事 / 末日幻影 / 异相仲裁的机制与敌人弱点速查
+- 抽卡规划：垫抽、保底状态与目标卡池所需抽数 / 星琼 / 天数估算
+
+**调整与修复**
+
+- 移除周常清单
+- 修复遗器评分角色明细误显示其他角色遗器的问题

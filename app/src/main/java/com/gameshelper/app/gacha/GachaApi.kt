@@ -314,6 +314,29 @@ class GachaApi(private val ctx: Context, private val prefs: GachaPrefs) {
         return root.getJSONObject("data").getJSONObject("token").getString("token")
     }
 
+    /** 用网页登录留下的 login_ticket 换取 stoken（user.mihoyo.com 通行证登录态兜底）。 */
+    suspend fun exchangeLoginTicket(loginTicket: String, uid: String): String? = runCatching {
+        val url = "https://api-takumi.mihoyo.com/auth/api/getMultiTokenByLoginTicket" +
+            "?login_ticket=$loginTicket&token_types=3&uid=$uid"
+        val headers = mapOf(
+            "Accept" to "application/json, text/plain, */*",
+            "User-Agent" to "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36",
+            "Referer" to "https://user.mihoyo.com/",
+            "Origin" to "https://user.mihoyo.com"
+        )
+        val root = getJson(url, headers)
+        if (root.optInt("retcode") != 0) return@runCatching null
+        val list = root.optJSONObject("data")?.optJSONArray("list") ?: return@runCatching null
+        for (i in 0 until list.length()) {
+            val o = list.optJSONObject(i) ?: continue
+            if (o.optString("name") == "stoken") {
+                val t = o.optString("token")
+                if (t.isNotBlank()) return@runCatching t
+            }
+        }
+        null
+    }.getOrNull()
+
     /** 用 ltoken_v2 读取当前用户资料（绕开 -464 的 getCookieAccountInfoBySToken）。 */
     suspend fun profileByLtoken(ltoken: String, mid: String): ProfileInfo? = runCatching {
         val headers = mutableMapOf(

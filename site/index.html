@@ -1,0 +1,1285 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F5F6F2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="GameWIKIS — 开源游戏速查工具箱">
+<meta property="og:description" content="开源 Android 悬浮窗速查工具：攻略、宝箱、角色数据与实用工具，不切出游戏即可查询。">
+<meta name="description" content="GameWIKIS 开源 Android 游戏速查工具箱。通过悬浮窗快速查询游戏资料、攻略和实用工具。">
+<title>GameWIKIS — 开源游戏速查工具箱</title>
+
+<style>
+:root{
+  --bg:#F5F6F2;
+  --white:#FFFFFF;
+  --soft:#E9EEE9;
+  --green:#82998A;
+  --green-dark:#617A6B;
+  --dark:#27332D;
+  --text:#344139;
+  --muted:#68736D;
+  --subtle:#929C95;
+  --border:#E1E6E1;
+  --radius:16px;
+  --shadow:0 12px 40px rgba(39,51,45,.07);
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",
+  "Microsoft YaHei",sans-serif;line-height:1.75;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.container{width:min(var(--max),calc(100% - 44px));margin:auto}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  color:var(--green-dark);font-size:10px;font-weight:800;
+  letter-spacing:1.7px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;min-height:44px;padding:0 19px;border-radius:9px;
+  border:1px solid transparent;font-size:12px;font-weight:700;
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--green-dark);color:white}
+.btn-primary:hover{background:#4F6859}
+.icon{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.14em}
+.brand-mark .icon{width:21px;height:21px}
+.arch-icon .icon{width:23px;height:23px}
+.btn .icon{width:15px;height:15px}
+.btn-outline{border-color:#D1DAD2;background:transparent}
+.btn-outline:hover{background:white}
+.section{padding:82px 0}
+.section-white{background:white}
+.section-heading{margin-bottom:34px}
+.section-heading h2{
+  margin:10px 0;font-size:clamp(27px,4vw,38px);
+  line-height:1.35;letter-spacing:-1px;
+}
+.section-heading p{margin:0;color:var(--muted);font-size:13px}
+.muted{color:var(--muted)}
+.small{font-size:11px}
+.tag{
+  display:inline-block;padding:4px 9px;border-radius:5px;
+  background:var(--soft);color:var(--green-dark);
+  font-size:10px;font-weight:700;
+}
+.card{
+  padding:24px;background:white;border:1px solid var(--border);
+  border-radius:var(--radius);transition:.2s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.icon-box{
+  display:grid;place-items:center;width:46px;height:46px;
+  margin-bottom:16px;background:var(--soft);
+  color:var(--green-dark);border-radius:12px;font-size:20px;
+}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:12px;line-height:2}
+.pill{
+  display:inline-flex;padding:5px 9px;border-radius:6px;
+  background:#F0F3EF;color:var(--muted);font-size:10px;
+}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:100;height:70px;
+  background:rgba(245,246,242,.95);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(16px);
+}
+.header-inner{height:100%;display:flex;align-items:center;gap:25px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;flex-shrink:0}
+.brand-mark{
+  display:grid;place-items:center;width:35px;height:35px;
+  background:var(--dark);color:white;border-radius:9px;font-size:19px;
+}
+.brand-name{font-size:17px;letter-spacing:-.5px}
+.brand-tag{
+  padding:2px 6px;border:1px solid #D1DAD2;border-radius:5px;
+  color:var(--subtle);font-size:9px;letter-spacing:1px;
+}
+nav{display:flex;align-items:center;gap:21px;margin-left:auto}
+nav a{font-size:11px;color:var(--muted);font-weight:650;white-space:nowrap}
+nav a:hover,nav a.active{color:var(--green-dark)}
+.menu-btn{
+  display:none;flex-direction:column;justify-content:center;gap:5px;
+  width:38px;height:38px;background:white;
+  border:1px solid var(--border);border-radius:9px;
+}
+.menu-btn span{width:16px;height:2px;background:var(--dark)}
+
+/* Hero */
+.hero{
+  padding:88px 0 76px;
+  background:radial-gradient(ellipse at 82% 25%,rgba(130,153,138,.16),transparent 42%),var(--bg);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
+.hero h1{
+  margin:19px 0;font-size:clamp(43px,5.5vw,65px);
+  line-height:1.2;letter-spacing:-2.5px;
+}
+.accent{color:var(--green-dark)}
+.hero-desc{max-width:550px;color:var(--muted);font-size:14px;line-height:2}
+.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:17px;margin-top:25px;color:var(--subtle);font-size:10px}
+.hero-visual{min-height:350px;display:grid;place-items:center;position:relative}
+.circle{
+  position:absolute;width:310px;height:310px;border:1px solid #D8E1D9;border-radius:50%;
+}
+.circle.inner{width:235px;height:235px;border-style:dashed}
+.mock-window{
+  position:relative;z-index:2;width:280px;padding:20px;
+  background:white;border:1px solid var(--border);
+  border-radius:18px;box-shadow:0 25px 65px rgba(39,51,45,.13);
+  transform:rotate(2deg);
+}
+.mock-top{display:flex;justify-content:space-between;font-size:10px;font-weight:800}
+.mock-status{color:var(--green-dark)}
+.mock-title{margin:20px 0 2px;font-size:20px;font-weight:800}
+.mock-sub{font-size:10px;color:var(--subtle)}
+.mock-search{
+  margin:17px 0;padding:10px;background:var(--bg);
+  border:1px solid var(--border);border-radius:8px;
+  color:var(--subtle);font-size:10px;
+}
+.mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mock-item{text-align:center;font-size:9px;color:var(--muted)}
+.mock-icon{
+  display:grid;place-items:center;width:43px;height:43px;
+  margin:auto auto 5px;background:var(--soft);
+  border-radius:11px;color:var(--green-dark);font-size:18px;
+}
+.float-label{
+  position:absolute;z-index:3;padding:10px 13px;background:white;
+  border:1px solid var(--border);border-radius:10px;
+  box-shadow:var(--shadow);font-size:10px;font-weight:700;
+}
+.float-label.one{top:43px;right:0}
+.float-label.two{bottom:42px;left:0}
+
+/* General content */
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.intro-grid h2{font-size:34px;line-height:1.4;margin:12px 0}
+.intro-grid p{font-size:13px;color:var(--muted);line-height:2}
+.feature-number{color:var(--green-dark);font-size:10px;font-weight:800;letter-spacing:1px}
+.feature-card ul{margin:14px 0 0;padding-left:17px;color:var(--muted);font-size:11px}
+.feature-card li{padding:3px 0}
+
+/* Architecture */
+.architecture{
+  padding:26px;background:#F7F9F6;
+  border:1px solid var(--border);border-radius:18px;
+}
+.architecture h3{margin:0;font-size:14px}
+.arch-row{
+  display:flex;align-items:center;gap:14px;margin-top:14px;
+  padding:16px;background:white;border:1px solid var(--border);border-radius:10px;
+}
+.arch-icon{
+  display:grid;place-items:center;width:40px;height:40px;
+  background:var(--dark);color:white;border-radius:9px;font-weight:800;
+}
+.arch-row small{display:block;color:var(--subtle);font-size:9px}
+.arch-tag{margin-left:auto;padding:5px 8px;background:var(--soft);color:var(--green-dark);border-radius:5px;font-size:9px}
+.arch-arrow{text-align:center;padding:11px;color:var(--subtle);font-size:10px}
+.arch-packs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.arch-pack{padding:16px;text-align:center;background:white;border:1px solid var(--border);border-radius:9px}
+.arch-pack b{display:block;color:var(--green-dark);font-size:18px}
+.arch-pack small{color:var(--subtle);font-size:9px}
+
+/* Page headings */
+.page-hero{padding:65px 0 48px;background:var(--bg);border-bottom:1px solid var(--border)}
+.page-hero h1{margin:12px 0;font-size:clamp(34px,5vw,48px);letter-spacing:-1.5px}
+.page-hero p{max-width:700px;color:var(--muted);font-size:13px}
+
+/* Games */
+.game-card{overflow:hidden;padding:0}
+.game-card-top{padding:23px;background:#EDF1EC;border-bottom:1px solid var(--border)}
+.game-symbol{
+  display:grid;place-items:center;width:48px;height:48px;
+  background:white;border-radius:13px;color:var(--green-dark);font-size:21px;
+}
+.game-card-body{padding:22px}
+.game-card-body h3{margin:0 0 6px}
+.game-card-body p{margin-bottom:16px}
+.status{font-size:10px;font-weight:700;color:var(--green-dark)}
+.status.pending{color:#8B8065}
+.note{
+  padding:15px 18px;background:#F0F3EF;border-left:3px solid var(--green);
+  color:var(--muted);font-size:11px;line-height:1.9;border-radius:0 8px 8px 0;
+}
+
+/* Docs */
+.docs-shell{
+  display:grid;grid-template-columns:245px minmax(0,1fr);
+  gap:35px;align-items:start;padding:45px 0 80px;
+}
+.docs-sidebar{
+  position:sticky;top:91px;padding:20px;
+  background:white;border:1px solid var(--border);border-radius:13px;
+  max-height:calc(100vh - 110px);overflow:auto;
+}
+.sidebar-title{font-size:11px;font-weight:800;margin:0 0 13px}
+.sidebar-group{margin-top:17px}
+.sidebar-group strong{
+  display:block;margin-bottom:7px;color:var(--subtle);
+  font-size:9px;letter-spacing:1px;
+}
+.sidebar-link{
+  display:block;padding:7px 9px;border-radius:7px;
+  color:var(--muted);font-size:11px;margin:2px 0;
+}
+.sidebar-link:hover,.sidebar-link.active{background:var(--soft);color:var(--green-dark);font-weight:700}
+.docs-content{min-width:0}
+.doc-article{
+  margin-bottom:23px;padding:29px;background:white;
+  border:1px solid var(--border);border-radius:14px;
+  scroll-margin-top:90px;
+}
+.doc-article h2{margin:0 0 15px;font-size:25px;letter-spacing:-.5px}
+.doc-article h3{margin:24px 0 8px;font-size:16px}
+.doc-article p,.doc-article li{color:var(--muted);font-size:12px;line-height:2}
+.doc-article ul,.doc-article ol{padding-left:20px}
+.doc-article code{
+  padding:2px 5px;background:var(--soft);border-radius:4px;
+  font-size:11px;color:var(--green-dark);
+}
+.doc-divider{height:1px;background:var(--border);margin:22px 0}
+.doc-kicker{color:var(--green-dark);font-size:9px;font-weight:800;letter-spacing:1.4px}
+.doc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.doc-top a{color:var(--green-dark);font-size:10px}
+
+/* Developer */
+.code-sample{
+  overflow:auto;padding:18px;background:#27332D;color:#DCE7DE;
+  border-radius:10px;font:11px/1.8 ui-monospace,monospace;
+}
+.dev-list{list-style:none;padding:0;margin:15px 0}
+.dev-list li{padding:10px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted)}
+
+/* About */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.value-card{padding:22px;background:white;border:1px solid var(--border);border-radius:13px}
+.value-card b{display:block;margin-bottom:7px;font-size:14px}
+.value-card p{margin:0;color:var(--muted);font-size:11px}
+
+/* CTA & Footer */
+.cta{padding:72px 0;background:var(--dark);color:white;text-align:center}
+.cta .eyebrow{color:#B8C9BB}
+.cta h2{margin:12px 0;font-size:clamp(28px,4vw,39px)}
+.cta p{color:#C3CEC5;font-size:12px}
+.cta .hero-actions{justify-content:center}
+.cta .btn-light{background:white;color:var(--dark)}
+.cta .btn-dark-outline{border-color:#82998A;color:white}
+footer{padding:43px 0 0;background:white}
+.footer-grid{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:28px;padding-bottom:32px}
+.footer-about p{max-width:270px;color:var(--muted);font-size:11px}
+.footer-col strong{display:block;margin-bottom:12px;font-size:11px}
+.footer-col a{display:block;margin:8px 0;color:var(--muted);font-size:10px}
+.footer-col a:hover{color:var(--green-dark)}
+.footer-bottom{
+  display:flex;justify-content:space-between;gap:15px;
+  padding:15px 0;border-top:1px solid var(--border);
+  color:var(--subtle);font-size:9px;
+}
+
+/* Section navigation */
+.site-section{display:none;min-height:65vh}
+.site-section.active{display:block}
+.reveal{opacity:0;transform:translateY(12px);transition:.5s}
+.reveal.visible{opacity:1;transform:none}
+
+/* Responsive */
+@media(max-width:900px){
+  nav{gap:12px}
+  .brand-tag{display:none}
+  .hero-grid{gap:20px}
+  .docs-shell{grid-template-columns:210px minmax(0,1fr);gap:20px}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  header{height:65px}
+  .menu-btn{display:flex;margin-left:auto}
+  nav{
+    display:none;position:absolute;top:65px;left:0;right:0;
+    padding:12px 22px 18px;background:var(--bg);
+    border-bottom:1px solid var(--border);
+  }
+  nav.open{display:flex;flex-direction:column;align-items:stretch}
+  nav a{padding:9px 0;border-bottom:1px solid var(--border)}
+  .hero{padding:55px 0}
+  .hero-grid,.intro-grid{grid-template-columns:1fr;gap:25px}
+  .hero-copy{text-align:center}
+  .hero-desc{margin:auto}
+  .hero-actions,.hero-meta{justify-content:center}
+  .hero-visual{min-height:330px}
+  .section{padding:62px 0}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .docs-shell{grid-template-columns:1fr;padding-top:22px}
+  .docs-sidebar{position:relative;top:auto;max-height:none}
+  .docs-content{min-width:0}
+  .values{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .container{width:calc(100% - 32px)}
+  .hero h1{font-size:42px}
+  .circle{width:280px;height:280px}
+  .circle.inner{width:215px;height:215px}
+  .mock-window{width:255px}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .arch-packs{grid-template-columns:1fr}
+  .footer-about{grid-column:span 2}
+  .footer-bottom{flex-wrap:wrap}
+  .doc-article{padding:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-logo" viewBox="24 38 60 42">
+    <path fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"
+          d="M32,44 L76,44 A4,4 0 0 1 80,48 L80,70 A4,4 0 0 1 76,74 L32,74 A4,4 0 0 1 28,70 L28,48 A4,4 0 0 1 32,44 Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="4" d="M28,56 L80,56"/>
+    <path fill="currentColor" d="M50,54 L58,54 L58,64 L50,64 Z"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.2 4.2"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5 5-2.2Z"/></symbol>
+  <symbol id="i-sum" viewBox="0 0 24 24"><path d="M17 4H7l6 8-6 8h10"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M13 5h6v6M19 5l-8 8"/><path d="M18 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12 12 3Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.9c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="#home" data-page="home">
+      <span class="brand-mark"><svg class="icon"><use href="#i-logo"/></svg></span>
+      <span class="brand-name">GameWIKIS</span>
+      <span class="brand-tag">OPEN SOURCE</span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="nav">
+      <a href="#home" data-page="home" class="active">首页</a>
+      <a href="#product" data-page="product">产品介绍</a>
+      <a href="#games" data-page="games">游戏数据</a>
+      <a href="#docs" data-page="docs">文档中心</a>
+      <a href="#developer" data-page="developer">开发者</a>
+      <a href="#about" data-page="about">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="site-section active" id="home">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><i class="dot"></i> OPEN SOURCE GAME TOOLKIT</div>
+        <h1>游戏资料，<br><span class="accent">触手可及。</span></h1>
+        <p class="hero-desc">
+          GameWIKIS 是一款开源 Android 游戏速查工具箱。
+          通过悬浮窗，把游戏攻略、角色资料和实用工具集中到统一入口，
+          让你在游戏过程中也能方便地查找资料。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://gitee.com/miguan443/gamewikis/releases/download/v0.5.5-beta/GameWIKIS-0.5.5-beta.apk" target="_blank" rel="noopener"><svg class="icon"><use href="#i-download"/></svg> 下载 APK · Gitee</a>
+          <a class="btn btn-outline" href="https://github.com/biirekha857-star/gamewikis/releases/tag/v0.5.5-beta" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> GitHub 下载</a>
+          <a class="btn btn-outline" href="#product" data-page="product">认识 GameWIKIS</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg class="icon"><use href="#i-diamond"/></svg> Android 应用</span>
+          <span><svg class="icon"><use href="#i-diamond"/></svg> 开源项目</span>
+          <span><svg class="icon"><use href="#i-diamond"/></svg> 独立游戏数据包</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="circle"></div>
+        <div class="circle inner"></div>
+        <div class="mock-window">
+          <div class="mock-top">
+            <span><svg class="icon"><use href="#i-logo"/></svg> GameWIKIS</span>
+            <span class="mock-status">● 已就绪</span>
+          </div>
+          <div class="mock-title">游戏速查工具箱</div>
+          <div class="mock-sub">选择模块，快速开始查询</div>
+          <div class="mock-search"><svg class="icon"><use href="#i-search"/></svg> 搜索角色、资料和工具……</div>
+          <div class="mock-grid">
+            <div class="mock-item"><div class="mock-icon"><svg class="icon"><use href="#i-compass"/></svg></div>地图查询</div>
+            <div class="mock-item"><div class="mock-icon"><svg class="icon"><use href="#i-diamond"/></svg></div>角色资料</div>
+            <div class="mock-item"><div class="mock-icon"><svg class="icon"><use href="#i-sum"/></svg></div>面板计算</div>
+            <div class="mock-item"><div class="mock-icon"><svg class="icon"><use href="#i-grid"/></svg></div>攻略索引</div>
+            <div class="mock-item"><div class="mock-icon"><svg class="icon"><use href="#i-logo"/></svg></div>遗器库</div>
+            <div class="mock-item"><div class="mock-icon"><svg class="icon"><use href="#i-spark"/></svg></div>光锥库</div>
+          </div>
+        </div>
+        <div class="float-label one"><svg class="icon"><use href="#i-link"/></svg> 快速访问</div>
+        <div class="float-label two"><svg class="icon"><use href="#i-layers"/></svg> 模块化资料</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container intro-grid">
+      <div>
+        <div class="eyebrow">ABOUT THE PROJECT</div>
+        <h2>不必在多个页面之间反复切换。</h2>
+      </div>
+      <div>
+        <p>玩游戏时，常常需要查找地图、角色培养、装备搭配、任务位置或攻略视频。GameWIKIS 希望提供一个统一的速查入口，让常用资料更容易访问。</p>
+        <p>它不替代游戏，也不搬运第三方攻略原文。对于外部攻略和视频，工具提供来源标注与链接跳转。</p>
+        <a class="btn btn-outline" href="#product" data-page="product">了解产品设计 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">WHAT IT DOES</div>
+        <h2>把常用能力放在一个地方</h2>
+        <p>围绕悬浮访问、资料查询和实用工具设计。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="icon-box"><svg class="icon"><use href="#i-link"/></svg></div>
+          <h3>悬浮窗访问</h3>
+          <p>通过悬浮球打开查询面板，支持拖动、贴边、隐藏和位置记忆。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon-box"><svg class="icon"><use href="#i-search"/></svg></div>
+          <h3>分类与搜索</h3>
+          <p>使用分类列表、详情页面和实时搜索查找需要的资料。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon-box"><svg class="icon"><use href="#i-sum"/></svg></div>
+          <h3>实用工具</h3>
+          <p>整合角色资料、面板计算、行动轴和其他游戏辅助查询模块。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">HOW IT WORKS</div>
+        <h2>通用框架，独立数据包</h2>
+        <p>应用负责通用能力，游戏内容通过数据包扩展。</p>
+      </div>
+      <div class="architecture">
+        <h3>应用层</h3>
+        <div class="arch-row">
+          <div class="arch-icon"><svg class="icon"><use href="#i-logo"/></svg></div>
+          <div><strong>GameWIKIS Android 应用</strong><small>Kotlin · Jetpack Compose</small></div>
+          <span class="arch-tag">APP</span>
+        </div>
+        <div class="arch-arrow">↓ 按需加载游戏数据包 ↓</div>
+        <div class="arch-packs">
+          <div class="arch-pack"><b>ZIP</b><strong>游戏数据包</strong><small>资料与资源</small></div>
+          <div class="arch-pack"><b>JSON</b><strong>版本清单</strong><small>更新信息</small></div>
+          <div class="arch-pack"><b>SHA</b><strong>完整性校验</strong><small>资源校验</small></div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#games" data-page="games">查看游戏数据 →</a>
+        <a class="btn btn-outline" href="#developer" data-page="developer">了解技术结构</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <div class="eyebrow">EXPLORE GAMEWIKIS</div>
+      <h2>从这里开始了解 GameWIKIS。</h2>
+      <p>查看产品功能、使用说明和项目开发信息。</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#docs" data-page="docs">阅读文档 →</a>
+        <a class="btn btn-dark-outline" href="#about" data-page="about">关于项目</a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= PRODUCT ================= -->
+<section class="site-section" id="product">
+  <div class="page-hero">
+    <div class="container">
+      <div class="eyebrow">PRODUCT OVERVIEW</div>
+      <h1>产品介绍</h1>
+      <p>了解 GameWIKIS 的设计理念、核心功能、悬浮窗体验、数据包结构和权限边界。</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container intro-grid">
+      <div>
+        <div class="eyebrow">WHY GAMEWIKIS</div>
+        <h2>把分散的游戏资料，整理到一个入口。</h2>
+      </div>
+      <div>
+        <p>GameWIKIS 是一款开源 Android 悬浮窗工具。它把多款游戏的攻略索引、资料和实用工具集中到统一入口，方便玩家边玩边查。</p>
+        <p>应用采用通用框架与可导入数据包的方式组织内容。不同游戏的数据可以独立维护和更新。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">CORE FEATURES</div>
+        <h2>核心功能</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card feature-card">
+          <div class="feature-number">01 / FLOATING WINDOW</div>
+          <div class="icon-box"><svg class="icon"><use href="#i-link"/></svg></div>
+          <h3>悬浮窗快速访问</h3>
+          <p>通过悬浮球打开资料面板，减少应用切换。</p>
+          <ul><li>悬浮球拖动与贴边</li><li>隐藏与位置记忆</li><li>手动打开查询面板</li></ul>
+        </article>
+        <article class="card feature-card">
+          <div class="feature-number">02 / INFORMATION</div>
+          <div class="icon-box"><svg class="icon"><use href="#i-search"/></svg></div>
+          <h3>分类与资料搜索</h3>
+          <p>把不同类型的内容整理为分类页面。</p>
+          <ul><li>分类列表与详情</li><li>实时搜索</li><li>按游戏数据包提供内容</li></ul>
+        </article>
+        <article class="card feature-card">
+          <div class="feature-number">03 / GAME DATA</div>
+          <div class="icon-box"><svg class="icon"><use href="#i-compass"/></svg></div>
+          <h3>游戏资料查询</h3>
+          <p>例如探索位置、角色培养和攻略索引。</p>
+          <ul><li>宝箱与隐藏任务位置</li><li>已找到状态勾选</li><li>角色培养资料</li></ul>
+        </article>
+        <article class="card feature-card">
+          <div class="feature-number">04 / TOOLKIT</div>
+          <div class="icon-box"><svg class="icon"><use href="#i-sum"/></svg></div>
+          <h3>实用工具模块</h3>
+          <p>根据游戏数据包提供不同的资料与工具。</p>
+          <ul><li>面板计算与配速行动轴</li><li>我的角色、遗器库、光锥库</li><li>我见奇旅、攻略视频、角色顶分</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">PERMISSIONS & PRIVACY</div>
+        <h2>明确权限与工具边界</h2>
+        <p>GameWIKIS 是资料速查工具，不是游戏自动化工具。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag">默认需要</span>
+          <h3>悬浮窗权限</h3>
+          <p>用于在其他应用上方显示悬浮球和查询面板。</p>
+        </article>
+        <article class="card">
+          <span class="tag">主动启用时才需要</span>
+          <h3>无障碍权限</h3>
+          <p>仅在用户主动启用自动识别功能时申请；用户可以选择关闭或不启用。</p>
+        </article>
+        <article class="card">
+          <span class="tag">工具边界</span>
+          <h3>不读取游戏内存</h3>
+          <p>不通过读取游戏进程内存获取游戏内部数据。</p>
+        </article>
+        <article class="card">
+          <span class="tag">工具边界</span>
+          <h3>不模拟点击或修改游戏数据</h3>
+          <p>不提供游戏自动化脚本，不模拟游戏操作，也不修改游戏数据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= GAMES ================= -->
+<section class="site-section" id="games">
+  <div class="page-hero">
+    <div class="container">
+      <div class="eyebrow">GAME DATA CENTER</div>
+      <h1>游戏数据中心</h1>
+      <p>GameWIKIS 使用独立游戏数据包承载各游戏的资料内容。每个数据包可以按需下载、独立维护和更新。</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <h2>数据包列表</h2>
+        <p>目前以首款示例数据包为起点，其他游戏数据包会逐步扩充。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card game-card">
+          <div class="game-card-top">
+            <div class="game-symbol"><svg class="icon"><use href="#i-spark"/></svg></div>
+          </div>
+          <div class="game-card-body">
+            <span class="status">首款示例数据包</span>
+            <h3>崩坏：星穹铁道</h3>
+            <p>围绕角色、装备、探索和游戏工具整理相关资料。</p>
+            <span class="pill">独立 ZIP 数据包</span>
+          </div>
+        </article>
+
+        <article class="card game-card">
+          <div class="game-card-top">
+            <div class="game-symbol"><svg class="icon"><use href="#i-plus"/></svg></div>
+          </div>
+          <div class="game-card-body">
+            <span class="status pending">待扩充</span>
+            <h3>更多游戏</h3>
+            <p>后续可根据数据包规范扩展其他游戏内容。</p>
+            <span class="pill">规划中</span>
+          </div>
+        </article>
+
+        <article class="card game-card">
+          <div class="game-card-top">
+            <div class="game-symbol"><svg class="icon"><use href="#i-layers"/></svg></div>
+          </div>
+          <div class="game-card-body">
+            <span class="status pending">持续维护</span>
+            <h3>社区数据包</h3>
+            <p>为后续社区贡献和第三方数据包预留扩展空间。</p>
+            <span class="pill">扩展方向</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="note" style="margin-top:22px">
+        说明：数据包的具体内容、版本和下载状态应以实际发布的清单为准。本页面目前是项目介绍，不代表所有规划模块均已上线。
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">PACK STRUCTURE</div>
+        <h2>数据包如何工作</h2>
+      </div>
+      <div class="architecture">
+        <h3>GameWIKIS 通用应用框架</h3>
+        <div class="arch-row">
+          <div class="arch-icon"><svg class="icon"><use href="#i-logo"/></svg></div>
+          <div><strong>应用本体</strong><small>悬浮窗、搜索、页面展示、数据包管理</small></div>
+          <span class="arch-tag">ANDROID</span>
+        </div>
+        <div class="arch-arrow">↓ 下载并加载对应游戏的数据包 ↓</div>
+        <div class="arch-packs">
+          <div class="arch-pack"><b>ZIP</b><strong>内容资源</strong><small>游戏资料</small></div>
+          <div class="arch-pack"><b>JSON</b><strong>版本清单</strong><small>schemaVersion</small></div>
+          <div class="arch-pack"><b>SHA</b><strong>完整性校验</strong><small>大小与 SHA-256</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= DOCS ================= -->
+<section class="site-section" id="docs">
+  <div class="page-hero">
+    <div class="container">
+      <div class="eyebrow">DOCUMENTATION</div>
+      <h1>文档中心</h1>
+      <p>这里整理 GameWIKIS 的安装、基础操作、工具模块、数据包和常见问题。点击左侧目录即可跳转到对应章节。</p>
+    </div>
+  </div>
+
+  <div class="container docs-shell">
+    <aside class="docs-sidebar">
+      <div class="sidebar-title">文档目录</div>
+
+      <div class="sidebar-group">
+        <strong>入门指南</strong>
+        <a class="sidebar-link active" href="#doc-start">项目简介</a>
+        <a class="sidebar-link" href="#doc-install">安装与首次启动</a>
+        <a class="sidebar-link" href="#doc-permission">权限说明</a>
+      </div>
+
+      <div class="sidebar-group">
+        <strong>基础操作</strong>
+        <a class="sidebar-link" href="#doc-floating">悬浮窗操作</a>
+        <a class="sidebar-link" href="#doc-search">分类与搜索</a>
+      </div>
+
+      <div class="sidebar-group">
+        <strong>工具手册</strong>
+        <a class="sidebar-link" href="#doc-tools">工具模块说明</a>
+        <a class="sidebar-link" href="#doc-exploration">探索与任务记录</a>
+      </div>
+
+      <div class="sidebar-group">
+        <strong>数据与维护</strong>
+        <a class="sidebar-link" href="#doc-packs">数据包下载与更新</a>
+        <a class="sidebar-link" href="#doc-source">资料来源说明</a>
+      </div>
+
+      <div class="sidebar-group">
+        <strong>问题排查</strong>
+        <a class="sidebar-link" href="#doc-faq">常见问题</a>
+      </div>
+    </aside>
+
+    <div class="docs-content">
+
+      <article class="doc-article" id="doc-start">
+        <div class="doc-top"><span class="doc-kicker">GETTING STARTED</span><span class="tag">入门指南</span></div>
+        <h2>欢迎使用 GameWIKIS</h2>
+        <p>GameWIKIS 是一款开源 Android 游戏速查工具箱。它通过悬浮窗提供统一查询入口，应用本体负责通用功能，游戏资料由独立数据包提供。</p>
+        <h3>使用前需要了解</h3>
+        <ul>
+          <li>GameWIKIS 面向 Android 设备，项目最低 Android SDK 版本为 26。</li>
+          <li>默认使用手动模式，通过悬浮球打开查询面板。</li>
+          <li>不同游戏的资料由对应数据包承载。</li>
+          <li>攻略原文、图片和视频通过来源链接跳转，不直接搬运第三方内容。</li>
+        </ul>
+      </article>
+
+      <article class="doc-article" id="doc-install">
+        <div class="doc-top"><span class="doc-kicker">INSTALLATION</span><span class="tag">安装</span></div>
+        <h2>安装与首次启动</h2>
+        <p>请从项目正式发布渠道获取应用安装包。安装前请确认设备满足应用的 Android 版本要求。</p>
+        <h3>首次启动建议步骤</h3>
+        <ol>
+          <li>安装并打开 GameWIKIS。</li>
+          <li>根据应用提示了解悬浮窗功能。</li>
+          <li>前往 Android 系统设置，按提示授予悬浮窗权限。</li>
+          <li>返回应用，尝试打开悬浮球和查询面板。</li>
+          <li>根据需要导入或下载对应游戏的数据包。</li>
+        </ol>
+        <div class="note">可从 <a href="https://gitee.com/miguan443/gamewikis/releases/download/v0.5.5-beta/GameWIKIS-0.5.5-beta.apk" target="_blank" rel="noopener">Gitee 下载 APK</a> 或 <a href="https://github.com/biirekha857-star/gamewikis/releases/tag/v0.5.5-beta" target="_blank" rel="noopener">GitHub Releases</a> 获取安装包（v0.5.5-beta，约 17 MB）。</div>
+      </article>
+
+      <article class="doc-article" id="doc-permission">
+        <div class="doc-top"><span class="doc-kicker">PERMISSIONS</span><span class="tag">权限说明</span></div>
+        <h2>权限说明</h2>
+        <h3>悬浮窗权限</h3>
+        <p>用于在其他应用上方显示悬浮球和查询面板。默认手动模式需要此权限。</p>
+        <h3>无障碍权限</h3>
+        <p>仅在用户主动启用自动识别功能时才需要申请。自动识别目前仍属于开发中的功能，不应将其视为已经完整可用的能力。</p>
+        <h3>工具边界</h3>
+        <ul>
+          <li>不读取游戏进程内存。</li>
+          <li>不模拟点击游戏界面。</li>
+          <li>不修改游戏数据。</li>
+          <li>不提供游戏自动化脚本。</li>
+        </ul>
+      </article>
+
+      <article class="doc-article" id="doc-floating">
+        <div class="doc-top"><span class="doc-kicker">FLOATING WINDOW</span><span class="tag">基础操作</span></div>
+        <h2>悬浮窗操作</h2>
+        <p>悬浮球是 GameWIKIS 的主要访问入口。获得悬浮窗权限后，可以通过悬浮球打开查询面板。</p>
+        <h3>悬浮球操作</h3>
+        <ul>
+          <li>拖动悬浮球，可以调整它在屏幕上的位置。</li>
+          <li>可以将悬浮球移动到屏幕边缘。</li>
+          <li>可以使用应用提供的隐藏操作减少遮挡。</li>
+          <li>应用支持记忆悬浮球位置。</li>
+        </ul>
+        <p>不同 Android 厂商对悬浮窗和后台运行的管理方式可能不同。如果悬浮球无法显示，请检查系统权限和后台管理设置。</p>
+      </article>
+
+      <article class="doc-article" id="doc-search">
+        <div class="doc-top"><span class="doc-kicker">SEARCH</span><span class="tag">基础操作</span></div>
+        <h2>分类与搜索</h2>
+        <p>数据包可以提供分类列表、资料详情和搜索内容。用户可以先进入对应分类，再通过搜索缩小查找范围。</p>
+        <h3>建议使用方式</h3>
+        <ol>
+          <li>先选择当前游戏对应的数据包。</li>
+          <li>打开所需资料分类。</li>
+          <li>通过搜索查找角色、地点或关键词。</li>
+          <li>进入详情页面查看对应资料。</li>
+        </ol>
+      </article>
+
+      <article class="doc-article" id="doc-tools">
+        <div class="doc-top"><span class="doc-kicker">TOOL MANUAL</span><span class="tag">工具手册</span></div>
+        <h2>工具模块说明</h2>
+        <p>GameWIKIS 的工具模块由游戏数据包提供，具体可用内容取决于对应数据包版本。</p>
+        <h3>已规划的模块类型</h3>
+        <ul>
+          <li><b>面板计算：</b>用于角色相关数值计算。</li>
+          <li><b>配速行动轴：</b>用于查看行动顺序和配速参考。</li>
+          <li><b>我的角色：</b>整理个人角色资料。</li>
+          <li><b>遗器库、光锥库：</b>整理装备相关资料。</li>
+          <li><b>我见奇旅：</b>游戏内容索引模块。</li>
+          <li><b>攻略视频、角色顶分：</b>攻略内容和相关数据入口。</li>
+        </ul>
+        <div class="note">以上是项目资料中列出的模块范围。具体上线状态应以实际应用和数据包为准。</div>
+      </article>
+
+      <article class="doc-article" id="doc-exploration">
+        <div class="doc-top"><span class="doc-kicker">EXPLORATION</span><span class="tag">工具手册</span></div>
+        <h2>探索与任务记录</h2>
+        <p>部分游戏数据包可以提供宝箱、隐藏任务等位置资料，并支持用户勾选已经找到的内容。</p>
+        <h3>使用思路</h3>
+        <ol>
+          <li>进入对应游戏的数据包。</li>
+          <li>打开探索或任务相关分类。</li>
+          <li>查找地图位置或任务信息。</li>
+          <li>完成后勾选已找到状态。</li>
+        </ol>
+        <p>具体地图内容和记录能力由相应数据包提供。</p>
+      </article>
+
+      <article class="doc-article" id="doc-packs">
+        <div class="doc-top"><span class="doc-kicker">DATA PACKS</span><span class="tag">数据维护</span></div>
+        <h2>数据包下载与更新</h2>
+        <p>GameWIKIS 使用独立 ZIP 数据包。数据包包含对应游戏的内容和资源，可以按需下载并独立更新。</p>
+        <h3>数据包结构设计</h3>
+        <ul>
+          <li><b>manifest：</b>包含数据包清单和 schemaVersion 等信息。</li>
+          <li><b>资源文件：</b>存放游戏资料及相关资源。</li>
+          <li><b>完整性校验：</b>可以校验资源大小和 SHA-256。</li>
+          <li><b>更新清单：</b>通过线上 packs.json 和 update.json 提供版本信息。</li>
+          <li><b>镜像机制：</b>主源不可用时可以切换镜像源。</li>
+        </ul>
+        <p>在线清单与资源包可在 <a href="https://gitee.com/miguan443/gamewikis/releases/v0.5.5-beta" target="_blank" rel="noopener">Gitee Releases</a> 获取；客户端主源失败时会自动切换 GitHub 镜像。</p>
+      </article>
+
+      <article class="doc-article" id="doc-source">
+        <div class="doc-top"><span class="doc-kicker">CONTENT SOURCES</span><span class="tag">内容说明</span></div>
+        <h2>资料来源与版权说明</h2>
+        <p>GameWIKIS 以资料索引和工具整合为主要定位。对于外部攻略文章、图片和视频，原则上通过链接跳转到原始来源。</p>
+        <ul>
+          <li>尽可能标注资料来源。</li>
+          <li>不将第三方攻略原文直接搬运到项目中。</li>
+          <li>尊重原作者和内容平台的版权规则。</li>
+          <li>如发现来源信息错误或内容需要调整，可通过项目反馈渠道联系维护者。</li>
+        </ul>
+      </article>
+
+      <article class="doc-article" id="doc-faq">
+        <div class="doc-top"><span class="doc-kicker">FAQ</span><span class="tag">问题排查</span></div>
+        <h2>常见问题</h2>
+        <h3>悬浮球没有显示怎么办？</h3>
+        <p>请检查 Android 系统中的悬浮窗权限，并确认应用没有被系统后台管理限制。</p>
+        <div class="doc-divider"></div>
+        <h3>是否必须开启无障碍权限？</h3>
+        <p>默认手动模式不需要。只有用户主动启用相关自动识别功能时才会涉及无障碍权限。</p>
+        <div class="doc-divider"></div>
+        <h3>是否支持所有游戏？</h3>
+        <p>不是。每款游戏需要对应的数据包。目前以崩坏：星穹铁道作为首款示例，更多数据包需要逐步扩充。</p>
+        <div class="doc-divider"></div>
+        <h3>为什么某些工具没有内容？</h3>
+        <p>可能是当前数据包尚未提供该模块，或对应内容仍在开发和维护中。</p>
+        <div class="doc-divider"></div>
+        <h3>GameWIKIS 会操作游戏吗？</h3>
+        <p>不会。项目定位是资料速查工具，不读取游戏内存、不模拟点击、不修改游戏数据。</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEVELOPER ================= -->
+<section class="site-section" id="developer">
+  <div class="page-hero">
+    <div class="container">
+      <div class="eyebrow">DEVELOPER CENTER</div>
+      <h1>开发者中心</h1>
+      <p>了解 GameWIKIS 的技术选型、项目结构、数据包设计和参与方式。</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <h2>技术概览</h2>
+        <p>以 Android 原生技术构建通用工具框架。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-box">K</div>
+          <h3>Kotlin</h3>
+          <p>Android 应用主要开发语言。</p>
+        </article>
+        <article class="card">
+          <div class="icon-box">J</div>
+          <h3>Jetpack Compose</h3>
+          <p>用于构建应用界面。</p>
+        </article>
+        <article class="card">
+          <div class="icon-box">ZIP</div>
+          <h3>独立数据包</h3>
+          <p>每款游戏使用独立 ZIP 数据包承载内容。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-heading">
+        <h2>项目技术信息</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>应用基础</h3>
+          <ul class="dev-list">
+            <li>开发语言：Kotlin</li>
+            <li>界面框架：Jetpack Compose</li>
+            <li>最低 Android SDK：26</li>
+            <li>应用空壳体积：约 16 MB</li>
+            <li>悬浮窗：已进行真机验证</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>数据更新机制</h3>
+          <ul class="dev-list">
+            <li>游戏内容：独立 ZIP 数据包</li>
+            <li>版本信息：manifest / schemaVersion</li>
+            <li>资源校验：文件大小与 SHA-256</li>
+            <li>线上清单：packs.json / update.json</li>
+            <li>下载来源：支持主源与镜像切换</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <h2>数据包设计示意</h2>
+        <p>以下为结构概念示例，不代表实际仓库目录的完整定义。</p>
+      </div>
+      <pre class="code-sample">GameWIKIS/
+├── Android-App/
+│   └── 通用应用框架
+│
+├── packs/
+│   └── game-example.zip
+│       ├── manifest.json
+│       ├── data/
+│       └── resources/
+│
+└── update/
+    ├── packs.json
+    └── update.json</pre>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-heading">
+        <h2>参与项目</h2>
+        <p>欢迎通过项目仓库了解源码、提交问题和参与贡献。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="icon-box"><svg class="icon"><use href="#i-github"/></svg></div>
+          <h3>GitHub</h3>
+          <p>查看源码、提交 Issue 或参与开发。</p>
+          <p style="margin-top:14px"><a class="btn btn-outline" href="https://github.com/biirekha857-star/gamewikis" target="_blank" rel="noopener">前往 GitHub →</a></p>
+        </article>
+        <article class="card">
+          <div class="icon-box"><svg class="icon"><use href="#i-logo"/></svg></div>
+          <h3>Gitee</h3>
+          <p>项目代码镜像与国内访问入口。</p>
+          <p style="margin-top:14px"><a class="btn btn-outline" href="https://gitee.com/miguan443/gamewikis" target="_blank" rel="noopener">前往 Gitee →</a></p>
+        </article>
+      </div>
+      <div class="note" style="margin-top:20px">
+        GitHub 与 Gitee 仓库内容一致（互为镜像）；资源包与安装包在两个平台的 Releases 页均可获取。
+        <a href="https://github.com/biirekha857-star/gamewikis/releases/tag/v0.5.5-beta" target="_blank" rel="noopener">GitHub Releases</a> ·
+        <a href="https://gitee.com/miguan443/gamewikis/releases/v0.5.5-beta" target="_blank" rel="noopener">Gitee Releases</a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="site-section" id="about">
+  <div class="page-hero">
+    <div class="container">
+      <div class="eyebrow">ABOUT GAMEWIKIS</div>
+      <h1>关于 GameWIKIS</h1>
+      <p>一个希望让游戏资料查询更加方便的开源 Android 工具项目。</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container intro-grid">
+      <div>
+        <div class="eyebrow">OUR PURPOSE</div>
+        <h2>让资料回归资料，让游戏继续游戏。</h2>
+      </div>
+      <div>
+        <p>GameWIKIS 希望减少玩家在游戏和资料页面之间来回切换的负担。通过统一的悬浮窗入口和模块化数据包，让不同游戏的常用资料更容易被找到。</p>
+        <p>项目坚持工具定位：提供查询、整理和跳转，不替玩家执行游戏操作。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-heading">
+        <h2>项目原则</h2>
+      </div>
+      <div class="values">
+        <article class="value-card">
+          <div class="icon-box"><svg class="icon"><use href="#i-diamond"/></svg></div>
+          <b>开源与透明</b>
+          <p>通过公开项目资料，让用户了解工具的定位和实现方式。</p>
+        </article>
+        <article class="value-card">
+          <div class="icon-box"><svg class="icon"><use href="#i-search"/></svg></div>
+          <b>专注资料查询</b>
+          <p>帮助玩家更方便地找到游戏资料，而不是代替玩家操作游戏。</p>
+        </article>
+        <article class="value-card">
+          <div class="icon-box"><svg class="icon"><use href="#i-layers"/></svg></div>
+          <b>模块化扩展</b>
+          <p>使用独立数据包组织不同游戏内容，便于按需维护和更新。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <h2>项目当前状态</h2>
+        <p>以现阶段项目资料为准，后续可随版本更新调整。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag">已有基础</span>
+          <h3 style="margin-top:12px">应用与框架</h3>
+          <ul class="dev-list">
+            <li>Android 原生应用框架</li>
+            <li>悬浮窗真机验证</li>
+            <li>独立数据包设计</li>
+            <li>更新清单与资源校验方案</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">持续开发</span>
+          <h3 style="margin-top:12px">后续完善</h3>
+          <ul class="dev-list">
+            <li>自动识别功能仍为开发占位</li>
+            <li>更多游戏数据包持续扩充</li>
+            <li>工具模块按版本逐步完善</li>
+            <li>完善文档与社区贡献流程</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="#home" data-page="home">
+          <span class="brand-mark"><svg class="icon"><use href="#i-logo"/></svg></span>
+          <span class="brand-name">GameWIKIS</span>
+        </a>
+        <p>开源 Android 游戏速查工具箱，让游戏资料和实用工具更容易访问。</p>
+        <span class="eyebrow">OPEN SOURCE PROJECT</span>
+      </div>
+      <div class="footer-col">
+        <strong>项目</strong>
+        <a href="#home" data-page="home">首页</a>
+        <a href="#product" data-page="product">产品介绍</a>
+        <a href="#games" data-page="games">游戏数据</a>
+      </div>
+      <div class="footer-col">
+        <strong>帮助</strong>
+        <a href="#docs" data-page="docs">文档中心</a>
+        <a href="#docs" data-page="docs" data-doc="doc-install">安装指南</a>
+        <a href="#docs" data-page="docs" data-doc="doc-faq">常见问题</a>
+      </div>
+      <div class="footer-col">
+        <strong>了解更多</strong>
+        <a href="#developer" data-page="developer">开发者中心</a>
+        <a href="#about" data-page="about">关于项目</a>
+        <a href="https://github.com/biirekha857-star/gamewikis" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://gitee.com/miguan443/gamewikis" target="_blank" rel="noopener">Gitee</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> GameWIKIS</span>
+      <span>Independent open source project.</span>
+      <a href="#home" data-page="home">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const sections = [...document.querySelectorAll(".site-section")];
+  const nav = document.getElementById("nav");
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = [...document.querySelectorAll("[data-page]")];
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function showPage(page, updateHash = true) {
+    const target = document.getElementById(page);
+    if (!target) page = "home";
+
+    sections.forEach(section => {
+      section.classList.toggle("active", section.id === page);
+    });
+
+    document.querySelectorAll("#nav a").forEach(link => {
+      link.classList.toggle("active", link.dataset.page === page);
+    });
+
+    nav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+
+    if (updateHash) {
+      history.replaceState(null, "", "#" + page);
+    }
+
+    window.scrollTo({top:0,behavior:"auto"});
+
+    if (page === "docs") {
+      const docTarget = document.querySelector(
+        location.hash.startsWith("#doc-") ? location.hash : ""
+      );
+      if (docTarget) {
+        setTimeout(() => docTarget.scrollIntoView({behavior:"smooth"}), 50);
+      }
+    }
+
+    revealElements();
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener("click", event => {
+      const page = link.dataset.page;
+      if (!page) return;
+
+      event.preventDefault();
+      const doc = link.dataset.doc;
+
+      showPage(page);
+
+      if (doc) {
+        setTimeout(() => {
+          document.getElementById(doc)?.scrollIntoView({behavior:"smooth"});
+        }, 80);
+      }
+    });
+  });
+
+  menuBtn.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+
+  document.querySelectorAll(".sidebar-link").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      const id = link.getAttribute("href").slice(1);
+      document.getElementById(id)?.scrollIntoView({behavior:"smooth"});
+
+      document.querySelectorAll(".sidebar-link").forEach(item => {
+        item.classList.toggle("active", item === link);
+      });
+    });
+  });
+
+  function revealElements() {
+    const active = document.querySelector(".site-section.active");
+    if (!active) return;
+
+    const elements = active.querySelectorAll(".reveal");
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!("IntersectionObserver" in window) || reduced) {
+      elements.forEach(el => el.classList.add("visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.1});
+
+    elements.forEach(el => {
+      if (!el.classList.contains("visible")) observer.observe(el);
+    });
+  }
+
+  function loadFromHash() {
+    const hash = location.hash.slice(1);
+    const page = document.getElementById(hash)
+      ? hash
+      : hash.startsWith("doc-") ? "docs" : "home";
+
+    showPage(page, false);
+
+    if (hash.startsWith("doc-")) {
+      setTimeout(() => {
+        document.getElementById(hash)?.scrollIntoView();
+      }, 100);
+    }
+  }
+
+  window.addEventListener("hashchange", loadFromHash);
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 700) {
+      nav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  loadFromHash();
+})();
+</script>
+
+</body>
+</html>

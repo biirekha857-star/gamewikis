@@ -132,4 +132,29 @@ object GachaArchive {
             uid = uid,
         )
     }
+
+    /** 抽卡规划用：列出本机所有已归档账号（游戏 + UID + 记录）。 */
+    data class ArchiveAccount(
+        val game: GachaGame,
+        val uid: String,
+        val records: List<GachaRecord>
+    )
+
+    @Synchronized
+    fun loadAll(ctx: Context): List<ArchiveAccount> {
+        val file = File(ctx.applicationContext.filesDir, FILE_NAME)
+        if (!file.exists()) return emptyList()
+        val root = runCatching { JSONObject(file.readText()) }.getOrNull() ?: return emptyList()
+        val accounts = root.optJSONObject("accounts") ?: return emptyList()
+        val out = ArrayList<ArchiveAccount>()
+        val keys = accounts.keys()
+        while (keys.hasNext()) {
+            val k = keys.next()
+            val acc = accounts.optJSONObject(k) ?: continue
+            val game = GachaGame.entries.firstOrNull { it.name == acc.optString("game") } ?: continue
+            val recs = parseRecords(game, acc.optJSONArray("records")).sortedByDescending { it.time }
+            if (recs.isNotEmpty()) out += ArchiveAccount(game, acc.optString("uid"), recs)
+        }
+        return out.sortedByDescending { it.records.firstOrNull()?.time ?: "" }
+    }
 }

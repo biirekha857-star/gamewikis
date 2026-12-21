@@ -43,7 +43,7 @@ pipeline/build_hsr_wiki.py 生成 packs_src/hsr/hsr_wiki.db
 1. 更新数据时改 `packs_src/<gameId>/` 下的数据文件（或运行 `pipeline/build_hsr_wiki.py` 重建星铁数据包），并改 `site/update.md` 的版本号与更新说明
 2. `python scripts/deploy_release.py`（可加 `--skip-build` / `--skip-github` / `--skip-gitee` / `--skip-worker`）
    - 构建 `app-debug.apk` 与全部资源包 zip
-   - 在 GitHub Release 与 Gitee Release 的同一个版本标签（如 `v0.4.0-beta`）下同时上传 APK 和资源包
+   - 在 GitHub Release 与 Gitee Release 的同一个版本标签（如 `v0.5.5-beta`）下同时上传 APK 和资源包
    - 同时创建/更新 `pack-<gameId>-<version>` 独立资源包 Release（供应用内在线更新）
    - 自动更新 `site/update.md`（`apkUrl` → Gitee 主源，`apkUrlGithub` → GitHub 镜像）并生成 `update.json`、`packs.json`，最后部署 Worker
 3. 只更新资源包（不发新 APK）：`python scripts/deploy_pack.py --game hsr`（等价于 `deploy_release.py --packs-only --game hsr`）

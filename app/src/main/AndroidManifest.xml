@@ -48,20 +48,6 @@
                 android:value="Floating quick-reference overlay shown above games" />
         </service>
 
-        <!-- 可选：自动识别当前游戏（默认关闭，仅在用户于设置中授权无障碍后生效；不读取窗口内容） -->
-        <service
-            android:name=".detect.GameDetectService"
-            android:exported="false"
-            android:label="@string/auto_detect_service_label"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_service_config" />
-        </service>
-
         <!-- 抽卡链接 ADB 抓取（Shizuku/Stellar/Root 读取 logcat） -->
         <service
             android:name=".gacha.GachaCaptureService"
