@@ -23,7 +23,7 @@ OUTPUT = ROOT / "worker" / "index.js"
 PLACEHOLDER = "/*__FILES__*/ {}"
 
 # 只有这些后缀会进 Worker，避免把编辑器临时文件带上线
-ALLOWED = {".md", ".json", ".txt", ".html"}
+ALLOWED = {".md", ".json", ".txt", ".html", ".svg"}
 
 REQUIRED = ("update.md", "update.json", "announcement_zh.md")
 

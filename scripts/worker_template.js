@@ -14,6 +14,7 @@ const TYPES = {
   txt: "text/plain; charset=utf-8",
   png: "image/png",
   ico: "image/x-icon",
+  svg: "image/svg+xml",
 };
 
 const COMMON_HEADERS = {
@@ -89,6 +90,14 @@ export default {
     const key = path.replace(/^\/+/, "");
 
     if (key === "" || key === "index.html") {
+      const home = FILES["index.html"];
+      return new Response(home !== undefined ? home : indexPage(Object.keys(FILES).sort()), {
+        headers: { ...COMMON_HEADERS, "Content-Type": TYPES.html },
+      });
+    }
+
+    // 原有的静态文件列表保留在 /files，避免影响老书签
+    if (key === "files") {
       return new Response(indexPage(Object.keys(FILES).sort()), {
         headers: { ...COMMON_HEADERS, "Content-Type": TYPES.html },
       });
