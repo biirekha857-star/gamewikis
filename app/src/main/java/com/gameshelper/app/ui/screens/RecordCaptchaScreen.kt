@@ -133,7 +133,7 @@ private fun captchaHtml(gt: String, challenge: String, newCaptcha: Boolean): Str
 </head>
 <body>
 <div id="wrap"><div id="captcha"></div><div id="hint">请拖动滑块完成验证</div></div>
-<script src="https://static.geetest.com/static/js/gt.0.4.9.js"></script>
+<script src="https://static.geetest.com/static/js/gt.0.5.0.js"></script>
 <script>
 function start(){
   if(!window.initGeetest){
@@ -145,6 +145,8 @@ function start(){
     gt:$gtJs,
     challenge:$chJs,
     offline:false,
+    https:true,
+    lang:'zh-cn',
     new_captcha:$newJs,
     product:'float',
     width:'100%'
@@ -163,7 +165,7 @@ function start(){
       }
       window.GameCaptcha.onVerify(JSON.stringify(out));
     });
-    if(captcha.onError) captcha.onError(function(){ window.GameCaptcha.onError('验证失败，请重试'); });
+    if(captcha.onError) captcha.onError(function(err){ window.GameCaptcha.onError('验证失败，请重试' + (err && err.code !== undefined ? '（错误码 ' + err.code + '）' : '')); });
     if(captcha.onClose) captcha.onClose(function(){ window.GameCaptcha.onError('验证已关闭，请重新拖动'); });
   });
 }

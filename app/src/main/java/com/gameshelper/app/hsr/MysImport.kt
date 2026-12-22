@@ -76,6 +76,8 @@ object MysImporter {
     private const val DS_SALT_X4 = "xV8v4Qu54lUKrEYFZkJhB8cuOh9Asafs"
     private const val DS_SALT_EXCHANGE = "JwYDpKvLj6MrMqqYU6jTKF17KNO2PXoS"
     private const val DS_SALT = "idMMaGYmVgPzh3wxmWudUXKUPGidO7GM" // BBS DS2，角色查询用
+    // 战绩接口（avatar/info 与风控验证）使用网页端版本号与对应请求头，salt 仍为 DS_SALT_X4
+    private const val RECORD_WEB_VERSION = "2.112.0"
     private const val QR_FETCH_URL = "https://passport-api.mihoyo.com/account/ma-cn-passport/app/createQRLogin"
     private const val QR_QUERY_URL = "https://passport-api.mihoyo.com/account/ma-cn-passport/app/queryQRLoginStatus"
     private const val EXCHANGE_URL = "https://passport-api.mihoyo.com/account/ma-cn-session/app/exchange"
@@ -125,7 +127,9 @@ object MysImporter {
         headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
         if (body != null) {
             c.doOutput = true
-            c.setRequestProperty("Content-Type", "application/json")
+            if (headers.keys.none { it.equals("Content-Type", ignoreCase = true) }) {
+                c.setRequestProperty("Content-Type", "application/json")
+            }
             c.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
         }
         val code = c.responseCode
@@ -446,18 +450,8 @@ object MysImporter {
         val srv = region.ifBlank { "prod_gf_cn" }
         val query = "need_wiki=true&role_id=$roleUid&server=$srv"
         val url = "https://api-takumi-record.mihoyo.com/game_record/app/hkrpg/api/avatar/info?$query"
-        val headers = mutableMapOf(
-            "User-Agent" to "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 miHoYoBBS/2.118.1",
-            "Accept" to "application/json, text/plain, */*",
-            "Referer" to "https://www.miyoushe.com/",
-            "x-rpc-client_type" to "5",
-            "x-rpc-app_version" to "2.118.1",
-            "x-rpc-signgame" to "hkrpg",
-            "x-rpc-device_id" to devId,
-            "x-rpc-device_fp" to devFp,
-            "DS" to dsX4("", query),
-            "Cookie" to cookieHeader(cookies)
-        )
+        val headers = LinkedHashMap<String, String>()
+        headers.putAll(recordHeaders(query, "", cookies, devId, devFp))
         if (challengeToken.isNotBlank()) {
             // 验证通过后拿到的 challenge 令牌，重试原请求时带上（官方拼写 x-rpc-challenge；历史版本有 chellange 拼写，两个都带）
             headers["x-rpc-challenge"] = challengeToken
@@ -593,12 +587,13 @@ object MysImporter {
         val url = "https://api-takumi-record.mihoyo.com/game_record/app/card/wapi/createVerification?$query"
         val extra = HashMap<String, String>()
         extra["x-rpc-challenge_path"] = challengePath
-        if (traceId.isNotBlank()) extra["x-rpc-challenge_trace"] = traceId
+        extra["x-rpc-challenge_game"] = "hkrpg"
         val headers = recordHeaders(query, "", cookies, devId, devFp, extra)
         val resp = http("GET", url, headers)
         val root = runCatching { JSONObject(resp.text) }.getOrNull()
             ?: error("验证接口返回异常")
         val code = root.optInt("retcode", -1)
+        android.util.Log.d("MysImport", "createVerification retcode=$code msg=${root.optString("message")}")
         if (code != 0) error(root.optString("message").ifBlank { "创建验证失败（$code）" })
         val d = root.optJSONObject("data") ?: error("验证响应缺少 data")
         val gt = d.optString("gt")
@@ -620,19 +615,24 @@ object MysImporter {
         val extra = HashMap<String, String>()
         extra["Content-Type"] = "application/json; charset=UTF-8"
         extra["x-rpc-challenge_path"] = challengePath
-        if (traceId.isNotBlank()) extra["x-rpc-challenge_trace"] = traceId
+        extra["x-rpc-challenge_game"] = "hkrpg"
         val headers = recordHeaders("", geetestJson, cookies, devId, devFp, extra)
         val resp = http("POST", url, headers, geetestJson)
+        android.util.Log.d("MysImport", "verifyVerification http=${resp.code} body=${resp.text.take(300)}")
         val root = runCatching { JSONObject(resp.text) }.getOrNull()
-            ?: error("验证接口返回异常")
+            ?: error("验证接口返回异常（HTTP ${resp.code}）")
         val code = root.optInt("retcode", -1)
-        if (code != 0) error(root.optString("message").ifBlank { "人机验证未通过（$code）" })
+        val msg = root.optString("message")
+        if (code != 0) error(msg.ifBlank { "人机验证未通过（错误码 $code）" } + "（错误码 $code）")
         val token = root.optJSONObject("data")?.optString("challenge").orEmpty()
         if (token.isBlank()) error("验证响应缺少 challenge")
         token
     }
 
-    /** 战绩接口统一请求头（与 avatar/info 原始请求保持同一上下文）。 */
+    /**
+     * 战绩接口统一请求头：使用网页端（webstatic）客户端标识，与米游社网页版风控验证上下文一致。
+     * avatar/info、createVerification、verifyVerification 与验证后重试都共用这套头，避免因上下文不一致导致验证失败（-1）。
+     */
     private fun recordHeaders(
         query: String,
         body: String,
@@ -641,16 +641,24 @@ object MysImporter {
         devFp: String,
         extra: Map<String, String> = emptyMap()
     ): Map<String, String> {
+        val sortedQuery = query.split('&').filter { it.isNotBlank() }
+            .sortedBy { it.substringBefore('=') }.joinToString("&")
         val h = LinkedHashMap<String, String>()
-        h["User-Agent"] = "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 miHoYoBBS/2.118.1"
+        h["User-Agent"] = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 miHoYoBBS/$RECORD_WEB_VERSION"
         h["Accept"] = "application/json, text/plain, */*"
-        h["Referer"] = "https://www.miyoushe.com/"
+        h["Accept-Language"] = "zh-CN,zh;q=0.9"
+        h["Origin"] = "https://webstatic.mihoyo.com"
+        h["Referer"] = "https://webstatic.mihoyo.com/"
+        h["X-Requested-With"] = "com.mihoyo.hyperion"
         h["x-rpc-client_type"] = "5"
-        h["x-rpc-app_version"] = "2.118.1"
-        h["x-rpc-signgame"] = "hkrpg"
+        h["x-rpc-app_version"] = RECORD_WEB_VERSION
+        h["x-rpc-sys_version"] = "17.0.2"
+        h["x-rpc-tool_verison"] = "v6.6.1-gr-cn"
+        h["x-rpc-page"] = "v6.6.1-gr-cn_#/ys"
+        h["x-rpc-device_name"] = "iPhone12,5"
         h["x-rpc-device_id"] = devId
         h["x-rpc-device_fp"] = devFp
-        h["DS"] = dsX4(body, query)
+        h["DS"] = dsX4(body, sortedQuery)
         h["Cookie"] = cookieHeader(cookies)
         h.putAll(extra)
         return h
