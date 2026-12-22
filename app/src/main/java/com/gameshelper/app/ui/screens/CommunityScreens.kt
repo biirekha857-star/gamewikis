@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -44,12 +45,18 @@ import com.gameshelper.app.hsr.HsrData
 import com.gameshelper.app.hsr.RosterStore
 import com.gameshelper.app.hsr.ScoreVideo
 import com.gameshelper.app.hsr.TeamStore
+import com.gameshelper.app.ui.components.EmptyStateCard
 import com.gameshelper.app.ui.components.FilterTab
+import com.gameshelper.app.ui.components.PageHeading
+import com.gameshelper.app.ui.components.SearchField
+import com.gameshelper.app.ui.components.rememberPagePadding
 import com.gameshelper.app.ui.components.ScreenTopBar
 import com.gameshelper.app.ui.components.WikiIcon
 import com.gameshelper.app.ui.theme.Accent
 import com.gameshelper.app.ui.theme.AccentSoft
 import com.gameshelper.app.ui.theme.AppBorder
+import com.gameshelper.app.ui.theme.AppBg
+import com.gameshelper.app.ui.theme.AppSurface
 import com.gameshelper.app.ui.theme.AppSurfaceHi
 import com.gameshelper.app.ui.theme.Dim
 import com.gameshelper.app.ui.theme.Danger
@@ -63,7 +70,8 @@ import com.gameshelper.app.ui.theme.TextSecondary
 fun ScoreVideosScreen(
     rosterStore: RosterStore,
     teamStore: TeamStore,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onPlay: ((ScoreVideo) -> Unit)? = null
 ) {
     HsrReady2 {
         val ctx = LocalContext.current
@@ -92,15 +100,14 @@ fun ScoreVideosScreen(
             }
         }
 
-        Column(Modifier.fillMaxSize()) {
+        val pad = rememberPagePadding()
+        Column(Modifier.fillMaxSize().background(AppBg)) {
             ScreenTopBar("攻略视频", onBack = onBack)
-            Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
-                OutlinedTextField(
-                    value = query, onValueChange = { query = it }, singleLine = true,
-                    placeholder = { Text("搜索标题 / UP主 / 关卡", fontSize = 12.sp) },
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Spacer(Modifier.height(4.dp))
+            Column(Modifier.fillMaxWidth().padding(horizontal = pad)) {
+                PageHeading("GUIDES", "攻略视频", "按类型、模式与期数筛选，点击跳转 B 站。")
+                Spacer(Modifier.height(12.dp))
+                SearchField(query, { query = it }, "搜索标题 / UP主 / 关卡")
+                Spacer(Modifier.height(8.dp))
                 FilterRow(listOf("" to "全部类型") + kinds.map { it to it }, kind) { kind = it }
                 FilterRow(listOf("" to "全部模式") + modes.map { it to it }, mode) { mode = it }
                 FilterRow(listOf("" to "全部期数") + periods.map { it to "$it 期" }, period) { period = it }
@@ -118,22 +125,24 @@ fun ScoreVideosScreen(
                         }
                     }
                 }
-                Spacer(Modifier.height(4.dp))
-                Text("共 ${filtered.size} 条 · 点视频卡片在浏览器打开（需联网）", color = Dim, fontSize = 10.sp)
+                Spacer(Modifier.height(6.dp))
+                Text("共 ${filtered.size} 条 · 点击卡片在浏览器打开（需联网）", color = Dim, fontSize = 11.sp)
             }
             Spacer(Modifier.height(4.dp))
             if (filtered.isEmpty()) {
-                Column(Modifier.fillMaxSize().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                    Text("没有符合条件的视频", color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                    Spacer(Modifier.height(6.dp))
-                    Text("换个筛选条件或清空搜索词再试。", color = TextSecondary, fontSize = 12.sp)
+                Column(Modifier.fillMaxWidth().padding(horizontal = pad).padding(top = 12.dp)) {
+                    EmptyStateCard("没有符合条件的视频", "换个筛选条件或清空搜索词再试。")
                 }
             } else {
                 LazyColumn(
                     Modifier.weight(1f),
-                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 4.dp)
+                    contentPadding = PaddingValues(start = pad, end = pad, top = 4.dp, bottom = 24.dp)
                 ) {
-                    items(filtered, key = { it.bvid + "|" + it.title }) { v -> VideoCard(v) { openBilibili(ctx, v.bvid) } }
+                    items(filtered, key = { it.bvid + "|" + it.title }) { v ->
+                        VideoCard(v) {
+                            if (onPlay != null) onPlay(v) else openBilibili(ctx, v.bvid)
+                        }
+                    }
                 }
             }
         }
@@ -153,10 +162,11 @@ private fun openBilibili(ctx: android.content.Context, bvid: String) {
 @Composable
 private fun VideoCard(v: ScoreVideo, onClick: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().padding(vertical = 4.dp)
-            .clip(RoundedCornerShape(10.dp)).background(AppSurfaceHi)
+        Modifier.fillMaxWidth().padding(vertical = 5.dp)
+            .clip(RoundedCornerShape(15.dp)).background(AppSurface)
+            .border(1.dp, AppBorder, RoundedCornerShape(15.dp))
             .clickable { onClick() }
-            .padding(10.dp)
+            .padding(horizontal = 13.dp, vertical = 12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Badge(v.kind, Accent)
@@ -251,13 +261,16 @@ fun RecordsScreen(
         LaunchedEffect(mode, season, category) { targetIdx = 0 }
         val target = matched.getOrNull(targetIdx.coerceIn(0, (matched.size - 1).coerceAtLeast(0)))
 
-        Column(Modifier.fillMaxSize()) {
+        val pad = rememberPagePadding()
+        Column(Modifier.fillMaxSize().background(AppBg)) {
             ScreenTopBar("角色顶分", onBack = onBack, trailing = {
                 TextButton(onClick = {
                     Toast.makeText(ctx, "数据来自 The Herta 快照（离线）", Toast.LENGTH_SHORT).show()
                 }) { Text("数据来源", color = Accent, fontSize = 12.sp) }
             })
-            Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = pad)) {
+                PageHeading("TOP RECORDS", "角色顶分", "看看别人怎么配队，一键存成自己的编队。")
+                Spacer(Modifier.height(8.dp))
                 FilterRow(listOf("" to "全部模式") + modes.map { it to it }, mode) { mode = it }
                 FilterRow(listOf("" to "全部期数") + seasons.map { it to "${it}期" }, season) { season = it }
                 FilterRow(listOf("" to "全部定位") + categories.map { it to it }, category) { category = it }
@@ -275,16 +288,14 @@ fun RecordsScreen(
             }
             Spacer(Modifier.height(4.dp))
             if (target == null) {
-                Column(Modifier.fillMaxSize().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                    Text("没有符合条件的顶分样本", color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                    Spacer(Modifier.height(6.dp))
-                    Text("换个模式 / 期数 / 定位再试。", color = TextSecondary, fontSize = 12.sp)
+                Column(Modifier.fillMaxWidth().padding(horizontal = pad).padding(top = 12.dp)) {
+                    EmptyStateCard("没有符合条件的顶分样本", "换个模式 / 期数 / 定位再试。")
                 }
             } else {
-                TargetHeader(target)
+                TargetHeader(target, pad)
                 LazyColumn(
                     Modifier.weight(1f),
-                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 4.dp)
+                    contentPadding = PaddingValues(start = pad, end = pad, top = 4.dp, bottom = 24.dp)
                 ) {
                     items(target.records.size) { idx ->
                         val rec = target.records[idx]
@@ -310,8 +321,8 @@ fun RecordsScreen(
 }
 
 @Composable
-private fun TargetHeader(t: ArchiveTarget) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp)) {
+private fun TargetHeader(t: ArchiveTarget, pad: androidx.compose.ui.unit.Dp = 20.dp) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = pad, vertical = 6.dp)) {
         Text(
             "${t.mode} · ${t.season}期 · ${t.stage} · ${t.category}",
             color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, lineHeight = 19.sp
@@ -326,9 +337,10 @@ private fun TargetHeader(t: ArchiveTarget) {
 @Composable
 private fun ArchiveRecordCard(rec: ArchiveRecord, onSaveTeam: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().padding(vertical = 4.dp)
-            .clip(RoundedCornerShape(10.dp)).background(AppSurfaceHi)
-            .padding(10.dp)
+        Modifier.fillMaxWidth().padding(vertical = 5.dp)
+            .clip(RoundedCornerShape(15.dp)).background(AppSurface)
+            .border(1.dp, AppBorder, RoundedCornerShape(15.dp))
+            .padding(horizontal = 13.dp, vertical = 12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(rec.group, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))

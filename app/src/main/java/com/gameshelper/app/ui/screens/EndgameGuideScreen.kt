@@ -49,6 +49,7 @@ import com.gameshelper.app.ui.theme.TextPrimary
 import com.gameshelper.app.ui.theme.TextSecondary
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import com.gameshelper.app.ui.components.pagePadding
 
 @Composable
 fun EndgameGuideScreen(
@@ -76,7 +77,7 @@ fun EndgameGuideScreen(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(AppBg),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 32.dp)
+        contentPadding = PaddingValues(start = pagePadding(), end = pagePadding(), top = 4.dp, bottom = 32.dp)
     ) {
         item { ScreenTopBar("高难关卡", onBack = onBack) }
         item {

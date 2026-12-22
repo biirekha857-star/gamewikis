@@ -35,6 +35,10 @@ import androidx.compose.ui.unit.sp
 import com.gameshelper.app.pack.RemotePack
 import com.gameshelper.app.ui.PackCenterState
 import com.gameshelper.app.ui.PackDownloadState
+import com.gameshelper.app.ui.components.EmptyStateCard
+import com.gameshelper.app.ui.components.PageHeading
+import com.gameshelper.app.ui.components.SoftIcon
+import com.gameshelper.app.ui.components.rememberPagePadding
 import com.gameshelper.app.ui.theme.Accent
 import com.gameshelper.app.ui.theme.AccentSoft
 import com.gameshelper.app.ui.theme.AppBg
@@ -61,18 +65,17 @@ fun PackSetupScreen(
         if (uri != null) onImportUri(uri)
     }
     val catalog = state.catalog
+    val pad = rememberPagePadding()
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(AppBg),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 64.dp, bottom = 32.dp)
+        contentPadding = PaddingValues(start = pad, end = pad, top = 48.dp, bottom = 32.dp)
     ) {
         item {
-            Text("GameWIKIS", color = TextPrimary, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.height(6.dp))
-            Text("首次使用 · 安装资源包", color = Accent, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+            PageHeading("GAMEWIKIS", "首次使用", "先安装一个游戏数据包，之后就可以离线速查。")
             Spacer(Modifier.height(10.dp))
             Text(
-                "应用本体不内置游戏数据。启动时会检测手机里已安装的游戏，从 Gitee（国内镜像）/ GitHub 下载对应的资源包并自动导入。",
+                "应用本体不内置游戏数据。启动时会检测手机里已安装的游戏，从 Gitee（国内镜像）/ GitHub 下载对应的数据包并自动导入。",
                 color = TextSecondary,
                 fontSize = 13.sp,
                 lineHeight = 20.sp
@@ -94,23 +97,13 @@ fun PackSetupScreen(
                 }
             } else {
                 item {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(AppSurfaceHi)
-                            .padding(16.dp)
-                    ) {
-                        Text(state.catalogError, color = Danger, fontSize = 13.sp, lineHeight = 20.sp)
-                        Spacer(Modifier.height(12.dp))
-                        Button(
-                            onClick = onRetry,
-                            shape = RoundedCornerShape(10.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = Color.White)
-                        ) {
-                            Text("重试", fontSize = 14.sp, fontWeight = FontWeight.Medium)
-                        }
-                    }
+                    EmptyStateCard(
+                        title = "获取资源包列表失败",
+                        hint = state.catalogError,
+                        actionText = "重试",
+                        onAction = onRetry
+                    )
+                    Spacer(Modifier.height(8.dp))
                 }
             }
         } else {
@@ -122,9 +115,10 @@ fun PackSetupScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(AppSurfaceHi)
-                        .padding(horizontal = 14.dp, vertical = 12.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(AppSurface)
+                        .border(1.dp, AppBorder, RoundedCornerShape(16.dp))
+                        .padding(horizontal = 15.dp, vertical = 13.dp)
                 ) {
                     if (deviceNames.isNotEmpty()) {
                         Text(
@@ -217,9 +211,9 @@ private fun PackSetupCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .background(AppSurface)
-            .border(1.dp, AppBorder, RoundedCornerShape(12.dp))
+            .border(1.dp, AppBorder, RoundedCornerShape(16.dp))
             .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -295,7 +289,7 @@ private fun PackSetupCard(
                 val label = if (!error.isNullOrBlank()) "重试下载" else "下载资源包"
                 Button(
                     onClick = onDownload,
-                    shape = RoundedCornerShape(9.dp),
+                    shape = RoundedCornerShape(11.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = if (detected) Accent else AppSurfaceHi,
                         contentColor = if (detected) Color.White else TextPrimary

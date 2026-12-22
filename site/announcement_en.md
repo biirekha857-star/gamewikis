@@ -6,17 +6,19 @@
 
 ## Current Version
 
-**0.5.5-beta**
+**0.6.0-beta**
 
 ---
 
 ## Highlights
 
-- 0.5.5-beta: Editorial Minimal redesign with four bottom tabs (Home / Search / Tools / Settings) and smoother page transitions
-- Removed the accessibility service to reduce false positives from security software
-- Gacha analysis now includes in-app official web login; users complete verification on the official page themselves
-- MyHoYo import handles challenge verification in-app and retries automatically
-- New tools: upgrade planner, relic scoring with farming advice, build comparison, endgame stage lookup, gacha planner
+- 0.6.0-beta: unified UI on all remaining pages, full tool set in the floating overlay, step-by-step axis overlay bubble, and native in-app video playback
+- Fixed bottom-bar and secondary page transitions (fade for tabs, horizontal push / back for sub-pages)
+- Floating overlay now includes every tool, with in-app video playback and icons in overlay search results
+- Action axis adds a draggable "step bubble" to walk through each action with previous / next controls
+- New app icon; search results show real item icons
+- Fixed MyHoYo record captcha returning -1; signed release build (non-debuggable)
+- 0.5.5-beta: Editorial Minimal redesign, accessibility service removed, in-app official web login for gacha analysis, new tools
 - 0.4.0: shell edition; game data is delivered as downloadable packs from Gitee / GitHub
 
 ---

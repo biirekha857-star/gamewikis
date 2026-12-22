@@ -40,7 +40,9 @@ import com.gameshelper.app.ui.PackCenterState
 import com.gameshelper.app.ui.PackDownloadState
 import com.gameshelper.app.ui.components.AlertDialog
 import com.gameshelper.app.ui.components.Hairline
+import com.gameshelper.app.ui.components.PageHeading
 import com.gameshelper.app.ui.components.ScreenTopBar
+import com.gameshelper.app.ui.components.pagePadding
 import com.gameshelper.app.ui.components.SectionTitle
 import com.gameshelper.app.ui.theme.Accent
 import com.gameshelper.app.ui.theme.AccentSoft
@@ -84,10 +86,12 @@ fun PacksScreen(
         item { ScreenTopBar("数据包", onBack = onBack) }
 
         item {
-            SectionTitle(
-                "已安装 · ${packs.size} 个",
-                Modifier.padding(horizontal = 20.dp).padding(top = 10.dp, bottom = 4.dp)
-            )
+            Column(Modifier.pagePadding()) {
+                PageHeading("DATA PACKS", "数据包", "游戏数据独立更新，无需重装应用。")
+                Spacer(Modifier.height(6.dp))
+                SectionTitle("已安装 · ${packs.size} 个")
+                Spacer(Modifier.height(4.dp))
+            }
         }
         if (packs.isEmpty()) {
             item {
@@ -96,7 +100,7 @@ fun PacksScreen(
                     color = TextSecondary,
                     fontSize = 13.sp,
                     lineHeight = 19.sp,
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
+                    modifier = Modifier.pagePadding().padding(vertical = 10.dp)
                 )
             }
         }
@@ -111,7 +115,7 @@ fun PacksScreen(
         }
 
         item {
-            Column(Modifier.padding(horizontal = 20.dp)) {
+            Column(Modifier.pagePadding()) {
                 Spacer(Modifier.height(24.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     SectionTitle("在线资源包", Modifier.weight(1f))
@@ -182,7 +186,7 @@ fun PacksScreen(
         }
 
         item {
-            Column(Modifier.padding(horizontal = 20.dp)) {
+            Column(Modifier.pagePadding()) {
                 Spacer(Modifier.height(24.dp))
                 SectionTitle("导入 / 导出")
                 Spacer(Modifier.height(2.dp))
@@ -260,7 +264,7 @@ private fun PackRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable(onClick = onSelect)
-                .padding(horizontal = 20.dp, vertical = 12.dp),
+                .pagePadding().padding(vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f).padding(end = 10.dp)) {
@@ -304,7 +308,7 @@ private fun PackRow(
                     .padding(horizontal = 6.dp, vertical = 6.dp)
             )
         }
-        if (showDivider) Box(Modifier.padding(horizontal = 20.dp)) { Hairline() }
+        if (showDivider) Box(Modifier.pagePadding()) { Hairline() }
     }
 }
 
@@ -319,7 +323,7 @@ private fun PackRemoteRow(
     showDivider: Boolean
 ) {
     val active = download?.active == true
-    Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+    Column(Modifier.fillMaxWidth().pagePadding()) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically

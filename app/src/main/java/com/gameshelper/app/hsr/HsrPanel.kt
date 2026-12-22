@@ -343,31 +343,34 @@ object HsrPanel {
 
     /** 校验遗器主副词条（原版 af 1:1）：返回 null 表示合法，否则为错误文案 */
     fun validateRelic(rel: RosterRelic): String? {
-        val piece = HsrData.piece(rel.pieceId) ?: return "遗器（${rel.pieceId}）暂未收录"
+        val piece = HsrData.piece(rel.pieceId) ?: return "这件遗器暂未收录（${rel.pieceId}）"
         val maxLv = piece.rarity * 3
-        if (rel.level < 0 || rel.level > maxLv) return "等级 +${rel.level} 超过 ${piece.rarity} 星遗器的上限 +$maxLv"
-        val main = HsrData.mainAffixes[piece.mainGroup]?.get(rel.mainAffix) ?: return "主词条（${rel.mainAffix}）无法识别"
+        if (rel.level < 0 || rel.level > maxLv) return "强化等级 +${rel.level} 超过上限：${piece.rarity} 星遗器最高 +$maxLv"
+        val main = HsrData.mainAffixes[piece.mainGroup]?.get(rel.mainAffix) ?: return "没有选择有效的主词条"
         val subs = rel.subAffixes
-        if (subs.size > 4) return "副词条有 ${subs.size} 条，最多 4 条"
+        if (subs.size > 4) return "副词条最多 4 条，当前填了 ${subs.size} 条"
         val types = ArrayList<String>()
         for (s in subs) {
             val d = HsrData.subAffixes[piece.subGroup]?.get(s.affix)?.type ?: return "存在无法识别的副词条"
             types += d
         }
-        if (types.toSet().size != types.size) return "副词条重复"
-        if (types.contains(main.type)) return "副词条和主词条相同"
+        if (types.toSet().size != types.size) return "副词条属性重复了，每条属性只能出现一次"
+        if (types.contains(main.type)) return "副词条不能和主词条是同一项属性"
         val r = rel.level / 3
         for (s in subs) {
-            if (s.count < 1 || s.count > 1 + r) return "副词条次数不对（+${rel.level} 时单条 1~${1 + r} 次）"
-            if (s.step < 0 || s.step > 2 * s.count) return "副词条档位不对"
+            val nm = HsrStats.typeLabel(HsrData.subAffixes[piece.subGroup]?.get(s.affix)?.type ?: "")
+            if (s.count < 1 || s.count > 1 + r)
+                return "「${nm}」的命中次数应为 1~${1 + r} 次（+${rel.level} 时，每条最多被强化命中 ${r} 次，加上初始 1 次）"
+            if (s.step < 0 || s.step > 2 * s.count)
+                return "「${nm}」的档位应在 0~${2 * s.count} 之间（每条命中最多 +2 档）"
         }
         val sum = subs.sumOf { it.count }
         val minTimes = max(0, piece.rarity - 2) + r
         val maxTimes = max(0, piece.rarity - 1) + r
         if (sum < minTimes || sum > maxTimes)
-            return "副词条一共 $sum 次，+${rel.level} 的 ${piece.rarity} 星遗器应该是 $minTimes~$maxTimes 次"
+            return "副词条累计 ${sum} 次，不符合当前等级：+${rel.level} 的 ${piece.rarity} 星遗器应为 $minTimes~$maxTimes 次（初始 4 条各 1 次，每强化 3 级再命中 1 次）"
         if (subs.size != min(4, sum))
-            return "副词条条数不对（一共 $sum 次应该有 ${min(4, sum)} 条）"
+            return "副词条条数不对：累计 $sum 次时应填写 ${min(4, sum)} 条（最多 4 条）"
         return null
     }
 }

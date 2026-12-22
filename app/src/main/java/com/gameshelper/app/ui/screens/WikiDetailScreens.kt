@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -40,10 +41,13 @@ import androidx.compose.ui.unit.sp
 import com.gameshelper.app.ui.AppIcons
 import com.gameshelper.app.ui.components.Hairline
 import com.gameshelper.app.ui.components.InfoRow
+import com.gameshelper.app.ui.components.EmptyStateCard
 import com.gameshelper.app.ui.components.ScreenTopBar
+import com.gameshelper.app.ui.components.pagePadding
 import com.gameshelper.app.ui.components.SectionTitle
 import com.gameshelper.app.ui.components.WikiIcon
 import com.gameshelper.app.ui.theme.Accent
+import com.gameshelper.app.ui.theme.AppBg
 import com.gameshelper.app.ui.theme.AccentSoft
 import com.gameshelper.app.ui.theme.AppBorder
 import com.gameshelper.app.ui.theme.AppSurfaceHi
@@ -731,14 +735,14 @@ private fun rarityWord(rarity: Int): String = if (rarity > 0) "$rarity 星" else
 
 @Composable
 private fun DetailScaffold(title: String, onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().background(AppBg)) {
         ScreenTopBar(title, onBack = onBack)
         Column(
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
-                .padding(bottom = 28.dp),
+                .pagePadding()
+                .padding(top = 4.dp, bottom = 28.dp),
             content = content
         )
     }
@@ -758,7 +762,7 @@ private fun SourceButton(url: String, source: String) {
     Spacer(Modifier.height(28.dp))
     Button(
         onClick = { runCatching { uriHandler.openUri(url) } },
-        modifier = Modifier.fillMaxWidth().height(48.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         shape = RoundedCornerShape(12.dp),
         colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = Color.White)
     ) {
@@ -770,5 +774,10 @@ private fun SourceButton(url: String, source: String) {
 
 @Composable
 internal fun MissingWikiDetail(onBack: () -> Unit) {
-    ScreenTopBar("条目不存在", onBack = onBack)
+    Column(Modifier.fillMaxSize().background(AppBg)) {
+        ScreenTopBar("条目不存在", onBack = onBack)
+        Column(Modifier.pagePadding().padding(top = 16.dp)) {
+            EmptyStateCard(title = "没有找到这个条目", hint = "当前数据包可能不包含它，试试更新数据包或返回列表。")
+        }
+    }
 }

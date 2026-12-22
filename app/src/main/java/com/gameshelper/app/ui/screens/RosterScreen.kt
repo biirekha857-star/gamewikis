@@ -69,10 +69,15 @@ import com.gameshelper.app.hsr.RosterSubAffix
 import com.gameshelper.app.hsr.defaultPromotion
 import com.gameshelper.app.hsr.promotionsAtLevel
 import com.gameshelper.app.ui.AppIcons
+import com.gameshelper.app.ui.components.EmptyStateCard
+import com.gameshelper.app.ui.components.FilterTab
+import com.gameshelper.app.ui.components.PageHeading
 import com.gameshelper.app.ui.components.SearchField
+import com.gameshelper.app.ui.components.pagePadding
 import com.gameshelper.app.ui.components.ScreenTopBar
 import com.gameshelper.app.ui.components.WikiIcon
 import com.gameshelper.app.ui.theme.Accent
+import com.gameshelper.app.ui.theme.AppBg
 import com.gameshelper.app.ui.theme.AccentSoft
 import com.gameshelper.app.ui.theme.AppBorder
 import com.gameshelper.app.ui.theme.AppSurface
@@ -146,58 +151,55 @@ fun RosterListScreen(
             store.characters.values.sortedBy { HsrData.character(it.id)?.releaseOrder ?: 0 }
         }
 
-        Column(Modifier.fillMaxSize()) {
+        val pad = pagePadding()
+        Column(Modifier.fillMaxSize().background(AppBg)) {
             ScreenTopBar("角色", onBack = onBack, trailing = {
                 TextButton(onClick = onOpenMysImport) {
-                    Text("米游社导入", color = Accent, fontSize = 14.sp)
+                    Text("米游社导入", color = Accent, fontSize = 13.sp)
                 }
                 TextButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) }) {
-                    Text("导入", color = TextSecondary, fontSize = 14.sp)
+                    Text("导入", color = TextSecondary, fontSize = 13.sp)
                 }
                 TextButton(onClick = { showAdd = true }) {
-                    Text("添加角色", color = Accent, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                    Text("添加角色", color = Accent, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                 }
             })
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 2.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("开拓者显示", color = Dim, fontSize = 11.sp)
-                Spacer(Modifier.width(6.dp))
-                for ((key, label) in listOf("male" to "男", "female" to "女")) {
-                    val sel = trailblazer == key
-                    Text(
-                        label, color = if (sel) Color.White else TextPrimary, fontSize = 11.sp,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(if (sel) Accent else AppSurfaceHi)
-                            .clickable { trailblazer = key; store.trailblazer = key; store.save() }
-                            .padding(horizontal = 8.dp, vertical = 3.dp)
-                    )
-                    Spacer(Modifier.width(4.dp))
+            Column(Modifier.padding(horizontal = pad)) {
+                PageHeading("MY CHARACTERS", "我的角色", "录入或导入角色，算出和游戏一致的面板。")
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("开拓者", color = Dim, fontSize = 11.sp)
+                    Spacer(Modifier.width(8.dp))
+                    for ((key, label) in listOf("male" to "男", "female" to "女")) {
+                        FilterTab(label, selected = trailblazer == key) {
+                            trailblazer = key; store.trailblazer = key; store.save()
+                        }
+                        Spacer(Modifier.width(6.dp))
+                    }
+                    Spacer(Modifier.weight(1f))
                 }
-                Spacer(Modifier.weight(1f))
                 importMsg?.let {
-                    Text(it, color = Accent, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 190.dp))
+                    Spacer(Modifier.height(4.dp))
+                    Text(it, color = Accent, fontSize = 11.sp, lineHeight = 16.sp)
                 }
+                Spacer(Modifier.height(6.dp))
             }
             if (list.isEmpty()) {
-                Column(
-                    Modifier.fillMaxSize().padding(horizontal = 32.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Text("还没有录入角色", color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        "点右上角「添加角色」选一名角色，\n按游戏内等级 / 星魂 / 光锥 / 遗器录入后即可算出与游戏一致的面板。",
-                        color = TextSecondary, fontSize = 13.sp, lineHeight = 20.sp
+                Column(Modifier.padding(horizontal = pad).padding(top = 8.dp)) {
+                    EmptyStateCard(
+                        title = "还没有录入角色",
+                        hint = "点右上角「添加角色」选一名角色，按游戏内等级 / 星魂 / 光锥 / 遗器录入后即可算出与游戏一致的面板。",
+                        actionText = "添加角色",
+                        onAction = { showAdd = true }
                     )
                 }
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 32.dp)
+                    contentPadding = PaddingValues(start = pad, end = pad, top = 4.dp, bottom = 32.dp)
                 ) {
                     items(list, key = { it.id }) { rc ->
                         val ch = HsrData.character(rc.id) ?: return@items
@@ -271,9 +273,11 @@ fun RosterDetailScreen(
         var rc by remember { mutableStateOf(store.characters[charId]) }
         val ch = HsrData.character(charId)
         if (rc == null || ch == null) {
-            Column(Modifier.fillMaxSize()) {
+            Column(Modifier.fillMaxSize().background(AppBg)) {
                 ScreenTopBar("角色", onBack = onBack)
-                Text("角色不存在", color = TextSecondary, modifier = Modifier.padding(20.dp))
+                Column(Modifier.pagePadding().padding(top = 12.dp)) {
+                    EmptyStateCard(title = "角色不存在", hint = "这名角色可能已被移除，返回列表重新选择。")
+                }
             }
             return@HsrReady
         }
@@ -298,14 +302,14 @@ fun RosterDetailScreen(
         }
 
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+            Modifier.fillMaxSize().background(AppBg).verticalScroll(rememberScrollState())
         ) {
             ScreenTopBar(ch.name, onBack = onBack, trailing = {
                 TextButton(onClick = { confirmDelete = true }) {
                     Text("移除", color = Danger, fontSize = 14.sp)
                 }
             })
-            Column(Modifier.padding(horizontal = 20.dp)) {
+            Column(Modifier.pagePadding()) {
                 // 头部
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     WikiIcon(

@@ -17,3 +17,7 @@ pipeline/.cache/
 
 # Worker 脚本由 scripts/build_worker.py 从 site/ 生成
 /worker/index.js
+
+# release signing
+keystore/
+keystore.properties

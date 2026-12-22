@@ -355,7 +355,12 @@ fun OverlayAxisTool(repo: WikiRepository, maxHeight: Dp) {
         }
         "speed" -> OvSpeedPage(members, modeEff) { page = "" }
         else -> {
-            Column(Modifier.fillMaxWidth()) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = maxHeight.coerceAtLeast(200.dp))
+                    .verticalScroll(rememberScrollState())
+            ) {
                 // 顶部编队摘要
                 OvTeamHeader(repo, roster, editor) { p -> page = p }
                 // 模式 / T
@@ -408,6 +413,7 @@ fun OverlayAxisTool(repo: WikiRepository, maxHeight: Dp) {
                 // 底部操作
                 Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("${events.size} 次行动", color = Dim, fontSize = 10.sp, modifier = Modifier.weight(1f))
+                    OvMini("步骤", events.isNotEmpty()) { AxisStepOverlayService.start(ctx, buildAxisSteps(events, members)) }
                     OvMini("伤害", true) { page = "report" }
                     OvMini("保存", true) { page = "save" }
                     OvMini("配速", true) { page = "speed" }
@@ -481,9 +487,9 @@ private fun OvAutoAxis(
     events: List<AxisEvent>, mode: HsrMode, tSel: Int, enemies: List<AxisEnemy>,
     targetOverrides: Map<String, Int>, onRow: (AxisEvent) -> Unit
 ) {
-    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp), contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp)) {
         var lastCycle = -1
-        itemsIndexed(events) { _, ev ->
+        events.forEach { ev ->
             if (ev.cycle != lastCycle) {
                 lastCycle = ev.cycle
                 val start = if (ev.cycle == 0) 0.0 else mode.totalAv(ev.cycle - 1)
@@ -1127,8 +1133,8 @@ private fun OvManualAxis(
             }
         }
         Spacer(Modifier.height(4.dp))
-        LazyColumn(Modifier.fillMaxWidth().heightIn(max = maxHeight.coerceAtLeast(160.dp)), contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)) {
-            itemsIndexed(evs) { _, ev -> OvAxisRow(repo, members, ev) }
+        Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp)) {
+            evs.forEach { ev -> OvAxisRow(repo, members, ev) }
         }
     }
 }

@@ -5,6 +5,8 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -24,6 +26,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -72,6 +75,7 @@ import com.gameshelper.app.hsr.RosterStore
 import com.gameshelper.app.hsr.AxisSaveStore
 import com.gameshelper.app.hsr.TeamStore
 import com.gameshelper.app.data.AppSettings
+import com.gameshelper.app.overlay.OverlayNav
 import com.gameshelper.app.overlay.OverlayService
 import com.gameshelper.app.overlay.OverlayState
 import com.gameshelper.app.ui.screens.CharactersScreen
@@ -91,6 +95,7 @@ import com.gameshelper.app.ui.screens.OdysseyScreen
 import com.gameshelper.app.ui.screens.RecordsScreen
 import com.gameshelper.app.ui.screens.RelicLibraryScreen
 import com.gameshelper.app.ui.screens.ScoreVideosScreen
+import com.gameshelper.app.ui.screens.VideoPlayerScreen
 import com.gameshelper.app.ui.screens.RosterDetailScreen
 import com.gameshelper.app.ui.screens.RosterListScreen
 import com.gameshelper.app.ui.screens.SearchScreen
@@ -145,6 +150,7 @@ sealed interface Route {
     data object GachaLinks : Route
     data object Odyssey : Route
     data object Videos : Route
+    data class VideoPlayer(val bvid: String, val title: String) : Route
     data object Records : Route
     data object TrainPlan : Route
     data object RelicScore : Route
@@ -230,20 +236,34 @@ fun AppRoot() {
         current is Route.Tools || current is Route.Settings
     var searchCategory by remember { mutableStateOf(SEARCH_CATEGORY_ALL) }
 
+    // 转场方向：进入二级页 → 从右向左推入；返回 → 从左侧滑回
+    var navForward by remember { mutableStateOf(true) }
+
     fun go(route: Route) {
+        navForward = true
         stack.add(route)
     }
 
     fun back() {
+        navForward = false
         if (stack.size > 1) stack.removeAt(stack.lastIndex)
     }
 
     fun switchTab(route: Route) {
+        navForward = true
         stack.clear()
         stack.add(route)
     }
 
     BackHandler(enabled = stack.size > 1) { back() }
+
+    // 悬浮窗发起的应用内跳转（如攻略视频直接在应用内播放）
+    val overlayVideoReq = OverlayNav.pendingVideo
+    LaunchedEffect(overlayVideoReq) {
+        val req = overlayVideoReq ?: return@LaunchedEffect
+        OverlayNav.consumeVideo(req)
+        go(Route.VideoPlayer(req.bvid, req.title))
+    }
 
     // 切换游戏后回到首页（详情 / 列表属于旧游戏）
     val gameKey = meta?.gameId
@@ -275,7 +295,7 @@ fun AppRoot() {
             containerColor = AppBg,
             bottomBar = { if (isTop) AppBottomBar(current) { switchTab(it) } }
         ) { inner ->
-            Box(Modifier.fillMaxSize().padding(inner)) {
+            Box(Modifier.fillMaxSize().padding(inner).imePadding()) {
                 val renderRoute: @Composable (Route) -> Unit = { route ->
                     AppRouteContent(
                         route = route,
@@ -303,17 +323,24 @@ fun AppRoot() {
                     AnimatedContent(
                         targetState = current,
                         transitionSpec = {
-                            val forward = targetState !is Route.Home && (
-                                initialState is Route.Home || initialState is Route.Search ||
-                                    initialState is Route.Settings || initialState is Route.Tools
-                                )
-                            val enter = fadeIn(tween(240)) + slideInHorizontally(tween(280)) { full ->
-                                if (forward) full / 8 else -full / 10
+                            val topRoutes = setOf<Route>(Route.Home, Route.Search, Route.Tools, Route.Settings)
+                            val tabSwitch = initialState in topRoutes && targetState in topRoutes
+                            val transform = if (tabSwitch) {
+                                // 底部四栏之间切换：只做柔和淡入淡出，避免方向错乱和上下位移
+                                fadeIn(tween(180)) togetherWith fadeOut(tween(140))
+                            } else {
+                                // 二级页进出：统一水平滑动，进入从右向左、返回从左向右
+                                val dir = if (navForward) 1 else -1
+                                val enter = fadeIn(tween(200)) +
+                                    slideInHorizontally(tween(240)) { full -> dir * full / 6 }
+                                val exit = fadeOut(tween(150)) +
+                                    slideOutHorizontally(tween(210)) { full -> -dir * full / 9 }
+                                enter togetherWith exit
                             }
-                            val exit = fadeOut(tween(170)) + slideOutHorizontally(tween(240)) { full ->
-                                if (forward) -full / 14 else full / 16
-                            }
-                            enter togetherWith exit
+                            // 关闭默认的尺寸动画，否则两页高度不同会产生「从上往下」的错觉
+                            transform.using(
+                                SizeTransform(clip = false, sizeAnimationSpec = { _, _ -> snap() })
+                            )
                         },
                         label = "route"
                     ) { route -> renderRoute(route) }
@@ -506,7 +533,17 @@ private fun AppRouteContent(
             onOpenAxis = { ids -> go(Route.Axis(initialMemberIds = ids)) },
             onBack = back
         )
-        Route.Videos -> ScoreVideosScreen(rosterStore, teamStore, onBack = back)
+        Route.Videos -> ScoreVideosScreen(
+            rosterStore = rosterStore,
+            teamStore = teamStore,
+            onBack = back,
+            onPlay = { v -> go(Route.VideoPlayer(v.bvid, v.title)) }
+        )
+        is Route.VideoPlayer -> VideoPlayerScreen(
+            bvid = (route as Route.VideoPlayer).bvid,
+            title = (route as Route.VideoPlayer).title,
+            onBack = back
+        )
         Route.Records -> RecordsScreen(rosterStore, teamStore, onBack = back)
         Route.TrainPlan -> TrainPlanScreen(onBack = back, rosterStore = rosterStore)
         Route.RelicScore -> RelicScoreScreen(onBack = back, repo = repo, rosterStore = rosterStore)

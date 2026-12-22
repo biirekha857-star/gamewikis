@@ -32,6 +32,7 @@
             android:name=".MainActivity"
             android:exported="true"
             android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.GamesHelper">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -46,6 +47,16 @@
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Floating quick-reference overlay shown above games" />
+        </service>
+
+        <!-- 排轴步骤悬浮球：单独的小悬浮窗，逐步显示操作角色 -->
+        <service
+            android:name=".overlay.AxisStepOverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Floating step controller for action axis planning" />
         </service>
 
         <!-- 抽卡链接 ADB 抓取（Shizuku/Stellar/Root 读取 logcat） -->

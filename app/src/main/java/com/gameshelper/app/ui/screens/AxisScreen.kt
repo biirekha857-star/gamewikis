@@ -37,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -54,6 +55,8 @@ import com.gameshelper.app.hsr.HsrPanel
 import com.gameshelper.app.hsr.HsrStage
 import com.gameshelper.app.hsr.PanelResult
 import com.gameshelper.app.hsr.WaveBattle
+import com.gameshelper.app.overlay.AxisStepOverlayService
+import com.gameshelper.app.overlay.buildAxisSteps
 import com.gameshelper.app.hsr.AxisSaveStore
 import com.gameshelper.app.hsr.AxisSim
 import com.gameshelper.app.hsr.SavedAxis
@@ -65,9 +68,12 @@ import com.gameshelper.app.hsr.RosterStore
 import com.gameshelper.app.hsr.TeamStore
 import com.gameshelper.app.ui.AppIcons
 import com.gameshelper.app.ui.components.FilterTab
+import com.gameshelper.app.ui.components.PageHeading
 import com.gameshelper.app.ui.components.ScreenTopBar
+import com.gameshelper.app.ui.components.pagePadding
 import com.gameshelper.app.ui.components.WikiIcon
 import com.gameshelper.app.ui.theme.Accent
+import com.gameshelper.app.ui.theme.AppBg
 import com.gameshelper.app.ui.theme.AccentSoft
 import com.gameshelper.app.ui.theme.AppBorder
 import com.gameshelper.app.ui.theme.AppSurface
@@ -340,7 +346,7 @@ private fun TeamEditorCard(
 ) {
     val team = state.team
     Column(
-        Modifier.fillMaxWidth().padding(horizontal = 20.dp)
+        Modifier.fillMaxWidth().pagePadding()
             .clip(RoundedCornerShape(10.dp)).background(AppSurfaceHi)
             .border(1.dp, AppBorder, RoundedCornerShape(10.dp))
             .padding(horizontal = 10.dp, vertical = 9.dp)
@@ -1157,6 +1163,7 @@ fun AxisScreen(
     onBack: () -> Unit
 ) {
     HsrReady2 {
+        val ctx = LocalContext.current.applicationContext
         val editor = remember { TeamEditorState(rosterStore, teamStore, initialTeamId, initialMemberIds, openManualPick) }
         var tSel by remember { mutableStateOf(0) }
         var manualMode by remember { mutableStateOf(false) }
@@ -1237,13 +1244,16 @@ fun AxisScreen(
             computeDamageReport(events, members, panels, enemies, targetOverrides)
         }
 
-        Column(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().background(AppBg)) {
             ScreenTopBar("行动轴", onBack = onBack, trailing = {
                 TextButton(onClick = { showSpeed = true }) {
                     Text("配速", color = Accent, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 }
             })
-
+            Column(Modifier.pagePadding()) {
+                PageHeading("ACTION ORDER", "行动轴", "编队、排轴与配速求解在同一页完成。")
+                Spacer(Modifier.height(12.dp))
+            }
             // 编队编辑区已移入行动轴：直接在这里放人、切配装、切/建编队
             TeamEditorCard(repo, rosterStore, editor)
             if (memberIssues.isNotEmpty()) {
@@ -1251,13 +1261,13 @@ fun AxisScreen(
                     memberIssues.joinToString("；"),
                     color = Gold, fontSize = 11.sp, lineHeight = 16.sp,
                     maxLines = 3, overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 2.dp)
+                    modifier = Modifier.pagePadding().padding(vertical = 2.dp)
                 )
             }
             Spacer(Modifier.height(8.dp))
             // 自动轴 / 手动排轴：同一页内切换，作为一个整体
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+                Modifier.fillMaxWidth().pagePadding(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -1279,7 +1289,7 @@ fun AxisScreen(
             } else {
             // 敌人
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 20.dp)
+                Modifier.fillMaxWidth().pagePadding()
                     .clip(RoundedCornerShape(10.dp)).background(AppSurfaceHi)
                     .clickable { enemySetup.showPicker = true }
                     .padding(horizontal = 12.dp, vertical = 9.dp),
@@ -1325,7 +1335,7 @@ fun AxisScreen(
 
             // T 数
             Row(
-                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp),
+                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).pagePadding(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -1348,7 +1358,7 @@ fun AxisScreen(
             }
             Text(
                 "专属机制：希儿 战技+25%速 · 布洛妮娅/星期日 战技拉条100% · 花火 50% · 知更鸟 终结技全队立即行动",
-                color = Dim, fontSize = 10.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 2.dp)
+                color = Dim, fontSize = 10.sp, modifier = Modifier.pagePadding().padding(vertical = 2.dp)
             )
 
             if (members.isEmpty()) {
@@ -1365,7 +1375,7 @@ fun AxisScreen(
                 // 轴
                 LazyColumn(
                     Modifier.weight(1f),
-                    contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 12.dp)
+                    contentPadding = PaddingValues(start = pagePadding(), end = pagePadding(), top = 2.dp, bottom = 12.dp)
                 ) {
                     var lastCycle = -1
                     itemsIndexed(events) { _, ev ->
@@ -1402,7 +1412,7 @@ fun AxisScreen(
 
                 // 底部操作
                 Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
+                    Modifier.fillMaxWidth().pagePadding().padding(vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -1410,6 +1420,9 @@ fun AxisScreen(
                         "${events.size} 次行动 · 点一行可改招/目标",
                         color = Dim, fontSize = 11.sp, modifier = Modifier.weight(1f)
                     )
+                    MiniAction("步骤球", enabled = events.isNotEmpty()) {
+                        AxisStepOverlayService.start(ctx, buildAxisSteps(events, members))
+                    }
                     MiniAction("伤害报表", enabled = true) { showReport = true }
                     MiniAction("保存轴", enabled = true) { showSave = true }
                 }
@@ -1852,6 +1865,7 @@ private fun ManualAxisPanel(
     enemies: List<AxisEnemy> = emptyList(),
     onOpenEnemyPicker: () -> Unit = {}
 ) {
+    val ctx = LocalContext.current.applicationContext
     // 已做选择：索引 -> 动作（普攻/战技/终结技）；从自动轴改招后缀接力
     var log by remember { mutableStateOf(preLogToChoices(members, mode, initialPreLog)) }
     var firstMembers by remember { mutableStateOf(true) }
@@ -1882,10 +1896,15 @@ private fun ManualAxisPanel(
         }
         Column(Modifier.fillMaxSize()) {
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 2.dp),
+                Modifier.fillMaxWidth().pagePadding().padding(vertical = 2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text("手动排轴 · 逐动选择", color = TextSecondary, fontSize = 11.sp, modifier = Modifier.weight(1f))
+                val stepList = state?.let { buildAxisSteps(it.events, members) }.orEmpty()
+                if (stepList.isNotEmpty()) {
+                    MiniAction("步骤球", enabled = true) { AxisStepOverlayService.start(ctx, stepList) }
+                    Spacer(Modifier.width(6.dp))
+                }
                 if (log.isNotEmpty()) {
                     MiniAction("撤销", enabled = true) { log = log.dropLast(1) }
                     Spacer(Modifier.width(6.dp))
@@ -1904,7 +1923,7 @@ private fun ManualAxisPanel(
 
             // 敌人
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 2.dp)
+                Modifier.fillMaxWidth().pagePadding().padding(vertical = 2.dp)
                     .clip(RoundedCornerShape(10.dp)).background(AppSurfaceHi)
                     .clickable { onOpenEnemyPicker() }
                     .padding(horizontal = 12.dp, vertical = 8.dp),
@@ -1944,7 +1963,7 @@ private fun ManualAxisPanel(
 
             // 当前状态摘要
             val sim = st.sim
-            Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().pagePadding(), verticalAlignment = Alignment.CenterVertically) {
                 Text("${mode.name} · 手动排轴", color = TextSecondary, fontSize = 12.sp, modifier = Modifier.weight(1f))
                 Text("战技点 ${sim.sp}", color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium)
             }
@@ -1954,7 +1973,7 @@ private fun ManualAxisPanel(
             val pending = st.pending
             val pm = members[pending]
             if (st.finished) {
-                Column(Modifier.fillMaxWidth().padding(vertical = 14.dp, horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(Modifier.fillMaxWidth().pagePadding().padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text("本轮已打完（总 ${AxisEngine.fmtAv(mode.totalAv(mode.maxT))} AV）", color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                     Spacer(Modifier.height(6.dp))
                     Text("可以撤销重新选择，或重置。", color = TextSecondary, fontSize = 12.sp)
@@ -1963,7 +1982,7 @@ private fun ManualAxisPanel(
 
             // 当前等待决策
             Column(
-                Modifier.fillMaxWidth().padding(horizontal = 20.dp)
+                Modifier.fillMaxWidth().pagePadding()
                     .clip(RoundedCornerShape(12.dp)).background(AppSurfaceHi)
                     .padding(12.dp)
             ) {
@@ -2012,7 +2031,7 @@ private fun ManualAxisPanel(
             // 已发生的行动
             LazyColumn(
                 Modifier.weight(1f),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp)
+                contentPadding = PaddingValues(start = pagePadding(), end = pagePadding(), bottom = 24.dp)
             ) {
                 itemsIndexed(st.events) { _, ev -> AxisRow(repo, members, ev) }
             }

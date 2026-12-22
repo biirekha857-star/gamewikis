@@ -49,9 +49,14 @@ import com.gameshelper.app.hsr.RosterLightcone
 import com.gameshelper.app.hsr.RosterStore
 import com.gameshelper.app.hsr.defaultPromotion
 import com.gameshelper.app.ui.components.SearchField
+import com.gameshelper.app.ui.components.EmptyStateCard
+import com.gameshelper.app.ui.components.FilterTab
+import com.gameshelper.app.ui.components.PageHeading
 import com.gameshelper.app.ui.components.ScreenTopBar
+import com.gameshelper.app.ui.components.pagePadding
 import com.gameshelper.app.ui.components.WikiIcon
 import com.gameshelper.app.ui.theme.Accent
+import com.gameshelper.app.ui.theme.AppBg
 import com.gameshelper.app.ui.theme.AccentSoft
 import com.gameshelper.app.ui.theme.AppBorder
 import com.gameshelper.app.ui.theme.AppSurfaceHi
@@ -102,16 +107,20 @@ fun RelicLibraryScreen(store: RosterStore, onBack: () -> Unit) {
             }
         }
 
-        Column(Modifier.fillMaxSize()) {
+        val pad = pagePadding()
+        Column(Modifier.fillMaxSize().background(AppBg)) {
             ScreenTopBar("遗器", onBack = onBack, trailing = {
                 TextButton(onClick = { slotPicker = true }) {
                     Text("添加遗器", color = Accent, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 }
             })
+            Column(Modifier.padding(horizontal = pad)) {
+                PageHeading("RELICS", "遗器库", "按部位录入五星遗器，自动校验词条并计算评分。")
+            }
             if (relics.isNotEmpty()) {
-                Column(Modifier.padding(horizontal = 20.dp)) {
+                Column(Modifier.padding(horizontal = pad)) {
                     SearchField(value = query, onValueChange = { query = it }, placeholder = "搜索遗器名 / 套装名")
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(8.dp))
                     Row(
                         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -119,38 +128,28 @@ fun RelicLibraryScreen(store: RosterStore, onBack: () -> Unit) {
                     ) {
                         val chips = listOf<String?>(null) + HsrStats.SLOT_ORDER
                         for (sf in chips) {
-                            val sel = sf == slotFilter
-                            Text(
+                            FilterTab(
                                 if (sf == null) "全部" else HsrStats.SLOT_NAMES[sf] ?: sf,
-                                color = if (sel) Color.White else TextPrimary, fontSize = 12.sp,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(7.dp))
-                                    .background(if (sel) Accent else AppSurfaceHi)
-                                    .clickable { slotFilter = sf }
-                                    .padding(horizontal = 9.dp, vertical = 5.dp)
-                            )
+                                selected = sf == slotFilter
+                            ) { slotFilter = sf }
                         }
                     }
-                    Spacer(Modifier.height(2.dp))
+                    Spacer(Modifier.height(8.dp))
                 }
             }
             if (relics.isEmpty()) {
-                Column(
-                    Modifier.fillMaxSize().padding(horizontal = 32.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Text("遗器库是空的", color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        "点右上角「添加遗器」，按部位录入你已有的五星遗器，\n系统会按等级校验主副词条次数，并可穿到角色身上。",
-                        color = TextSecondary, fontSize = 13.sp, lineHeight = 20.sp
+                Column(Modifier.padding(horizontal = pad).padding(top = 12.dp)) {
+                    EmptyStateCard(
+                        title = "遗器库是空的",
+                        hint = "点右上角「添加遗器」，按部位录入已有的五星遗器，系统会按等级校验主副词条次数，并可穿到角色身上。",
+                        actionText = "添加遗器",
+                        onAction = { slotPicker = true }
                     )
                 }
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 32.dp)
+                    contentPadding = PaddingValues(start = pad, end = pad, top = 4.dp, bottom = 32.dp)
                 ) {
                     if (filteredRelics.isEmpty()) item { Text("没有符合条件的遗器", color = Dim, fontSize = 12.sp, modifier = Modifier.padding(vertical = 12.dp)) }
                     items(filteredRelics, key = { it.uid }) { owned ->
@@ -360,50 +359,41 @@ fun ConeLibraryScreen(store: RosterStore, onBack: () -> Unit) {
             }
         }
 
-        Column(Modifier.fillMaxSize()) {
+        val pad = pagePadding()
+        Column(Modifier.fillMaxSize().background(AppBg)) {
             ScreenTopBar("光锥", onBack = onBack, trailing = {
                 TextButton(onClick = { showAdd = true }) {
                     Text("添加光锥", color = Accent, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 }
             })
+            Column(Modifier.padding(horizontal = pad)) {
+                PageHeading("LIGHTCONES", "光锥库", "录入拥有的光锥与叠影，穿戴后自动计入面板。")
+            }
             if (cones.isNotEmpty()) {
-                Column(Modifier.padding(horizontal = 20.dp)) {
+                Column(Modifier.padding(horizontal = pad)) {
                     SearchField(value = query, onValueChange = { query = it }, placeholder = "搜索光锥名")
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(8.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        val sel = equippedOnly
-                        Text(
-                            if (sel) "仅穿戴中" else "全部光锥",
-                            color = if (sel) Color.White else TextPrimary, fontSize = 12.sp,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(7.dp))
-                                .background(if (sel) Accent else AppSurfaceHi)
-                                .clickable { equippedOnly = !equippedOnly }
-                                .padding(horizontal = 9.dp, vertical = 5.dp)
-                        )
+                        FilterTab("仅穿戴中", selected = equippedOnly) { equippedOnly = !equippedOnly }
                         Spacer(Modifier.weight(1f))
                         Text("共 ${filteredCones.size} 把", color = Dim, fontSize = 11.sp)
                     }
-                    Spacer(Modifier.height(2.dp))
+                    Spacer(Modifier.height(8.dp))
                 }
             }
             if (cones.isEmpty()) {
-                Column(
-                    Modifier.fillMaxSize().padding(horizontal = 32.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Text("光锥库是空的", color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        "点右上角「添加光锥」，录入你拥有的光锥（等级 / 叠影），\n可穿戴给角色，和游戏内一样计入面板。",
-                        color = TextSecondary, fontSize = 13.sp, lineHeight = 20.sp
+                Column(Modifier.padding(horizontal = pad).padding(top = 12.dp)) {
+                    EmptyStateCard(
+                        title = "光锥库是空的",
+                        hint = "点右上角「添加光锥」，录入拥有的光锥（等级 / 叠影），可穿戴给角色并计入面板。",
+                        actionText = "添加光锥",
+                        onAction = { showAdd = true }
                     )
                 }
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 32.dp)
+                    contentPadding = PaddingValues(start = pad, end = pad, top = 4.dp, bottom = 32.dp)
                 ) {
                     if (filteredCones.isEmpty()) item { Text("没有符合条件的光锥", color = Dim, fontSize = 12.sp, modifier = Modifier.padding(vertical = 12.dp)) }
                     items(filteredCones, key = { it.uid }) { owned ->

@@ -47,10 +47,13 @@ import com.gameshelper.app.hsr.RosterStore
 import com.gameshelper.app.hsr.TeamStore
 import com.gameshelper.app.ui.AppIcons
 import com.gameshelper.app.ui.components.FilterTab
+import com.gameshelper.app.ui.components.PageHeading
 import com.gameshelper.app.ui.components.ScreenTopBar
+import com.gameshelper.app.ui.components.pagePadding
 import com.gameshelper.app.ui.components.WikiIcon
 import com.gameshelper.app.ui.components.WikiIcon
 import com.gameshelper.app.ui.theme.Accent
+import com.gameshelper.app.ui.theme.AppBg
 import com.gameshelper.app.ui.theme.AccentSoft
 import com.gameshelper.app.ui.theme.AppBorder
 import com.gameshelper.app.ui.theme.AppSurface
@@ -224,7 +227,7 @@ fun OdysseyScreen(
             persist()
         }
 
-        Column(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().background(AppBg)) {
             ScreenTopBar("我见奇旅", onBack = onBack, trailing = {
                 TextButton(onClick = {
                     val sb = StringBuilder("我见奇旅配队（${diff.label}）\n")
@@ -241,9 +244,11 @@ fun OdysseyScreen(
 
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp)
+                    .pagePadding()
                     .padding(bottom = 24.dp)
             ) {
+                PageHeading("EVERNIGHT ODYSSEY", "我见奇旅", "选出战池并逐幕安排四人队伍，配好后可带到行动轴。")
+                Spacer(Modifier.height(14.dp))
                 // 规则与难度
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("当期规则与难度", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
@@ -267,8 +272,8 @@ fun OdysseyScreen(
                 if (showRule) {
                     Spacer(Modifier.height(6.dp))
                     Column(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(AppSurfaceHi)
-                            .border(1.dp, AppBorder, RoundedCornerShape(10.dp)).padding(10.dp)
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(AppSurface)
+                            .border(1.dp, AppBorder, RoundedCornerShape(14.dp)).padding(12.dp)
                     ) {
                         Text("禁用属性", color = TextSecondary, fontSize = 11.sp)
                         Spacer(Modifier.height(3.dp))

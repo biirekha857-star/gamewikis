@@ -55,10 +55,13 @@ import com.gameshelper.app.hsr.RosterStore
 import com.gameshelper.app.hsr.defaultPromotion
 import com.gameshelper.app.hsr.promotionsAtLevel
 import com.gameshelper.app.ui.components.AlertDialog as AppAlertDialog
+import com.gameshelper.app.ui.components.PageHeading
 import com.gameshelper.app.ui.components.ScreenTopBar
+import com.gameshelper.app.ui.components.pagePadding
 import com.gameshelper.app.ui.components.SearchField
 import com.gameshelper.app.ui.components.WikiIcon
 import com.gameshelper.app.ui.theme.Accent
+import com.gameshelper.app.ui.theme.AppBg
 import com.gameshelper.app.ui.theme.AccentSoft
 import com.gameshelper.app.ui.theme.AppBorder
 import com.gameshelper.app.ui.theme.AppSurface
@@ -120,9 +123,11 @@ fun PanelCalcScreen(repo: com.gameshelper.app.wiki.WikiRepository, meta: com.gam
         val panel: PanelResult? = remember(rc) { rc?.let { runCatching { HsrPanel.compute(it) }.getOrNull() } }
         val errMsg: String? = remember(rc) { rc?.let { runCatching { HsrPanel.compute(it) }.exceptionOrNull()?.message } }
 
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        Column(Modifier.fillMaxSize().background(AppBg).verticalScroll(rememberScrollState())) {
             ScreenTopBar("角色面板计算", onBack = onBack)
-            Column(Modifier.padding(horizontal = 20.dp)) {
+            Column(Modifier.pagePadding()) {
+                PageHeading("PANEL CALC", "角色面板计算", "等级、行迹、光锥与遗器全部计入，点属性看来源。")
+                Spacer(Modifier.height(14.dp))
                 // 角色选择
                 Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(AppSurface)

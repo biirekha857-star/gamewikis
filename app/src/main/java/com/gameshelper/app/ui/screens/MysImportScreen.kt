@@ -3,6 +3,7 @@ package com.gameshelper.app.ui.screens
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
 import com.gameshelper.app.ui.components.AlertDialog
 import androidx.compose.material3.Button
@@ -49,9 +51,14 @@ import com.gameshelper.app.hsr.HsrStats
 import com.gameshelper.app.hsr.MysImporter
 import com.gameshelper.app.hsr.MysSession
 import com.gameshelper.app.hsr.RosterStore
+import com.gameshelper.app.ui.components.FilterTab
+import com.gameshelper.app.ui.components.PageHeading
 import com.gameshelper.app.ui.components.ScreenTopBar
+import com.gameshelper.app.ui.components.pagePadding
 import com.gameshelper.app.ui.components.WikiIcon
 import com.gameshelper.app.ui.theme.Accent
+import com.gameshelper.app.ui.theme.AppBorder
+import com.gameshelper.app.ui.theme.AppSurface
 import com.gameshelper.app.ui.theme.AppSurfaceHi
 import com.gameshelper.app.ui.theme.Danger
 import com.gameshelper.app.ui.theme.Dim
@@ -241,11 +248,14 @@ fun MysImportScreen(
                 }) { Text("退出登录", color = TextSecondary, fontSize = 13.sp) }
             }
         })
-        Column(Modifier.padding(horizontal = 20.dp).verticalScroll(rememberScrollState())) {
+        Column(Modifier.pagePadding().verticalScroll(rememberScrollState())) {
+            PageHeading("MIYOSHE IMPORT", "米游社导入", "登录后把角色、光锥与遗器一键导入本地。")
+            Spacer(Modifier.height(14.dp))
             // 当前登录态
             val logged = mysSession.cookies.isNotEmpty()
             Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(AppSurfaceHi).padding(12.dp)
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(AppSurface)
+                    .border(1.dp, AppBorder, RoundedCornerShape(16.dp)).padding(14.dp)
             ) {
                 if (logged) {
                     Text(
@@ -278,21 +288,13 @@ fun MysImportScreen(
             Spacer(Modifier.height(14.dp))
 
             // 方式切换
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
                 val tabs = listOf("扫码登录", "粘贴 Cookie", "UID 直查")
                 for ((i, t) in tabs.withIndex()) {
-                    val sel = tab == i
-                    Text(
-                        t, color = if (sel) Color.White else TextPrimary, fontSize = 13.sp,
-                        fontWeight = if (sel) FontWeight.SemiBold else FontWeight.Normal,
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(9.dp))
-                            .background(if (sel) Accent else AppSurfaceHi)
-                            .clickable { tab = i; msg = null }
-                            .padding(vertical = 8.dp),
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                    )
+                    FilterTab(t, tab == i) { tab = i; msg = null }
                 }
             }
             Spacer(Modifier.height(12.dp))

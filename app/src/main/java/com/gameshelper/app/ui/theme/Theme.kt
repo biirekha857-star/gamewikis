@@ -5,7 +5,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
+import com.gameshelper.app.ui.components.LocalPagePadding
+import com.gameshelper.app.ui.components.rememberPagePadding
 import androidx.compose.ui.unit.dp
 
 /**
@@ -71,5 +74,9 @@ private val EditorialShapes = Shapes(
 
 @Composable
 fun GamesHelperTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = LightColors, shapes = EditorialShapes, content = content)
+    val pagePad = rememberPagePadding()
+    MaterialTheme(colorScheme = LightColors, shapes = EditorialShapes) {
+        // 统一向所有页面提供响应式左右边距（360dp 窄屏自动收窄为 16dp）
+        CompositionLocalProvider(LocalPagePadding provides pagePad, content = content)
+    }
 }

@@ -444,18 +444,21 @@ def main(argv: list[str] | None = None) -> int:
         entries.append(entry)
         zip_names[gid] = zip_path.name
 
-    # 2. 软件本体 APK
+    # 2. 软件本体 APK（有发布签名配置时构建 release 包，否则退回 debug）
     apk_name = ""
     apk_path: Path | None = None
     if not args.packs_only:
-        apk_path = ROOT / "app" / "build" / "outputs" / "apk" / "debug" / "app-debug.apk"
+        signed = (ROOT / "keystore.properties").exists()
+        task = "assembleRelease" if signed else "assembleDebug"
+        sub = "release/app-release.apk" if signed else "debug/app-debug.apk"
+        apk_path = ROOT / "app" / "build" / "outputs" / "apk" / sub
         if not args.skip_build:
-            print("🔨 构建 Debug APK…")
+            print(f"🔨 构建 {task} APK…")
             gradlew = ROOT / ("gradlew.bat" if os.name == "nt" else "gradlew")
-            cmd = f'"{gradlew}" assembleDebug --no-daemon' if os.name == "nt" else [str(gradlew), "assembleDebug", "--no-daemon"]
+            cmd = f'"{gradlew}" {task} --no-daemon' if os.name == "nt" else [str(gradlew), task, "--no-daemon"]
             rc = subprocess.call(cmd, shell=(os.name == "nt"), cwd=str(ROOT))
             if rc != 0:
-                print("❌ gradle assembleDebug 失败", file=sys.stderr)
+                print(f"❌ gradle {task} 失败", file=sys.stderr)
                 return rc
         if not apk_path.exists():
             print(f"❌ 找不到 APK：{apk_path}", file=sys.stderr)

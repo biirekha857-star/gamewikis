@@ -11,7 +11,7 @@
 - **GitHub Releases（备用镜像）**：https://github.com/biirekha857-star/gamewikis/releases
 - **官网**：https://gamewikis.us.ci/
 
-当前版本：**v0.5.5-beta**，安装包约 16 MB，支持 Android 8.0 及以上。
+当前版本：**v0.6.0-beta**，安装包约 11 MB，支持 Android 8.0 及以上。
 
 下载 APK 后直接安装即可。如系统提示「未知来源应用」，在设置里允许浏览器或文件管理器安装应用即可。
 

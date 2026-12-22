@@ -184,6 +184,15 @@ fun FloatingOverlay(
 
     SideEffect { controller.setExpanded(mode != OverlayMode.Bubble) }
 
+    // 悬浮窗跳转到应用内页面（如播放视频）时，自动把面板收成悬浮球
+    val collapseSeq = OverlayNav.collapseSeq
+    LaunchedEffect(collapseSeq) {
+        if (collapseSeq > 0) {
+            query = ""
+            mode = OverlayMode.Bubble
+        }
+    }
+
     val focusManager = LocalFocusManager.current
     LaunchedEffect(mode) {
         if (mode != OverlayMode.Quick) {
@@ -548,6 +557,15 @@ private fun QuickPanel(
 ) {
     val q = query.trim()
     val hits = remember(repo, q) { if (q.isEmpty()) emptyList() else repo.search(q, 40) }
+    // 条目 id → 图标路径（与图鉴列表同一套图标）
+    val iconMap = remember(repo) {
+        buildMap {
+            runCatching { repo.listCharacters() }.getOrDefault(emptyList()).forEach { put("${com.gameshelper.app.wiki.WikiTypes.CHARACTER}:${it.id}", it.icon) }
+            runCatching { repo.listEquipment() }.getOrDefault(emptyList()).forEach { put("${com.gameshelper.app.wiki.WikiTypes.EQUIPMENT}:${it.id}", it.icon) }
+            runCatching { repo.listSets() }.getOrDefault(emptyList()).forEach { put("${com.gameshelper.app.wiki.WikiTypes.SET}:${it.id}", it.icon) }
+            runCatching { repo.listMaterials() }.getOrDefault(emptyList()).forEach { put("${com.gameshelper.app.wiki.WikiTypes.MATERIAL}:${it.id}", it.icon) }
+        }
+    }
 
     PanelSurface(blurEnabled) {
         PanelHeader(title = meta.gameName, onCollapse = onCollapse)
@@ -596,7 +614,11 @@ private fun QuickPanel(
                 Spacer(Modifier.height(4.dp))
                 Column(Modifier.fillMaxWidth()) {
                     hits.forEachIndexed { i, hit ->
-                        QuickHitRow(hit, kindLabel(hit.entityType, meta), i != hits.lastIndex) { onOpenHit(hit) }
+                        QuickHitRow(
+                            hit, kindLabel(hit.entityType, meta),
+                            iconMap["${hit.entityType}:${hit.entityId}"].orEmpty(),
+                            i != hits.lastIndex
+                        ) { onOpenHit(hit) }
                     }
                 }
             }
@@ -629,12 +651,26 @@ private fun QuickCategory(
 }
 
 @Composable
-private fun QuickHitRow(hit: SearchHit, kind: String, showDivider: Boolean, onClick: () -> Unit) {
+private fun QuickHitRow(hit: SearchHit, kind: String, iconPath: String, showDivider: Boolean, onClick: () -> Unit) {
+    val charType = hit.entityType == com.gameshelper.app.wiki.WikiTypes.CHARACTER
+    val equipType = hit.entityType == com.gameshelper.app.wiki.WikiTypes.EQUIPMENT
     Column(Modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 9.dp, horizontal = 4.dp),
+            modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 8.dp, horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            if (iconPath.isNotBlank()) {
+                WikiIcon(
+                    path = iconPath,
+                    width = if (equipType) 24.dp else 30.dp,
+                    height = if (equipType) 32.dp else 30.dp,
+                    placeholderText = hit.name,
+                    shape = if (charType) RoundedCornerShape(8.dp) else RoundedCornerShape(6.dp),
+                    fit = !charType,
+                    contentDescription = hit.name
+                )
+                Spacer(Modifier.width(8.dp))
+            }
             Column(Modifier.weight(1f)) {
                 Text(hit.name, color = Ink, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (hit.extra.isNotBlank()) {
@@ -839,36 +875,84 @@ private fun OverlayToolsPanel(repo: WikiRepository, maxHeight: Dp) {
     when (tool) {
         "speed" -> {
             ToolBackRow("行动轴", "编队 · 自动轴 / 手动排轴 · 敌人 · 伤害") { tool = "home" }
-            OverlayAxisTool(repo, maxHeight - 40.dp)
+            OverlayAxisTool(repo, maxHeight - 46.dp)
+        }
+        "panel" -> {
+            ToolBackRow("角色面板计算", "按等级查看角色基础属性") { tool = "home" }
+            SubScrollBox(maxHeight - 46.dp) { OverlayPanelCalcTool(repo) }
+        }
+        "speedcalc" -> {
+            ToolBackRow("配速", "输入速度计算行动值与轮次次数") { tool = "home" }
+            SubScrollBox(maxHeight - 46.dp) { OverlaySpeedTool() }
         }
         "roster" -> {
             ToolBackRow("我的角色", "角色仓库 · 配装与面板") { tool = "home" }
-            if (hsrReady) SubScrollBox(maxHeight) { OverlayHsrRosterTool() } else ToolLoadingLine()
+            if (hsrReady) SubScrollBox(maxHeight - 46.dp) { OverlayHsrRosterTool() } else ToolLoadingLine()
+        }
+        "train" -> {
+            ToolBackRow("养成规划", "目标等级经验 · 信用点 · 材料缺口") { tool = "home" }
+            if (hsrReady) OverlayTrainPlanTool(maxHeight - 46.dp) else ToolLoadingLine()
         }
         "relics" -> {
             ToolBackRow("遗器库", "已录入的遗器") { tool = "home" }
-            if (hsrReady) SubScrollBox(maxHeight) { OverlayHsrRelicTool() } else ToolLoadingLine()
+            if (hsrReady) SubScrollBox(maxHeight - 46.dp) { OverlayHsrRelicTool() } else ToolLoadingLine()
+        }
+        "relicScore" -> {
+            ToolBackRow("遗器评分", "有效词条 · 评级 · 强化建议") { tool = "home" }
+            if (hsrReady) OverlayRelicScoreTool(repo, maxHeight - 46.dp) else ToolLoadingLine()
+        }
+        "buildCompare" -> {
+            ToolBackRow("配装对比", "两套配装方案的面板差值") { tool = "home" }
+            if (hsrReady) OverlayBuildCompareTool(maxHeight - 46.dp) else ToolLoadingLine()
         }
         "odyssey" -> {
             ToolBackRow("我见奇旅", "当前规划摘要") { tool = "home" }
-            if (hsrReady) SubScrollBox(maxHeight) { OverlayHsrOdysseyTool() } else ToolLoadingLine()
+            if (hsrReady) SubScrollBox(maxHeight - 46.dp) { OverlayHsrOdysseyTool() } else ToolLoadingLine()
+        }
+        "endgame" -> {
+            ToolBackRow("高难关卡", "当期机制 · 敌人与弱点") { tool = "home" }
+            OverlayEndgameTool(maxHeight - 46.dp)
         }
         "videos" -> {
             ToolBackRow("攻略视频", "压金 / 竞速 / 满星攻略") { tool = "home" }
-            if (hsrReady) SubScrollBox(maxHeight) { OverlayHsrVideosTool() } else ToolLoadingLine()
+            if (hsrReady) SubScrollBox(maxHeight - 46.dp) { OverlayHsrVideosTool() } else ToolLoadingLine()
         }
         "records" -> {
             ToolBackRow("角色顶分", "顶分阵容快照") { tool = "home" }
-            if (hsrReady) SubScrollBox(maxHeight) { OverlayHsrRecordsTool() } else ToolLoadingLine()
+            if (hsrReady) SubScrollBox(maxHeight - 46.dp) { OverlayHsrRecordsTool() } else ToolLoadingLine()
+        }
+        "gacha" -> {
+            ToolBackRow("抽卡分析", "本机归档的出金率与卡池统计") { tool = "home" }
+            OverlayGachaAnalyzeTool(maxHeight - 46.dp)
+        }
+        "gachaPlan" -> {
+            ToolBackRow("抽卡规划", "垫抽 · 保底状态 · 所需抽数") { tool = "home" }
+            OverlayGachaPlanTool(maxHeight - 46.dp)
+        }
+        "backup" -> {
+            ToolBackRow("存档管理", "导出 / 恢复本地备份") { tool = "home" }
+            OverlayBackupTool(maxHeight - 46.dp)
         }
         else -> SubScrollBox(maxHeight - 40.dp) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)) {
-                ToolMenuRow("行动轴", "编队 · 自动轴 / 手动排轴 · 敌人 · 伤害") { tool = "speed" }
+                MenuGroupLabel("角色与装备")
+                ToolMenuRow("角色面板计算", "按等级查看角色基础属性") { tool = "panel" }
                 ToolMenuRow("我的角色", "角色仓库 · 完整面板 · 配装") { tool = "roster" }
+                ToolMenuRow("养成规划", "目标等级经验 · 信用点 · 材料缺口") { tool = "train" }
                 ToolMenuRow("遗器库", "已录入的遗器") { tool = "relics" }
+                ToolMenuRow("遗器评分", "有效词条 · 评级 · 强化建议") { tool = "relicScore" }
+                ToolMenuRow("配装对比", "两套配装方案的面板差值") { tool = "buildCompare" }
+                MenuGroupLabel("队伍与攻略")
+                ToolMenuRow("行动轴", "编队 · 自动轴 / 手动排轴 · 敌人 · 伤害") { tool = "speed" }
+                ToolMenuRow("配速", "输入速度计算行动值与轮次次数") { tool = "speedcalc" }
                 ToolMenuRow("我见奇旅", "当前规划摘要") { tool = "odyssey" }
+                ToolMenuRow("高难关卡", "当期机制 · 敌人与弱点") { tool = "endgame" }
                 ToolMenuRow("攻略视频", "压金 / 竞速 / 满星攻略") { tool = "videos" }
                 ToolMenuRow("角色顶分", "顶分阵容快照") { tool = "records" }
+                MenuGroupLabel("抽卡与数据")
+                ToolMenuRow("抽卡分析", "本机归档的出金率与卡池统计") { tool = "gacha" }
+                ToolMenuRow("抽卡规划", "垫抽 · 保底状态 · 所需抽数") { tool = "gachaPlan" }
+                ToolMenuRow("存档管理", "导出 / 恢复本地备份") { tool = "backup" }
                 Spacer(Modifier.height(8.dp))
             }
         }
@@ -890,6 +974,14 @@ private fun ToolBackRow(title: String, desc: String, onBack: () -> Unit) {
         }
         Hairline()
     }
+}
+
+@Composable
+private fun MenuGroupLabel(label: String) {
+    Text(
+        label, color = Dim, fontSize = 10.sp, fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 2.dp)
+    )
 }
 
 @Composable
@@ -2172,7 +2264,7 @@ private fun OverlayHsrVideosTool() {
         OverlayChips(kinds, kind) { kind = it }
         Column(Modifier.padding(horizontal = 12.dp)) {
             OverlaySearchField(q, { q = it }, "搜标题 / UP 主")
-            Text("共 ${filtered.size} 条 · 点击到浏览器打开", color = Dim, fontSize = 10.sp, modifier = Modifier.padding(vertical = 3.dp))
+            Text("共 ${filtered.size} 条 · 点击应用内播放", color = Dim, fontSize = 10.sp, modifier = Modifier.padding(vertical = 3.dp))
         }
         if (filtered.isEmpty()) {
             EmptyLine("没有符合条件的攻略")
@@ -2181,7 +2273,7 @@ private fun OverlayHsrVideosTool() {
                 filtered.forEachIndexed { i, v ->
                     Column(
                         Modifier.fillMaxWidth().clickable {
-                            openUrl(ctx, "https://www.bilibili.com/video/${v.bvid}")
+                            OverlayNav.playVideo(ctx, v.bvid, v.title)
                         }.padding(vertical = 6.dp)
                     ) {
                         Text(

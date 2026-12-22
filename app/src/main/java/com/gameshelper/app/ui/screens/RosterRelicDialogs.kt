@@ -110,7 +110,11 @@ internal fun RelicSlotDialog(
                     Spacer(Modifier.height(10.dp))
 
                     // 等级
-                    Text("等级 +${cur.level} / +$maxLv", color = TextPrimary, fontSize = 13.sp)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("强化等级", color = TextSecondary, fontSize = 12.sp)
+                        Spacer(Modifier.width(8.dp))
+                        Text("+${cur.level} / +$maxLv", color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                    }
                     Slider(
                         value = cur.level.toFloat(),
                         onValueChange = { v ->
@@ -127,12 +131,14 @@ internal fun RelicSlotDialog(
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { showMain = !showMain }.padding(vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("主词条", color = TextSecondary, fontSize = 13.sp, modifier = Modifier.width(64.dp))
+                        Text("主词条", color = TextSecondary, fontSize = 12.sp, modifier = Modifier.width(52.dp))
                         Text(
                             if (mainDef != null) "${HsrStats.typeLabel(mainDef.type)} ${HsrStats.formatAffixValue(mainDef.type, mainDef.base + mainDef.step * cur.level)}" else "未选择",
                             color = TextPrimary, fontSize = 13.sp, modifier = Modifier.weight(1f)
                         )
-                        Icon(AppIcons.Chevron, contentDescription = null, tint = Dim, modifier = Modifier.size(16.dp))
+                        Text("切换", color = Accent, fontSize = 11.sp)
+                        Spacer(Modifier.width(2.dp))
+                        Icon(AppIcons.Chevron, contentDescription = null, tint = Dim, modifier = Modifier.size(14.dp))
                     }
                     if (showMain) {
                         val options = HsrData.mainAffixes[piece.mainGroup] ?: emptyMap()
@@ -177,7 +183,7 @@ internal fun RelicSlotDialog(
                     Spacer(Modifier.height(8.dp))
                     // 副词条
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("副词条（${cur.subAffixes.size}/4）", color = TextPrimary, fontSize = 13.sp)
+                        Text("副词条 ${cur.subAffixes.size}/4 条", color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         Spacer(Modifier.weight(1f))
                         if (cur.subAffixes.isNotEmpty()) {
                             val maxPer = 1 + cur.level / 3
@@ -185,7 +191,7 @@ internal fun RelicSlotDialog(
                             val maxSum = maxOf(0, piece.rarity - 1) + r3
                             val targetSum = if (cur.subAffixes.size >= 4) maxOf(maxSum, cur.subAffixes.size) else cur.subAffixes.size
                             Text(
-                                "配满次数", color = Accent, fontSize = 12.sp,
+                                "补满到 $targetSum 次", color = Accent, fontSize = 12.sp,
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(6.dp))
                                     .clickable {
@@ -205,7 +211,7 @@ internal fun RelicSlotDialog(
                         }
                         if (cur.subAffixes.size < 4) {
                             Text(
-                                "＋ 添加", color = Accent, fontSize = 13.sp,
+                                "＋ 添加副词条", color = Accent, fontSize = 12.sp,
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(6.dp))
                                     .clickable {
@@ -227,36 +233,62 @@ internal fun RelicSlotDialog(
                     Spacer(Modifier.height(4.dp))
                     cur.subAffixes.forEachIndexed { idx, s ->
                         val def = HsrData.subAffixes[piece.subGroup]?.get(s.affix)
-                        Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                (if (def != null) HsrStats.typeLabel(def.type) else "?") + "  " + (if (def != null) HsrStats.formatAffixValue(def.type, def.base * s.count + def.step * s.step) else ""),
-                                color = TextPrimary, fontSize = 12.sp,
-                                modifier = Modifier.weight(1f).clip(RoundedCornerShape(6.dp)).clickable { pickSubIdx = idx }.padding(vertical = 4.dp)
-                            )
-                            SmallStepper("次", s.count, 1, 20) { nv ->
-                                val list = cur.subAffixes.toMutableList()
-                                list[idx] = s.copy(count = nv)
-                                relic = cur.copy(subAffixes = list)
+                        val typeName = if (def != null) HsrStats.typeLabel(def.type) else "未知词条"
+                        val valueText = if (def != null) HsrStats.formatAffixValue(def.type, def.base * s.count + def.step * s.step) else ""
+                        Column(
+                            Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                                .clip(RoundedCornerShape(10.dp)).background(AppSurfaceHi)
+                                .padding(horizontal = 9.dp, vertical = 7.dp)
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    typeName, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium,
+                                    modifier = Modifier.weight(1f).clip(RoundedCornerShape(6.dp))
+                                        .clickable { pickSubIdx = idx }.padding(vertical = 2.dp)
+                                )
+                                Text(valueText, color = Accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                Spacer(Modifier.width(8.dp))
+                                Text("更换", color = Accent, fontSize = 11.sp,
+                                    modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable { pickSubIdx = idx }
+                                        .padding(horizontal = 3.dp, vertical = 2.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text(
+                                    "删除", color = Dim, fontSize = 11.sp,
+                                    modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable {
+                                        val list = cur.subAffixes.toMutableList()
+                                        list.removeAt(idx)
+                                        relic = cur.copy(subAffixes = list)
+                                    }.padding(horizontal = 3.dp, vertical = 2.dp)
+                                )
                             }
-                            Spacer(Modifier.width(4.dp))
-                            SmallStepper("档", s.step, 0, 2 * s.count) { nv ->
-                                val list = cur.subAffixes.toMutableList()
-                                list[idx] = s.copy(step = nv)
-                                relic = cur.copy(subAffixes = list)
-                            }
-                            Spacer(Modifier.width(2.dp))
-                            Text(
-                                "✕", color = Dim, fontSize = 12.sp,
-                                modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable {
+                            Spacer(Modifier.height(4.dp))
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("命中次数", color = TextSecondary, fontSize = 11.sp)
+                                Spacer(Modifier.width(4.dp))
+                                SmallStepper("次", s.count, 1, 20) { nv ->
                                     val list = cur.subAffixes.toMutableList()
-                                    list.removeAt(idx)
+                                    list[idx] = s.copy(count = nv)
                                     relic = cur.copy(subAffixes = list)
-                                }.padding(horizontal = 5.dp, vertical = 4.dp)
-                            )
+                                }
+                                Spacer(Modifier.width(12.dp))
+                                Text("档位", color = TextSecondary, fontSize = 11.sp)
+                                Spacer(Modifier.width(4.dp))
+                                SmallStepper("档", s.step, 0, 2 * s.count) { nv ->
+                                    val list = cur.subAffixes.toMutableList()
+                                    list[idx] = s.copy(step = nv)
+                                    relic = cur.copy(subAffixes = list)
+                                }
+                            }
                         }
                     }
                     if (cur.subAffixes.isEmpty()) {
-                        Text("还没有副词条。+0 遗器可以为空，强化后按次数添加。", color = Dim, fontSize = 11.sp)
+                        Text("还没有副词条。+0 时可以为空；强化后点「添加副词条」，再填写每条的出现次数。", color = Dim, fontSize = 11.sp, lineHeight = 16.sp)
+                    } else {
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            "命中次数 = 该词条出现的总次数（初始 1 次，每次强化命中 +1）；档位 = 数值档位，0 为最低档、越高数值越大（每次命中最多 +2 档）。",
+                            color = Dim, fontSize = 10.sp, lineHeight = 15.sp
+                        )
                     }
 
                     // 套装效果

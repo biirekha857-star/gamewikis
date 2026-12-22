@@ -33,6 +33,7 @@ import com.gameshelper.app.ui.theme.Dim
 import com.gameshelper.app.ui.theme.TextPrimary
 import com.gameshelper.app.ui.theme.TextSecondary
 import com.gameshelper.app.wiki.WikiMeta
+import com.gameshelper.app.ui.components.pagePadding
 
 // ---------------- 工具箱首页 ----------------
 
@@ -105,7 +106,7 @@ fun ToolHubScreen(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(AppBg),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 32.dp)
+        contentPadding = PaddingValues(start = pagePadding(), end = pagePadding(), top = 12.dp, bottom = 32.dp)
     ) {
         if (onBack != null) {
             item(key = "top") { ScreenTopBar("工具箱", onBack = onBack) }

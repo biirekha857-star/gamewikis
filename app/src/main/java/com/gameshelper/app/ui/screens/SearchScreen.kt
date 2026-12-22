@@ -42,6 +42,7 @@ import com.gameshelper.app.ui.components.Hairline
 import com.gameshelper.app.ui.components.PageHeading
 import com.gameshelper.app.ui.components.SearchField
 import com.gameshelper.app.ui.components.SoftIcon
+import com.gameshelper.app.ui.components.WikiIcon
 import com.gameshelper.app.ui.theme.Accent
 import com.gameshelper.app.ui.theme.AppBg
 import com.gameshelper.app.ui.theme.Dim
@@ -52,6 +53,7 @@ import com.gameshelper.app.wiki.WikiFeatures
 import com.gameshelper.app.wiki.WikiMeta
 import com.gameshelper.app.wiki.WikiRepository
 import com.gameshelper.app.wiki.WikiTypes
+import com.gameshelper.app.ui.components.pagePadding
 
 /** 搜索页「全部」分类的取值。 */
 const val SEARCH_CATEGORY_ALL = "all"
@@ -88,6 +90,15 @@ fun SearchScreen(
         cat != SEARCH_CATEGORY_ALL -> categoryHits
         else -> emptyList()
     }
+    // 条目 id → 图标路径（与图鉴列表同一套图标）
+    val iconMap = remember(repo) {
+        buildMap {
+            runCatching { repo.listCharacters() }.getOrDefault(emptyList()).forEach { put("${WikiTypes.CHARACTER}:${it.id}", it.icon) }
+            runCatching { repo.listEquipment() }.getOrDefault(emptyList()).forEach { put("${WikiTypes.EQUIPMENT}:${it.id}", it.icon) }
+            runCatching { repo.listSets() }.getOrDefault(emptyList()).forEach { put("${WikiTypes.SET}:${it.id}", it.icon) }
+            runCatching { repo.listMaterials() }.getOrDefault(emptyList()).forEach { put("${WikiTypes.MATERIAL}:${it.id}", it.icon) }
+        }
+    }
     val tips = remember(repo) {
         listOfNotNull(
             repo.listCharacters().firstOrNull()?.name,
@@ -99,7 +110,7 @@ fun SearchScreen(
     }
 
     Column(Modifier.fillMaxSize().background(AppBg).imePadding()) {
-        Column(Modifier.padding(horizontal = 20.dp)) {
+        Column(Modifier.pagePadding()) {
             Spacer(Modifier.height(14.dp))
             PageHeading("EXPLORE DATABASE", "搜索资料", "支持名称、拼音首字母与分类筛选。")
             Spacer(Modifier.height(16.dp))
@@ -119,7 +130,7 @@ fun SearchScreen(
 
         when {
             q.isEmpty() && cat == SEARCH_CATEGORY_ALL -> {
-                Column(Modifier.padding(horizontal = 20.dp)) {
+                Column(Modifier.pagePadding()) {
                     Text(
                         "推荐查找",
                         color = TextSecondary,
@@ -137,7 +148,7 @@ fun SearchScreen(
                 }
             }
             rows.isEmpty() -> {
-                Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 26.dp)) {
+                Box(Modifier.fillMaxWidth().pagePadding().padding( vertical = 26.dp)) {
                     Text(
                         if (q.isNotEmpty()) "没有找到与「$q」相关的内容。\n试试更短的关键词，或切换分类。"
                         else "该分类暂无内容。",
@@ -150,7 +161,7 @@ fun SearchScreen(
             else -> {
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth(),
-                    contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp)
+                    contentPadding = PaddingValues(start = pagePadding(), end = pagePadding(), top = 4.dp, bottom = 24.dp)
                 ) {
                     item(key = "meta") {
                         Row(
@@ -179,7 +190,11 @@ fun SearchScreen(
                         }
                     }
                     itemsIndexed(rows, key = { i, h -> "${h.entityType}-${h.entityId}-$i" }) { i, hit ->
-                        SearchHitRow(hit, meta, showDivider = i != rows.lastIndex) { onOpenHit(hit) }
+                        SearchHitRow(
+                            hit, meta,
+                            iconPath = iconMap["${hit.entityType}:${hit.entityId}"].orEmpty(),
+                            showDivider = i != rows.lastIndex
+                        ) { onOpenHit(hit) }
                     }
                 }
             }
@@ -233,13 +248,31 @@ private fun iconFor(type: String): ImageVector = when (type) {
 }
 
 @Composable
-private fun SearchHitRow(hit: SearchHit, meta: WikiMeta, showDivider: Boolean, onClick: () -> Unit) {
+private fun SearchHitRow(hit: SearchHit, meta: WikiMeta, iconPath: String, showDivider: Boolean, onClick: () -> Unit) {
     Column(Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            SoftIcon(iconFor(hit.entityType), size = 36.dp)
+            when {
+                iconPath.isNotBlank() && hit.entityType == WikiTypes.CHARACTER -> WikiIcon(
+                    path = iconPath, width = 42.dp, height = 42.dp,
+                    placeholderText = hit.name, shape = RoundedCornerShape(10.dp), contentDescription = hit.name
+                )
+                iconPath.isNotBlank() && hit.entityType == WikiTypes.EQUIPMENT -> WikiIcon(
+                    path = iconPath, width = 36.dp, height = 48.dp,
+                    placeholderText = hit.name, shape = RoundedCornerShape(6.dp), fit = true, contentDescription = hit.name
+                )
+                iconPath.isNotBlank() && hit.entityType == WikiTypes.SET -> WikiIcon(
+                    path = iconPath, width = 36.dp, height = 36.dp,
+                    placeholderText = hit.name, shape = RoundedCornerShape(8.dp), fit = true, contentDescription = hit.name
+                )
+                iconPath.isNotBlank() && hit.entityType == WikiTypes.MATERIAL -> WikiIcon(
+                    path = iconPath, width = 34.dp, height = 34.dp,
+                    placeholderText = hit.name, shape = RoundedCornerShape(8.dp), fit = true, contentDescription = hit.name
+                )
+                else -> SoftIcon(iconFor(hit.entityType), size = 36.dp)
+            }
             Spacer(Modifier.width(11.dp))
             Column(Modifier.weight(1f)) {
                 Text(

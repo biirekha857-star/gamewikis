@@ -1,5 +1,6 @@
 package com.gameshelper.app.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,9 +31,13 @@ import com.gameshelper.app.ui.components.EquipmentRow
 import com.gameshelper.app.ui.components.FilterTab
 import com.gameshelper.app.ui.components.GuideRow
 import com.gameshelper.app.ui.components.MaterialRow
+import com.gameshelper.app.ui.components.EmptyStateCard
+import com.gameshelper.app.ui.components.PageHeading
 import com.gameshelper.app.ui.components.ScreenTopBar
+import com.gameshelper.app.ui.components.pagePadding
 import com.gameshelper.app.ui.components.SearchField
 import com.gameshelper.app.ui.components.SetRow
+import com.gameshelper.app.ui.theme.AppBg
 import com.gameshelper.app.ui.theme.TextSecondary
 import com.gameshelper.app.wiki.WikiMeta
 import com.gameshelper.app.wiki.WikiRepository
@@ -62,11 +67,14 @@ fun CharactersScreen(
             query = query
         )
     }
-    Column(Modifier.fillMaxSize()) {
+    val pad = pagePadding()
+    Column(Modifier.fillMaxSize().background(AppBg)) {
         ScreenTopBar(meta.unitLabel, onBack = onBack) {
             Text("${list.size} 位", color = TextSecondary, fontSize = 13.sp)
         }
-        Column(Modifier.padding(horizontal = 20.dp)) {
+        Column(Modifier.padding(horizontal = pad)) {
+            PageHeading("CHARACTERS", meta.unitLabel, "按稀有度、命途与属性筛选，支持拼音首字母搜索。")
+            Spacer(Modifier.height(12.dp))
             SearchField(query, { query = it }, "搜索角色名、首字母或拼音（如 kfk / kafuka）")
             Spacer(Modifier.height(6.dp))
             LabeledFilterRow("稀有", listOf(ALL, "5星", "4星"), rarity) { rarity = it }
@@ -74,7 +82,7 @@ fun CharactersScreen(
             LabeledFilterRow("属性", elements, element) { element = it }
         }
         if (list.isEmpty()) EmptyList("没有符合条件的${meta.unitLabel}") else {
-            LazyColumn(contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp)) {
+            LazyColumn(contentPadding = PaddingValues(start = pad, end = pad, top = 8.dp, bottom = 24.dp)) {
                 itemsIndexed(list, key = { _, c -> c.id }) { i, c ->
                     CharacterRow(c, showDivider = i != list.lastIndex) { onOpen(c.id) }
                 }
@@ -101,18 +109,21 @@ fun EquipmentScreen(
             query = query
         )
     }
-    Column(Modifier.fillMaxSize()) {
+    val pad = pagePadding()
+    Column(Modifier.fillMaxSize().background(AppBg)) {
         ScreenTopBar(meta.equipLabel, onBack = onBack) {
             Text("${list.size} 件", color = TextSecondary, fontSize = 13.sp)
         }
-        Column(Modifier.padding(horizontal = 20.dp)) {
+        Column(Modifier.padding(horizontal = pad)) {
+            PageHeading("LIGHTCONES", meta.equipLabel, "查看光锥属性、技能与适配说明。")
+            Spacer(Modifier.height(12.dp))
             SearchField(query, { query = it }, "搜索${meta.equipLabel}名、首字母或拼音（如 dyz / dangyizhe）")
             Spacer(Modifier.height(6.dp))
             LabeledFilterRow("稀有", listOf(ALL, "5星", "4星", "3星"), rarity) { rarity = it }
             LabeledFilterRow("命途", paths, path) { path = it }
         }
         if (list.isEmpty()) EmptyList("没有符合条件的${meta.equipLabel}") else {
-            LazyColumn(contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp)) {
+            LazyColumn(contentPadding = PaddingValues(start = pad, end = pad, top = 8.dp, bottom = 24.dp)) {
                 itemsIndexed(list, key = { _, e -> e.id }) { i, e ->
                     EquipmentRow(e, showDivider = i != list.lastIndex) { onOpen(e.id) }
                 }
@@ -137,17 +148,20 @@ fun SetsScreen(
             query = query
         )
     }
-    Column(Modifier.fillMaxSize()) {
+    val pad = pagePadding()
+    Column(Modifier.fillMaxSize().background(AppBg)) {
         ScreenTopBar(meta.setLabel, onBack = onBack) {
             Text("${list.size} 套", color = TextSecondary, fontSize = 13.sp)
         }
-        Column(Modifier.padding(horizontal = 20.dp)) {
+        Column(Modifier.padding(horizontal = pad)) {
+            PageHeading("RELICS", meta.setLabel, "查看套装效果与套装内单件。")
+            Spacer(Modifier.height(12.dp))
             SearchField(query, { query = it }, "搜索套装名、首字母或拼音、效果关键词")
             Spacer(Modifier.height(6.dp))
             LabeledFilterRow("类别", tabs, filter) { filter = it }
         }
         if (list.isEmpty()) EmptyList("没有符合条件的${meta.setLabel}") else {
-            LazyColumn(contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp)) {
+            LazyColumn(contentPadding = PaddingValues(start = pad, end = pad, top = 8.dp, bottom = 24.dp)) {
                 itemsIndexed(list, key = { _, s -> s.id }) { i, s ->
                     SetRow(s, showDivider = i != list.lastIndex) { onOpen(s.id) }
                 }
@@ -175,18 +189,21 @@ fun MaterialsScreen(
             query = query
         )
     }
-    Column(Modifier.fillMaxSize()) {
+    val pad = pagePadding()
+    Column(Modifier.fillMaxSize().background(AppBg)) {
         ScreenTopBar("材料", onBack = onBack) {
             Text("${list.size} 项", color = TextSecondary, fontSize = 13.sp)
         }
-        Column(Modifier.padding(horizontal = 20.dp)) {
+        Column(Modifier.padding(horizontal = pad)) {
+            PageHeading("MATERIALS", "材料", "升级、晋阶与行迹所需材料速查。")
+            Spacer(Modifier.height(12.dp))
             SearchField(query, { query = it }, "搜索材料名、首字母或拼音、类型、用途")
             Spacer(Modifier.height(6.dp))
             LabeledFilterRow("类型", tabs, filter) { filter = it }
             LabeledFilterRow("稀有", rarityTabs, rarity) { rarity = it }
         }
         if (list.isEmpty()) EmptyList("没有符合条件的材料") else {
-            LazyColumn(contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp)) {
+            LazyColumn(contentPadding = PaddingValues(start = pad, end = pad, top = 8.dp, bottom = 24.dp)) {
                 itemsIndexed(list, key = { _, m -> m.id }) { i, m ->
                     MaterialRow(m, showDivider = i != list.lastIndex) { onOpen(m.id) }
                 }
@@ -204,15 +221,18 @@ fun GuidesScreen(
 ) {
     var query by remember { mutableStateOf("") }
     val list = remember(repo, query) { repo.listGuides(query) }
-    Column(Modifier.fillMaxSize()) {
+    val pad = pagePadding()
+    Column(Modifier.fillMaxSize().background(AppBg)) {
         ScreenTopBar("攻略", onBack = onBack) {
             Text("${list.size} 篇", color = TextSecondary, fontSize = 13.sp)
         }
-        Column(Modifier.padding(horizontal = 20.dp)) {
+        Column(Modifier.padding(horizontal = pad)) {
+            PageHeading("GUIDES", "攻略", "按角色查看培养攻略与相关链接。")
+            Spacer(Modifier.height(12.dp))
             SearchField(query, { query = it }, "搜索角色攻略（名称 / 首字母 / 拼音）")
         }
         if (list.isEmpty()) EmptyList("没有符合条件的攻略") else {
-            LazyColumn(contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp)) {
+            LazyColumn(contentPadding = PaddingValues(start = pad, end = pad, top = 8.dp, bottom = 24.dp)) {
                 itemsIndexed(list, key = { _, g -> g.id }) { i, g ->
                     GuideRow(g, showDivider = i != list.lastIndex) { onOpenUrl(g.url) }
                 }
@@ -255,10 +275,9 @@ internal fun FilterRow(tabs: List<String>, selected: String, onSelect: (String) 
 
 @Composable
 internal fun EmptyList(text: String) {
-    Box(
-        modifier = Modifier.fillMaxSize().padding(32.dp),
-        contentAlignment = Alignment.Center
+    Column(
+        modifier = Modifier.fillMaxSize().pagePadding().padding(top = 16.dp)
     ) {
-        Text(text, color = TextSecondary, fontSize = 13.sp)
+        EmptyStateCard(title = text, hint = "试试换个关键词，或清空筛选条件。")
     }
 }

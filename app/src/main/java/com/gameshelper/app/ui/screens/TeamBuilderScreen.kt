@@ -41,7 +41,11 @@ import com.gameshelper.app.hsr.HsrData
 import com.gameshelper.app.hsr.HsrTeam
 import com.gameshelper.app.hsr.RosterStore
 import com.gameshelper.app.hsr.TeamStore
+import com.gameshelper.app.ui.components.EditorialCard
+import com.gameshelper.app.ui.components.EmptyStateCard
+import com.gameshelper.app.ui.components.PageHeading
 import com.gameshelper.app.ui.components.ScreenTopBar
+import com.gameshelper.app.ui.components.rememberPagePadding
 import com.gameshelper.app.ui.components.WikiIcon
 import com.gameshelper.app.ui.theme.Accent
 import androidx.compose.ui.graphics.Color
@@ -52,6 +56,7 @@ import com.gameshelper.app.ui.theme.Danger
 import com.gameshelper.app.ui.theme.Dim
 import com.gameshelper.app.ui.theme.TextPrimary
 import com.gameshelper.app.ui.theme.TextSecondary
+import com.gameshelper.app.ui.theme.AppBg
 import com.gameshelper.app.wiki.WikiRepository
 
 @Composable
@@ -66,35 +71,44 @@ fun TeamBuilderScreen(
     var editing by remember { mutableStateOf<HsrTeam?>(null) }
     var creating by remember { mutableStateOf(false) }
     val teams = remember(ver) { teamStore.teams.toList() }
+    val pad = rememberPagePadding()
 
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().background(AppBg)) {
         ScreenTopBar("编队", onBack = onBack, trailing = {
             TextButton(onClick = { creating = true }) {
                 Text("新建编队", color = Accent, fontSize = 14.sp, fontWeight = FontWeight.Medium)
             }
         })
         if (teams.isEmpty()) {
-            Column(
-                Modifier.fillMaxSize().padding(horizontal = 32.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Text("还没有编队", color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    "把「角色」里录入的角色编成 4 人队伍，存多套编队，\n之后可直接带到行动轴使用。",
-                    color = TextSecondary, fontSize = 13.sp, lineHeight = 20.sp
+            Column(Modifier.padding(horizontal = pad)) {
+                PageHeading("TEAMS", "编队", "把常用阵容存下来，一键带到行动轴。")
+                Spacer(Modifier.height(18.dp))
+                EmptyStateCard(
+                    title = "还没有编队",
+                    hint = "把「我的角色」里的角色编成 4 人队伍，存多套方案，之后可直接带到行动轴使用。",
+                    actionText = "新建编队",
+                    onAction = { creating = true }
                 )
             }
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 32.dp)
+                contentPadding = PaddingValues(start = pad, end = pad, top = 4.dp, bottom = 32.dp)
             ) {
+                item {
+                    PageHeading("TEAMS", "编队", "共 ${teams.size} 支 · 点击编辑，或直接带去行动轴。")
+                    Spacer(Modifier.height(16.dp))
+                }
                 items(teams, key = { it.id }) { team ->
                     val active = team.id == teamStore.activeTeamId
                     Column(
-                        Modifier.fillMaxWidth().clickable { editing = team }.padding(vertical = 12.dp)
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 10.dp)
+                            .clip(RoundedCornerShape(15.dp))
+                            .background(com.gameshelper.app.ui.theme.AppSurface)
+                            .clickable { editing = team }
+                            .padding(horizontal = 14.dp, vertical = 12.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(team.name, color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
@@ -132,7 +146,6 @@ fun TeamBuilderScreen(
                         }
                         Text(names.joinToString("  /  "), color = TextSecondary, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    Box(Modifier.fillMaxWidth().height(1.dp).background(AppBorder))
                 }
             }
         }
@@ -214,7 +227,6 @@ private fun TeamEditDialog(
                         Text(nm, color = if (cid != null) TextPrimary else Dim, fontSize = 14.sp, modifier = Modifier.weight(1f))
                         Text("选择", color = Accent, fontSize = 12.sp)
                     }
-                    Box(Modifier.fillMaxWidth().height(1.dp).background(AppBorder))
                     val cid2 = slots[i]
                     val bs = cid2?.let { rosterStore.get(it)?.builds } ?: emptyList()
                     if (bs.isNotEmpty()) {

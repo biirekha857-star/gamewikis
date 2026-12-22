@@ -49,6 +49,7 @@ import com.gameshelper.app.ui.theme.Gold
 import com.gameshelper.app.ui.theme.TextPrimary
 import com.gameshelper.app.ui.theme.TextSecondary
 import kotlin.math.ceil
+import com.gameshelper.app.ui.components.pagePadding
 
 @Composable
 fun GachaPlanScreen(onBack: () -> Unit) {
@@ -62,7 +63,7 @@ fun GachaPlanScreen(onBack: () -> Unit) {
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(AppBg),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 32.dp)
+        contentPadding = PaddingValues(start = pagePadding(), end = pagePadding(), top = 4.dp, bottom = 32.dp)
     ) {
         item { ScreenTopBar("抽卡规划", onBack = onBack) }
         item {

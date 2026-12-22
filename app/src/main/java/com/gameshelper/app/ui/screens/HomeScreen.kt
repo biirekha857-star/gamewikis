@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -54,6 +55,7 @@ import com.gameshelper.app.ui.theme.TextSecondary
 import com.gameshelper.app.wiki.WikiFeatures
 import com.gameshelper.app.wiki.WikiMeta
 import com.gameshelper.app.wiki.WikiTypes
+import com.gameshelper.app.ui.components.pagePadding
 
 @Composable
 fun HomeScreen(
@@ -68,7 +70,7 @@ fun HomeScreen(
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(AppBg),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 32.dp)
+        contentPadding = PaddingValues(start = pagePadding(), end = pagePadding(), top = 10.dp, bottom = 32.dp)
     ) {
         item { BrandBar(meta, onOpenPacks) }
         item { Spacer(Modifier.height(4.dp)) }
@@ -118,7 +120,7 @@ fun HomeScreen(
 @Composable
 private fun BrandBar(meta: WikiMeta, onOpenPacks: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().height(52.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(

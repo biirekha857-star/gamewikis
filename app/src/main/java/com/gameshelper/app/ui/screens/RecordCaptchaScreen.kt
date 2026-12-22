@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.gameshelper.app.ui.components.ScreenTopBar
+import com.gameshelper.app.ui.components.pagePadding
 import com.gameshelper.app.ui.theme.AppBg
 import com.gameshelper.app.ui.theme.Danger
 import com.gameshelper.app.ui.theme.TextSecondary
@@ -56,14 +57,14 @@ fun RecordCaptchaScreen(
             color = TextSecondary,
             fontSize = 12.sp,
             lineHeight = 18.sp,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 4.dp)
+            modifier = Modifier.pagePadding().padding(top = 4.dp, bottom = 4.dp)
         )
         error?.let {
             Text(
                 it,
                 color = Danger,
                 fontSize = 12.sp,
-                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp)
+                modifier = Modifier.pagePadding().padding(top = 4.dp)
             )
         }
         AndroidView(

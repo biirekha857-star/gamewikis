@@ -71,6 +71,7 @@ import com.gameshelper.app.wiki.WikiBuild
 import com.gameshelper.app.wiki.WikiLoadout
 import com.gameshelper.app.wiki.WikiRepository
 import java.util.Locale
+import com.gameshelper.app.ui.components.pagePadding
 
 private data class CharRelicSummary(
     val rc: RosterCharacter,
@@ -162,7 +163,7 @@ private fun RelicScoreOverview(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(AppBg),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 32.dp)
+        contentPadding = PaddingValues(start = pagePadding(), end = pagePadding(), top = 4.dp, bottom = 32.dp)
     ) {
         item { ScreenTopBar("遗器评分", onBack = onBack) }
         item {
@@ -306,7 +307,7 @@ private fun RelicScoreDetail(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(AppBg),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 32.dp)
+        contentPadding = PaddingValues(start = pagePadding(), end = pagePadding(), top = 4.dp, bottom = 32.dp)
     ) {
         item { ScreenTopBar("$chName · 遗器评分", onBack = onBack) }
         item {

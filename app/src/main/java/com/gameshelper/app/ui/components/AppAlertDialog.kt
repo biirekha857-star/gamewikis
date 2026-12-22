@@ -1,7 +1,6 @@
 package com.gameshelper.app.ui.components
 
 import androidx.compose.material3.AlertDialog as M3AlertDialog
-import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -9,7 +8,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.dp
+import com.gameshelper.app.ui.theme.AppBg
+import com.gameshelper.app.ui.theme.AppSurface
+import com.gameshelper.app.ui.theme.Ink
+import com.gameshelper.app.ui.theme.InkMuted
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -30,9 +36,10 @@ fun AlertDialog(
     dismissButton: @Composable (() -> Unit)? = null,
     title: @Composable (() -> Unit)? = null,
     text: @Composable (() -> Unit)? = null,
-    containerColor: Color = AlertDialogDefaults.containerColor,
-    titleContentColor: Color = AlertDialogDefaults.titleContentColor,
-    textContentColor: Color = AlertDialogDefaults.textContentColor,
+    containerColor: Color = AppSurface,
+    titleContentColor: Color = Ink,
+    textContentColor: Color = InkMuted,
+    shape: Shape = RoundedCornerShape(20.dp),
     properties: DialogProperties = DialogProperties()
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -62,6 +69,7 @@ fun AlertDialog(
             containerColor = containerColor,
             titleContentColor = titleContentColor,
             textContentColor = textContentColor,
+            shape = shape,
             properties = properties
         )
     }

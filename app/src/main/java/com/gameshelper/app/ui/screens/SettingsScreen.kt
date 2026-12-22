@@ -49,6 +49,7 @@ import com.gameshelper.app.ui.theme.TextPrimary
 import com.gameshelper.app.ui.theme.TextSecondary
 import com.gameshelper.app.wiki.WikiMeta
 import kotlin.math.roundToInt
+import com.gameshelper.app.ui.components.pagePadding
 
 @Composable
 fun SettingsScreen(
@@ -77,7 +78,7 @@ fun SettingsScreen(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(AppBg),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 32.dp)
+        contentPadding = PaddingValues(start = pagePadding(), end = pagePadding(), top = 14.dp, bottom = 32.dp)
     ) {
         item {
             PageHeading("PREFERENCES", "设置", "按自己的习惯调整使用体验。")
