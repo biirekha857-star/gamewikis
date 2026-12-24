@@ -12713,6 +12713,414 @@
     }
    ]
   },
+  "1514": {
+   "attacks": {
+    "base": [
+     "basic",
+     "skill",
+     "ultimate"
+    ]
+   },
+   "axisEntries": [
+    {
+     "categories": [
+      "summon"
+     ],
+     "enemyDependent": false,
+     "id": "151404",
+     "name": "邦布帮帮",
+     "params": [
+      200,
+      6,
+      1
+     ],
+     "source": "skill"
+    },
+    {
+     "categories": [
+      "extraTurn"
+     ],
+     "enemyDependent": false,
+     "id": "151405",
+     "name": "零号连线",
+     "params": [
+      2,
+      3
+     ],
+     "source": "skill"
+    },
+    {
+     "categories": [
+      "energy"
+     ],
+     "enemyDependent": false,
+     "id": "151407",
+     "name": "狩猎巡游",
+     "params": [
+      20,
+      3,
+      10,
+      0.5
+     ],
+     "source": "skill"
+    },
+    {
+     "categories": [
+      "advance"
+     ],
+     "enemyDependent": false,
+     "id": "1514102",
+     "name": "潜水状态",
+     "params": [
+      3,
+      0.1,
+      2
+     ],
+     "source": "trace"
+    },
+    {
+     "categories": [
+      "advance"
+     ],
+     "enemyDependent": false,
+     "id": "151401",
+     "name": "情绪整装待发",
+     "params": [
+      0.25,
+      4,
+      0.2
+     ],
+     "rank": 1,
+     "source": "rank"
+    },
+    {
+     "categories": [
+      "extraTurn"
+     ],
+     "enemyDependent": false,
+     "id": "151406",
+     "name": "吃饱睡饱免打扰",
+     "params": [
+      1,
+      2,
+      6,
+      0.2
+     ],
+     "rank": 6,
+     "source": "rank"
+    }
+   ],
+   "element": "Ice",
+   "energyGains": {
+    "BPSkill": 30,
+    "Normal": 20,
+    "Ultra": 5
+   },
+   "energyMax": 240,
+   "hasMemosprite": false,
+   "path": "Warrior",
+   "rarity": 5,
+   "skillPoints": {
+    "base": {
+     "Skill01": [
+      0,
+      1
+     ],
+     "Skill02": [
+      1,
+      0
+     ],
+     "Skill11": [
+      0,
+      0
+     ],
+     "Skill12": [
+      0,
+      0
+     ],
+     "Skill13": [
+      0,
+      0
+     ],
+     "Skill14": [
+      0,
+      0
+     ]
+    }
+   },
+   "speedBase": 96,
+   "toughness": [
+    {
+     "id": "151401",
+     "name": "利齿修剪法",
+     "stance": [
+      30,
+      0,
+      0
+     ],
+     "type": "Normal"
+    },
+    {
+     "id": "151402",
+     "name": "暴风雪特调",
+     "splits": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.6
+     ],
+     "stance": [
+      60,
+      0,
+      30
+     ],
+     "type": "BPSkill"
+    },
+    {
+     "id": "151403",
+     "name": "欢迎来到冰河纪",
+     "stance": [
+      0,
+      60,
+      0
+     ],
+     "type": "Ultra"
+    },
+    {
+     "id": "151404",
+     "name": "邦布帮帮",
+     "stance": [
+      30,
+      0,
+      0
+     ],
+     "type": null
+    },
+    {
+     "id": "151406",
+     "name": "攻击",
+     "stance": [
+      30,
+      0,
+      0
+     ],
+     "type": "MazeNormal"
+    },
+    {
+     "id": "151407",
+     "name": "狩猎巡游",
+     "stance": [
+      60,
+      0,
+      0
+     ],
+     "type": "Maze"
+    },
+    {
+     "id": "151408",
+     "name": "冰海潜游式",
+     "stance": [
+      60,
+      0,
+      30
+     ],
+     "type": "Normal"
+    },
+    {
+     "id": "151410",
+     "name": "冰海潜游式",
+     "stance": [
+      60,
+      0,
+      30
+     ],
+     "type": "Normal"
+    },
+    {
+     "id": "151412",
+     "name": "利齿修剪法",
+     "stance": [
+      30,
+      0,
+      0
+     ],
+     "type": "Normal"
+    },
+    {
+     "id": "151418",
+     "name": "冰海潜游式",
+     "stance": [
+      60,
+      0,
+      30
+     ],
+     "type": "Normal"
+    }
+   ]
+  },
+  "1515": {
+   "attacks": {
+    "base": [
+     "basic",
+     "ultimate"
+    ]
+   },
+   "axisEntries": [
+    {
+     "categories": [
+      "extraTurn",
+      "energy"
+     ],
+     "enemyDependent": false,
+     "id": "151505",
+     "name": "零号连线",
+     "params": [
+      40
+     ],
+     "source": "skill"
+    },
+    {
+     "categories": [
+      "energy"
+     ],
+     "enemyDependent": false,
+     "id": "1515102",
+     "name": "鎏金乐章",
+     "params": [
+      10
+     ],
+     "source": "trace"
+    },
+    {
+     "categories": [
+      "energy"
+     ],
+     "enemyDependent": false,
+     "id": "151501",
+     "name": "用鼓点，让群星律动",
+     "params": [
+      0.24,
+      20
+     ],
+     "rank": 1,
+     "source": "rank"
+    },
+    {
+     "categories": [
+      "energy"
+     ],
+     "enemyDependent": false,
+     "id": "151506",
+     "name": "直到舞台亮灯",
+     "params": [
+      0.2,
+      240,
+      4,
+      10
+     ],
+     "rank": 6,
+     "source": "rank"
+    }
+   ],
+   "element": "Quantum",
+   "energyGains": {
+    "BPSkill": 30,
+    "Normal": 20,
+    "Ultra": 5
+   },
+   "energyMax": 240,
+   "hasMemosprite": false,
+   "path": "Shaman",
+   "rarity": 5,
+   "skillPoints": {
+    "base": {
+     "Skill01": [
+      0,
+      1
+     ],
+     "Skill02": [
+      1,
+      0
+     ],
+     "Skill11": [
+      0,
+      1
+     ],
+     "Skill12": [
+      0,
+      1
+     ],
+     "Skill13": [
+      0,
+      1
+     ]
+    }
+   },
+   "speedBase": 99,
+   "toughness": [
+    {
+     "id": "151501",
+     "name": "旋足，跃动轻音",
+     "stance": [
+      30,
+      0,
+      0
+     ],
+     "type": "Normal"
+    },
+    {
+     "id": "151503",
+     "name": "星夜的安可曲",
+     "stance": [
+      0,
+      60,
+      0
+     ],
+     "type": "Ultra"
+    },
+    {
+     "id": "151506",
+     "name": "攻击",
+     "stance": [
+      30,
+      0,
+      0
+     ],
+     "type": "MazeNormal"
+    },
+    {
+     "id": "151508",
+     "name": "高歌，倾落华彩",
+     "stance": [
+      0,
+      60,
+      0
+     ],
+     "type": "Normal"
+    },
+    {
+     "id": "151510",
+     "name": "高歌，倾落华彩",
+     "stance": [
+      0,
+      60,
+      0
+     ],
+     "type": "Normal"
+    },
+    {
+     "id": "151512",
+     "name": "共舞，跃动轻音",
+     "stance": [
+      60,
+      0,
+      30
+     ],
+     "type": "Normal"
+    }
+   ]
+  },
   "8001": {
    "attacks": {
     "base": [
@@ -19752,6 +20160,91 @@
    "path": "Elation",
    "rarity": 5
   },
+  "23066": {
+   "categories": [
+    "energy"
+   ],
+   "enemyDependent": false,
+   "params": [
+    [
+     0.24,
+     0.2,
+     0.12,
+     0.12,
+     0.12
+    ],
+    [
+     0.28,
+     0.23,
+     0.14,
+     0.14,
+     0.14
+    ],
+    [
+     0.32,
+     0.26,
+     0.16,
+     0.16,
+     0.16
+    ],
+    [
+     0.36,
+     0.29,
+     0.18,
+     0.18,
+     0.18
+    ],
+    [
+     0.4,
+     0.32,
+     0.2,
+     0.2,
+     0.2
+    ]
+   ],
+   "path": "Warrior",
+   "rarity": 5
+  },
+  "23067": {
+   "categories": [
+    "advance"
+   ],
+   "enemyDependent": false,
+   "params": [
+    [
+     0.36,
+     0.24,
+     0.4,
+     4
+    ],
+    [
+     0.45,
+     0.24,
+     0.5,
+     4
+    ],
+    [
+     0.54,
+     0.24,
+     0.6,
+     4
+    ],
+    [
+     0.63,
+     0.24,
+     0.7,
+     4
+    ],
+    [
+     0.72,
+     0.24,
+     0.8,
+     4
+    ]
+   ],
+   "path": "Shaman",
+   "rarity": 5
+  },
   "24000": {
    "categories": [],
    "enemyDependent": false,
@@ -20032,7 +20525,7 @@
  },
  "meta": {
   "channel": "live",
-  "dataVersion": "4.7",
+  "dataVersion": "4.8",
   "name": "全角色轴的结构化数据",
   "note": "只有数值和关键词分类，分类用于估算工作量，不等于机制规则。",
   "source": "游戏资料"

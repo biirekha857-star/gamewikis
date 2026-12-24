@@ -365,7 +365,8 @@
    "rank": 6,
    "name": "眠于银河之下",
    "text": "天赋每回合减少的蓄能层数降低1。",
-   "icon": "/modules/honkai-star-rail/assets/eidolons/1009-6.webp"
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1009-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1009-6-art.webp"
   }
  ],
  "1013": [
@@ -4192,6 +4193,94 @@
    "text": "施放欢愉技时，使自身暴击伤害提高100%，持续3回合。",
    "icon": "/modules/honkai-star-rail/assets/eidolons/8009-6.webp",
    "image": "/modules/honkai-star-rail/assets/eidolons/8009-6-art.webp"
+  }
+ ],
+ "1514": [
+  {
+   "rank": 1,
+   "name": "情绪整装待发",
+   "text": "艾莲回合开始时获得4点【咬合力】，艾莲施放【冰海潜游式】时，本次【冰海潜游式】造成的所有伤害的冰属性抗性穿透提高 20%。若本次【冰海潜游式】消耗了6点【咬合力】，本次攻击结束后艾莲行动提前25%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1514-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1514-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "对镜子捏出笑脸",
+   "text": "艾莲施放【冰海潜游式】后，【鲨牙布】立即施放一次追加攻击。【鲨牙布】每次施放攻击时使艾莲额外获得1点【咬合力】，并使艾莲下一次【冰海潜游式】造成的所有伤害的暴击伤害提高40%，该效果不可叠加。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1514-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1514-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "清晨是糖果味的",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1514-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1514-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "总之，将爱心奉上",
+   "text": "艾莲施放【冰海潜游式】时，本次【冰海潜游式】造成的所有伤害无视目标 24%的防御力。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1514-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1514-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "放学后，游入海洋",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1514-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1514-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "吃饱睡饱免打扰",
+   "text": "艾莲施放【冰海潜游式】时，本次【冰海潜游式】造成的所有伤害冰属性抗性穿透提高20%。艾莲施放终结技后，获得1层【狂宴时刻】，【狂宴时刻】的持有上限为2层。持有【狂宴时刻】时，艾莲回合结束或【零号连线】结束后，立即消耗1层【狂宴时刻】，使艾莲获得1个可插入施放终结技的额外回合，并获得6点【咬合力】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1514-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1514-6-art.webp"
+  }
+ ],
+ "1515": [
+  {
+   "rank": 1,
+   "name": "用鼓点，让群星律动",
+   "text": "结界持续期间，我方角色施放造成普攻伤害的攻击后，对命中目标中当前生命值最高的目标额外造成1次等同于本次攻击总伤害值24%的真实伤害。行迹【鎏金乐章】的能量恢复效果提高至20点。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1515-1.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1515-1-art.webp"
+  },
+  {
+   "rank": 2,
+   "name": "夕阳落入她眼眸",
+   "text": "战技使我方全体目标的攻击力额外提高，提高数值等同于耀嘉音攻击力的12%。每个【切分音】额外使我方全体目标暴击伤害提高4%，最多提高40%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1515-2.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1515-2-art.webp"
+  },
+  {
+   "rank": 3,
+   "name": "嘘~不要告诉风儿",
+   "text": "战技等级+2，最多不超过15级；天赋等级+2，最多不超过15级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1515-3.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1515-3-art.webp"
+  },
+  {
+   "rank": 4,
+   "name": "一人的日子两面微糊",
+   "text": "【高歌，倾落华彩】的伤害倍率提高原倍率的60%，终结技的伤害倍率提高原倍率的100%。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1515-4.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1515-4-art.webp"
+  },
+  {
+   "rank": 5,
+   "name": "刻录灵魂的唱针",
+   "text": "终结技等级+2，最多不超过15级；普攻等级+1，最多不超过10级。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1515-5.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1515-5-art.webp"
+  },
+  {
+   "rank": 6,
+   "name": "直到舞台亮灯",
+   "text": "结界持续期间，我方全体目标全属性抗性穿透提高20%。耀嘉音施放终结技后固定恢复240点能量，每施放4次终结技后可再次触发该效果。战斗开始时，耀嘉音获得10个【切分音】。",
+   "icon": "/modules/honkai-star-rail/assets/eidolons/1515-6.webp",
+   "image": "/modules/honkai-star-rail/assets/eidolons/1515-6-art.webp"
   }
  ]
 }

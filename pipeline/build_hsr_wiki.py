@@ -10,7 +10,7 @@
 输出:     packs_src/hsr/hsr_wiki.db（由 scripts/build_pack.py 打包后发布到 GitHub Releases）
 数据源:   https://wiki.biligame.com/sr/  (MediaWiki API, 只读公开页面)
 """
-import os, sys, json, re, time, sqlite3, hashlib, html
+import os, sys, json, re, time, random, sqlite3, hashlib, html
 from datetime import datetime, timezone, timedelta
 
 import requests
@@ -22,13 +22,13 @@ PAGES_CACHE = os.path.join(CACHE, "pages.json")
 OUT_DB = os.path.join(ROOT, "packs_src", "hsr", "hsr_wiki.db")
 
 API = "https://wiki.biligame.com/sr/api.php"
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
 REF = "https://wiki.biligame.com/sr/%E9%A6%96%E9%A1%B5"
 
 GAME_ID = "hsr"
 GAME_NAME = "崩坏：星穹铁道"
 SHORT_NAME = "星铁"
-PACK_VERSION = "2026.12.19.7"
+PACK_VERSION = "2026.12.24.1"
 SCHEMA_VERSION = 7
 SOURCE = "BWIKI · 崩坏：星穹铁道WIKI"
 SOURCE_URL = "https://wiki.biligame.com/sr/"
@@ -44,11 +44,27 @@ CATEGORIES = {
 }
 
 SESSION = requests.Session()
-SESSION.headers.update({"User-Agent": UA, "Referer": REF})
+SESSION.headers.update({
+    "User-Agent": UA,
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "zh-CN,zh;q=0.9",
+    "Referer": REF,
+    "sec-ch-ua": '"Chromium";v="142", "Google Chrome";v="142", "Not?A_Brand";v="24"',
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": '"Windows"',
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-origin",
+})
 
 
 def log(*a):
     print(*a, flush=True)
+
+
+def _jitter(lo, hi):
+    """随机区间 [lo, hi]，用于把请求节拍打散，避免固定间隔被识别。"""
+    return lo + (hi - lo) * random.random()
 
 
 def api(params, tries=8, delay=1.2):
@@ -56,7 +72,10 @@ def api(params, tries=8, delay=1.2):
     p.update(params)
     last = None
     for i in range(tries):
-        time.sleep(delay * (1 + i * 0.4))
+        if i:
+            time.sleep(_jitter(1.5, 2.6) * (1 + i * 0.7))
+        else:
+            time.sleep(_jitter(0.8, 1.6))
         try:
             r = SESSION.get(API, params=p, timeout=45)
             ct = r.headers.get("content-type", "")
@@ -71,6 +90,7 @@ def api(params, tries=8, delay=1.2):
 def warm():
     try:
         SESSION.get(REF, timeout=20)
+        time.sleep(_jitter(0.6, 1.4))
     except Exception:
         pass
 

@@ -1,5 +1,472 @@
 [
  {
+  "id": "1514",
+  "name": "艾莲",
+  "rarity": 5,
+  "path": "Warrior",
+  "pathName": "毁灭",
+  "element": "Ice",
+  "elementName": "冰",
+  "baseSpeed": 96,
+  "traceSpeed": 5.0,
+  "traceSpeedPct": 0.0,
+  "traceSpeedDetails": [
+   {
+    "name": "速度强化",
+    "kind": "flat",
+    "value": 2.0
+   },
+   {
+    "name": "速度强化",
+    "kind": "flat",
+    "value": 3.0
+   }
+  ],
+  "effectiveBaseSpeed": 101.0,
+  "promotions": [
+   {
+    "hp": [
+     163.68,
+     8.184
+    ],
+    "atk": [
+     102.96,
+     5.148
+    ],
+    "def": [
+     72.6,
+     3.63
+    ],
+    "spd": 96,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     229.152,
+     8.184
+    ],
+    "atk": [
+     144.144,
+     5.148
+    ],
+    "def": [
+     101.64,
+     3.63
+    ],
+    "spd": 96,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     294.624,
+     8.184
+    ],
+    "atk": [
+     185.328,
+     5.148
+    ],
+    "def": [
+     130.68,
+     3.63
+    ],
+    "spd": 96,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     360.096,
+     8.184
+    ],
+    "atk": [
+     226.512,
+     5.148
+    ],
+    "def": [
+     159.72,
+     3.63
+    ],
+    "spd": 96,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     425.568,
+     8.184
+    ],
+    "atk": [
+     267.696,
+     5.148
+    ],
+    "def": [
+     188.76,
+     3.63
+    ],
+    "spd": 96,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     491.04,
+     8.184
+    ],
+    "atk": [
+     308.88,
+     5.148
+    ],
+    "def": [
+     217.8,
+     3.63
+    ],
+    "spd": 96,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     556.512,
+     8.184
+    ],
+    "atk": [
+     350.064,
+     5.148
+    ],
+    "def": [
+     246.84,
+     3.63
+    ],
+    "spd": 96,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   }
+  ],
+  "statTraces": {
+   "1514201": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.027
+    }
+   ],
+   "1514202": [
+    {
+     "type": "IceAddedRatio",
+     "value": 0.032
+    }
+   ],
+   "1514203": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.027
+    }
+   ],
+   "1514204": [
+    {
+     "type": "SpeedDelta",
+     "value": 2
+    }
+   ],
+   "1514205": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.04
+    }
+   ],
+   "1514206": [
+    {
+     "type": "IceAddedRatio",
+     "value": 0.048
+    }
+   ],
+   "1514207": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.04
+    }
+   ],
+   "1514208": [
+    {
+     "type": "SpeedDelta",
+     "value": 3
+    }
+   ],
+   "1514209": [
+    {
+     "type": "IceAddedRatio",
+     "value": 0.064
+    }
+   ],
+   "1514210": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.053
+    }
+   ]
+  },
+  "contentId": 8174,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1514.webp",
+  "releaseOrder": 0,
+  "effects": [
+   {
+    "source": "星魂",
+    "name": "情绪整装待发",
+    "kind": "advance",
+    "value": 25.0,
+    "apply": "self",
+    "durationTurns": 0,
+    "maxStacks": 0,
+    "rank": 1,
+    "superimpose": null,
+    "text": "若本次【冰海潜游式】消耗了6点【咬合力】，本次攻击结束后艾莲行动提前25%"
+   },
+   {
+    "source": "行迹",
+    "name": "潜水状态",
+    "kind": "advance",
+    "value": 10.0,
+    "apply": "self",
+    "durationTurns": 0,
+    "maxStacks": 0,
+    "rank": null,
+    "superimpose": null,
+    "text": "当【咬合力】达到上限后，艾莲每额外获得 1 点【咬合力】，使艾莲行动提前 10%，该效果艾莲每回合可触发2次，艾莲自身回合结束时重置该次数"
+   }
+  ],
+  "recommendedCones": [
+   "23066",
+   "24000",
+   "23015"
+  ],
+  "signatureCone": "23066",
+  "nameEn": "Ellen",
+  "order": 0,
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1514.webp"
+ },
+ {
+  "id": "1515",
+  "name": "耀嘉音",
+  "rarity": 5,
+  "path": "Shaman",
+  "pathName": "同谐",
+  "element": "Quantum",
+  "elementName": "量子",
+  "baseSpeed": 99,
+  "traceSpeed": 5.0,
+  "traceSpeedPct": 0.0,
+  "traceSpeedDetails": [
+   {
+    "name": "速度强化",
+    "kind": "flat",
+    "value": 2.0
+   },
+   {
+    "name": "速度强化",
+    "kind": "flat",
+    "value": 3.0
+   }
+  ],
+  "effectiveBaseSpeed": 104.0,
+  "promotions": [
+   {
+    "hp": [
+     168.96,
+     8.448
+    ],
+    "atk": [
+     89.76,
+     4.488
+    ],
+    "def": [
+     62.7,
+     3.135
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     236.544,
+     8.448
+    ],
+    "atk": [
+     125.664,
+     4.488
+    ],
+    "def": [
+     87.78,
+     3.135
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     304.128,
+     8.448
+    ],
+    "atk": [
+     161.568,
+     4.488
+    ],
+    "def": [
+     112.86,
+     3.135
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     371.712,
+     8.448
+    ],
+    "atk": [
+     197.472,
+     4.488
+    ],
+    "def": [
+     137.94,
+     3.135
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     439.296,
+     8.448
+    ],
+    "atk": [
+     233.376,
+     4.488
+    ],
+    "def": [
+     163.02,
+     3.135
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     506.88,
+     8.448
+    ],
+    "atk": [
+     269.28,
+     4.488
+    ],
+    "def": [
+     188.1,
+     3.135
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     574.464,
+     8.448
+    ],
+    "atk": [
+     305.184,
+     4.488
+    ],
+    "def": [
+     213.18,
+     3.135
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   }
+  ],
+  "statTraces": {
+   "1515201": [
+    {
+     "type": "QuantumAddedRatio",
+     "value": 0.032
+    }
+   ],
+   "1515202": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.04
+    }
+   ],
+   "1515203": [
+    {
+     "type": "QuantumAddedRatio",
+     "value": 0.032
+    }
+   ],
+   "1515204": [
+    {
+     "type": "SpeedDelta",
+     "value": 2
+    }
+   ],
+   "1515205": [
+    {
+     "type": "QuantumAddedRatio",
+     "value": 0.048
+    }
+   ],
+   "1515206": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.06
+    }
+   ],
+   "1515207": [
+    {
+     "type": "QuantumAddedRatio",
+     "value": 0.048
+    }
+   ],
+   "1515208": [
+    {
+     "type": "SpeedDelta",
+     "value": 3
+    }
+   ],
+   "1515209": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.08
+    }
+   ],
+   "1515210": [
+    {
+     "type": "QuantumAddedRatio",
+     "value": 0.064
+    }
+   ]
+  },
+  "contentId": 8175,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1515.webp",
+  "releaseOrder": 1,
+  "effects": [],
+  "recommendedCones": [
+   "23067",
+   "21018",
+   "23038"
+  ],
+  "signatureCone": "23067",
+  "nameEn": "Astra Yao",
+  "order": 1,
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1515.webp"
+ },
+ {
   "id": "1511",
   "name": "星神★阿哈",
   "rarity": 5,
@@ -207,10 +674,21 @@
    ]
   },
   "contentId": 8099,
-  "icon": "/modules/honkai-star-rail/assets/19fb68de845693f3.webp",
-  "splash": "/modules/honkai-star-rail/assets/fb6aac140eecb1be.webp",
-  "releaseOrder": 0,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1511.webp",
+  "releaseOrder": 6,
   "effects": [
+   {
+    "source": "技能",
+    "name": "啊哈！宇宙笑点大爆炸",
+    "kind": "advance",
+    "value": 20.0,
+    "apply": "self",
+    "durationTurns": 3,
+    "maxStacks": 0,
+    "rank": null,
+    "superimpose": null,
+    "text": "使阿哈行动提前20%，星神★阿哈获得【欢愉万相】状态，持续3回合，星神★阿哈每回合开始时持续回合数减1"
+   },
    {
     "source": "星魂",
     "name": "因为神说：你就是欢愉",
@@ -222,18 +700,6 @@
     "rank": 6,
     "superimpose": null,
     "text": "星神★阿哈首次施放终结技后，使阿哈行动提前100%并获得100笑点"
-   },
-   {
-    "source": "技能",
-    "name": "啊哈！宇宙笑点大爆炸",
-    "kind": "advance",
-    "value": 20.0,
-    "apply": "self",
-    "durationTurns": 3,
-    "maxStacks": 0,
-    "rank": null,
-    "superimpose": null,
-    "text": "使阿哈行动提前20%，星神★阿哈获得【欢愉万相】状态，持续3回合，星神★阿哈每回合开始时持续时间减1"
    },
    {
     "source": "行迹",
@@ -255,9 +721,1358 @@
   ],
   "signatureCone": "23065",
   "nameEn": "Aeon ★ Aha",
-  "order": 0,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/19fb68de845693f3.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/fb6aac140eecb1be.webp"
+  "order": 2,
+  "releaseAt": 1794391200,
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1511.webp"
+ },
+ {
+  "id": "1308",
+  "name": "黄泉",
+  "rarity": 5,
+  "path": "Warlock",
+  "pathName": "虚无",
+  "element": "Thunder",
+  "elementName": "雷",
+  "baseSpeed": 101,
+  "traceSpeed": 0.0,
+  "traceSpeedPct": 0.0,
+  "traceSpeedDetails": [],
+  "effectiveBaseSpeed": 101.0,
+  "promotions": [
+   {
+    "hp": [
+     153.12,
+     7.656
+    ],
+    "atk": [
+     95.04,
+     4.752
+    ],
+    "def": [
+     59.4,
+     2.97
+    ],
+    "spd": 101,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     214.368,
+     7.656
+    ],
+    "atk": [
+     133.056,
+     4.752
+    ],
+    "def": [
+     83.16,
+     2.97
+    ],
+    "spd": 101,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     275.616,
+     7.656
+    ],
+    "atk": [
+     171.072,
+     4.752
+    ],
+    "def": [
+     106.92,
+     2.97
+    ],
+    "spd": 101,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     336.864,
+     7.656
+    ],
+    "atk": [
+     209.088,
+     4.752
+    ],
+    "def": [
+     130.68,
+     2.97
+    ],
+    "spd": 101,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     398.112,
+     7.656
+    ],
+    "atk": [
+     247.104,
+     4.752
+    ],
+    "def": [
+     154.44,
+     2.97
+    ],
+    "spd": 101,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     459.36,
+     7.656
+    ],
+    "atk": [
+     285.12,
+     4.752
+    ],
+    "def": [
+     178.2,
+     2.97
+    ],
+    "spd": 101,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     520.608,
+     7.656
+    ],
+    "atk": [
+     323.136,
+     4.752
+    ],
+    "def": [
+     201.96,
+     2.97
+    ],
+    "spd": 101,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   }
+  ],
+  "statTraces": {
+   "1308201": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.04
+    }
+   ],
+   "1308202": [
+    {
+     "type": "CriticalDamageBase",
+     "value": 0.053
+    }
+   ],
+   "1308203": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.04
+    }
+   ],
+   "1308204": [
+    {
+     "type": "ThunderAddedRatio",
+     "value": 0.032
+    }
+   ],
+   "1308205": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.06
+    }
+   ],
+   "1308206": [
+    {
+     "type": "CriticalDamageBase",
+     "value": 0.08
+    }
+   ],
+   "1308207": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.06
+    }
+   ],
+   "1308208": [
+    {
+     "type": "ThunderAddedRatio",
+     "value": 0.048
+    }
+   ],
+   "1308209": [
+    {
+     "type": "CriticalDamageBase",
+     "value": 0.107
+    }
+   ],
+   "1308210": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.08
+    }
+   ]
+  },
+  "contentId": 2300,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1308.webp",
+  "releaseOrder": 7,
+  "effects": [],
+  "recommendedCones": [
+   "23024",
+   "21001",
+   "21044"
+  ],
+  "signatureCone": "23024",
+  "nameEn": "Acheron",
+  "order": 53,
+  "releaseAt": 1711533600,
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1308.webp"
+ },
+ {
+  "id": "1213",
+  "name": "丹恒•饮月",
+  "rarity": 5,
+  "path": "Warrior",
+  "pathName": "毁灭",
+  "element": "Imaginary",
+  "elementName": "虚数",
+  "baseSpeed": 102,
+  "traceSpeed": 0.0,
+  "traceSpeedPct": 0.0,
+  "traceSpeedDetails": [],
+  "effectiveBaseSpeed": 102.0,
+  "promotions": [
+   {
+    "hp": [
+     168.96,
+     8.448
+    ],
+    "atk": [
+     95.04,
+     4.752
+    ],
+    "def": [
+     49.5,
+     2.475
+    ],
+    "spd": 102,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     236.544,
+     8.448
+    ],
+    "atk": [
+     133.056,
+     4.752
+    ],
+    "def": [
+     69.3,
+     2.475
+    ],
+    "spd": 102,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     304.128,
+     8.448
+    ],
+    "atk": [
+     171.072,
+     4.752
+    ],
+    "def": [
+     89.1,
+     2.475
+    ],
+    "spd": 102,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     371.712,
+     8.448
+    ],
+    "atk": [
+     209.088,
+     4.752
+    ],
+    "def": [
+     108.9,
+     2.475
+    ],
+    "spd": 102,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     439.296,
+     8.448
+    ],
+    "atk": [
+     247.104,
+     4.752
+    ],
+    "def": [
+     128.7,
+     2.475
+    ],
+    "spd": 102,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     506.88,
+     8.448
+    ],
+    "atk": [
+     285.12,
+     4.752
+    ],
+    "def": [
+     148.5,
+     2.475
+    ],
+    "spd": 102,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     574.464,
+     8.448
+    ],
+    "atk": [
+     323.136,
+     4.752
+    ],
+    "def": [
+     168.3,
+     2.475
+    ],
+    "spd": 102,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   }
+  ],
+  "statTraces": {
+   "1213201": [
+    {
+     "type": "ImaginaryAddedRatio",
+     "value": 0.032
+    }
+   ],
+   "1213202": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.027
+    }
+   ],
+   "1213203": [
+    {
+     "type": "ImaginaryAddedRatio",
+     "value": 0.032
+    }
+   ],
+   "1213204": [
+    {
+     "type": "HPAddedRatio",
+     "value": 0.04
+    }
+   ],
+   "1213205": [
+    {
+     "type": "ImaginaryAddedRatio",
+     "value": 0.048
+    }
+   ],
+   "1213206": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.04
+    }
+   ],
+   "1213207": [
+    {
+     "type": "ImaginaryAddedRatio",
+     "value": 0.048
+    }
+   ],
+   "1213208": [
+    {
+     "type": "HPAddedRatio",
+     "value": 0.06
+    }
+   ],
+   "1213209": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.053
+    }
+   ],
+   "1213210": [
+    {
+     "type": "ImaginaryAddedRatio",
+     "value": 0.064
+    }
+   ]
+  },
+  "contentId": 1472,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1213.webp",
+  "releaseOrder": 8,
+  "effects": [
+   {
+    "source": "星魂",
+    "name": "九斿",
+    "kind": "advance",
+    "value": 100.0,
+    "apply": "self",
+    "durationTurns": 0,
+    "maxStacks": 0,
+    "rank": 2,
+    "superimpose": null,
+    "text": "施放终结技后丹恒•饮月行动提前100%，并且会额外获得1个【逆鳞】"
+   }
+  ],
+  "recommendedCones": [
+   "23015",
+   "24000",
+   "21019"
+  ],
+  "signatureCone": "23015",
+  "nameEn": "Dan Heng • Imbibitor Lunae",
+  "order": 68,
+  "releaseAt": 1693386000,
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1213.webp"
+ },
+ {
+  "id": "1204",
+  "name": "景元",
+  "rarity": 5,
+  "path": "Mage",
+  "pathName": "智识",
+  "element": "Thunder",
+  "elementName": "雷",
+  "baseSpeed": 99,
+  "traceSpeed": 0.0,
+  "traceSpeedPct": 0.0,
+  "traceSpeedDetails": [],
+  "effectiveBaseSpeed": 99.0,
+  "promotions": [
+   {
+    "hp": [
+     158.4,
+     7.92
+    ],
+    "atk": [
+     95.04,
+     4.752
+    ],
+    "def": [
+     66,
+     3.3
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     221.76,
+     7.92
+    ],
+    "atk": [
+     133.056,
+     4.752
+    ],
+    "def": [
+     92.4,
+     3.3
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     285.12,
+     7.92
+    ],
+    "atk": [
+     171.072,
+     4.752
+    ],
+    "def": [
+     118.8,
+     3.3
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     348.48,
+     7.92
+    ],
+    "atk": [
+     209.088,
+     4.752
+    ],
+    "def": [
+     145.2,
+     3.3
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     411.84,
+     7.92
+    ],
+    "atk": [
+     247.104,
+     4.752
+    ],
+    "def": [
+     171.6,
+     3.3
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     475.2,
+     7.92
+    ],
+    "atk": [
+     285.12,
+     4.752
+    ],
+    "def": [
+     198,
+     3.3
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     538.56,
+     7.92
+    ],
+    "atk": [
+     323.136,
+     4.752
+    ],
+    "def": [
+     224.4,
+     3.3
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   }
+  ],
+  "statTraces": {
+   "1204201": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.04
+    }
+   ],
+   "1204202": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.027
+    }
+   ],
+   "1204203": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.04
+    }
+   ],
+   "1204204": [
+    {
+     "type": "DefenceAddedRatio",
+     "value": 0.05
+    }
+   ],
+   "1204205": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.06
+    }
+   ],
+   "1204206": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.04
+    }
+   ],
+   "1204207": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.06
+    }
+   ],
+   "1204208": [
+    {
+     "type": "DefenceAddedRatio",
+     "value": 0.075
+    }
+   ],
+   "1204209": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.053
+    }
+   ],
+   "1204210": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.08
+    }
+   ]
+  },
+  "contentId": 389,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1204.webp",
+  "releaseOrder": 9,
+  "effects": [
+   {
+    "source": "技能",
+    "name": "斩勘神形",
+    "kind": "flat",
+    "value": 10.0,
+    "apply": "self",
+    "durationTurns": 0,
+    "maxStacks": 0,
+    "rank": null,
+    "superimpose": null,
+    "text": "【神君】最多累计10段攻击段数且每增加1段攻击段数，速度提高10点，行动结束后速度和攻击段数恢复至初始状态"
+   }
+  ],
+  "recommendedCones": [
+   "23010",
+   "23000",
+   "21034"
+  ],
+  "signatureCone": "23010",
+  "nameEn": "Jing Yuan",
+  "order": 75,
+  "releaseAt": 1684335600,
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1204.webp"
+ },
+ {
+  "id": "1506",
+  "name": "银狼LV.999",
+  "rarity": 5,
+  "path": "Elation",
+  "pathName": "欢愉",
+  "element": "Imaginary",
+  "elementName": "虚数",
+  "baseSpeed": 110,
+  "traceSpeed": 9.0,
+  "traceSpeedPct": 0.0,
+  "traceSpeedDetails": [
+   {
+    "name": "速度强化",
+    "kind": "flat",
+    "value": 2.0
+   },
+   {
+    "name": "速度强化",
+    "kind": "flat",
+    "value": 3.0
+   },
+   {
+    "name": "速度强化",
+    "kind": "flat",
+    "value": 4.0
+   }
+  ],
+  "effectiveBaseSpeed": 119.0,
+  "promotions": [
+   {
+    "hp": [
+     142.56,
+     7.128
+    ],
+    "atk": [
+     52.8,
+     2.64
+    ],
+    "def": [
+     89.1,
+     4.455
+    ],
+    "spd": 110,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     199.584,
+     7.128
+    ],
+    "atk": [
+     73.92,
+     2.64
+    ],
+    "def": [
+     124.74,
+     4.455
+    ],
+    "spd": 110,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     256.608,
+     7.128
+    ],
+    "atk": [
+     95.04,
+     2.64
+    ],
+    "def": [
+     160.38,
+     4.455
+    ],
+    "spd": 110,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     313.632,
+     7.128
+    ],
+    "atk": [
+     116.16,
+     2.64
+    ],
+    "def": [
+     196.02,
+     4.455
+    ],
+    "spd": 110,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     370.656,
+     7.128
+    ],
+    "atk": [
+     137.28,
+     2.64
+    ],
+    "def": [
+     231.66,
+     4.455
+    ],
+    "spd": 110,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     427.68,
+     7.128
+    ],
+    "atk": [
+     158.4,
+     2.64
+    ],
+    "def": [
+     267.3,
+     4.455
+    ],
+    "spd": 110,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     484.704,
+     7.128
+    ],
+    "atk": [
+     179.52,
+     2.64
+    ],
+    "def": [
+     302.94,
+     4.455
+    ],
+    "spd": 110,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   }
+  ],
+  "statTraces": {
+   "1506201": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.027
+    }
+   ],
+   "1506202": [
+    {
+     "type": "SpeedDelta",
+     "value": 2
+    }
+   ],
+   "1506203": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.027
+    }
+   ],
+   "1506204": [
+    {
+     "type": "ElationDamageAddedRatioBase",
+     "value": 0.04
+    }
+   ],
+   "1506205": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.04
+    }
+   ],
+   "1506206": [
+    {
+     "type": "SpeedDelta",
+     "value": 3
+    }
+   ],
+   "1506207": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.04
+    }
+   ],
+   "1506208": [
+    {
+     "type": "ElationDamageAddedRatioBase",
+     "value": 0.06
+    }
+   ],
+   "1506209": [
+    {
+     "type": "SpeedDelta",
+     "value": 4
+    }
+   ],
+   "1506210": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.053
+    }
+   ]
+  },
+  "contentId": 7044,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1506.webp",
+  "releaseOrder": 10,
+  "effects": [
+   {
+    "source": "技能",
+    "name": "无敌玩家，启动！",
+    "kind": "advance",
+    "value": 100.0,
+    "apply": "self",
+    "durationTurns": 0,
+    "maxStacks": 0,
+    "rank": null,
+    "superimpose": null,
+    "text": "进入【无敌玩家】状态并且行动提前100%"
+   }
+  ],
+  "recommendedCones": [
+   "23057",
+   "21065",
+   "22009"
+  ],
+  "signatureCone": "23057",
+  "nameEn": "Silver Wolf LV.999",
+  "order": 11,
+  "releaseAt": 1776848400,
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1506.webp"
+ },
+ {
+  "id": "1501",
+  "name": "火花",
+  "rarity": 5,
+  "path": "Elation",
+  "pathName": "欢愉",
+  "element": "Fire",
+  "elementName": "火",
+  "baseSpeed": 107,
+  "traceSpeed": 0.0,
+  "traceSpeedPct": 0.0,
+  "traceSpeedDetails": [],
+  "effectiveBaseSpeed": 107.0,
+  "promotions": [
+   {
+    "hp": [
+     142.56,
+     7.128
+    ],
+    "atk": [
+     87.12,
+     4.356
+    ],
+    "def": [
+     62.7,
+     3.135
+    ],
+    "spd": 107,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     199.584,
+     7.128
+    ],
+    "atk": [
+     121.968,
+     4.356
+    ],
+    "def": [
+     87.78,
+     3.135
+    ],
+    "spd": 107,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     256.608,
+     7.128
+    ],
+    "atk": [
+     156.816,
+     4.356
+    ],
+    "def": [
+     112.86,
+     3.135
+    ],
+    "spd": 107,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     313.632,
+     7.128
+    ],
+    "atk": [
+     191.664,
+     4.356
+    ],
+    "def": [
+     137.94,
+     3.135
+    ],
+    "spd": 107,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     370.656,
+     7.128
+    ],
+    "atk": [
+     226.512,
+     4.356
+    ],
+    "def": [
+     163.02,
+     3.135
+    ],
+    "spd": 107,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     427.68,
+     7.128
+    ],
+    "atk": [
+     261.36,
+     4.356
+    ],
+    "def": [
+     188.1,
+     3.135
+    ],
+    "spd": 107,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     484.704,
+     7.128
+    ],
+    "atk": [
+     296.208,
+     4.356
+    ],
+    "def": [
+     213.18,
+     3.135
+    ],
+    "spd": 107,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   }
+  ],
+  "statTraces": {
+   "1501201": [
+    {
+     "type": "ElationDamageAddedRatioBase",
+     "value": 0.04
+    }
+   ],
+   "1501202": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.027
+    }
+   ],
+   "1501203": [
+    {
+     "type": "ElationDamageAddedRatioBase",
+     "value": 0.04
+    }
+   ],
+   "1501204": [
+    {
+     "type": "CriticalDamageBase",
+     "value": 0.053
+    }
+   ],
+   "1501205": [
+    {
+     "type": "ElationDamageAddedRatioBase",
+     "value": 0.06
+    }
+   ],
+   "1501206": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.04
+    }
+   ],
+   "1501207": [
+    {
+     "type": "ElationDamageAddedRatioBase",
+     "value": 0.06
+    }
+   ],
+   "1501208": [
+    {
+     "type": "CriticalDamageBase",
+     "value": 0.08
+    }
+   ],
+   "1501209": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.053
+    }
+   ],
+   "1501210": [
+    {
+     "type": "ElationDamageAddedRatioBase",
+     "value": 0.08
+    }
+   ]
+  },
+  "contentId": 6747,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1501.webp",
+  "releaseOrder": 11,
+  "effects": [],
+  "recommendedCones": [
+   "23053",
+   "21065",
+   "22009"
+  ],
+  "signatureCone": "23053",
+  "nameEn": "Sparxie",
+  "order": 15,
+  "releaseAt": 1770976800,
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1501.webp"
+ },
+ {
+  "id": "1502",
+  "name": "爻光",
+  "rarity": 5,
+  "path": "Elation",
+  "pathName": "欢愉",
+  "element": "Physical",
+  "elementName": "物理",
+  "baseSpeed": 101,
+  "traceSpeed": 9.0,
+  "traceSpeedPct": 0.0,
+  "traceSpeedDetails": [
+   {
+    "name": "速度强化",
+    "kind": "flat",
+    "value": 2.0
+   },
+   {
+    "name": "速度强化",
+    "kind": "flat",
+    "value": 3.0
+   },
+   {
+    "name": "速度强化",
+    "kind": "flat",
+    "value": 4.0
+   }
+  ],
+  "effectiveBaseSpeed": 110.0,
+  "promotions": [
+   {
+    "hp": [
+     168.96,
+     8.448
+    ],
+    "atk": [
+     63.36,
+     3.168
+    ],
+    "def": [
+     89.1,
+     4.455
+    ],
+    "spd": 101,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     236.544,
+     8.448
+    ],
+    "atk": [
+     88.704,
+     3.168
+    ],
+    "def": [
+     124.74,
+     4.455
+    ],
+    "spd": 101,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     304.128,
+     8.448
+    ],
+    "atk": [
+     114.048,
+     3.168
+    ],
+    "def": [
+     160.38,
+     4.455
+    ],
+    "spd": 101,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     371.712,
+     8.448
+    ],
+    "atk": [
+     139.392,
+     3.168
+    ],
+    "def": [
+     196.02,
+     4.455
+    ],
+    "spd": 101,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     439.296,
+     8.448
+    ],
+    "atk": [
+     164.736,
+     3.168
+    ],
+    "def": [
+     231.66,
+     4.455
+    ],
+    "spd": 101,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     506.88,
+     8.448
+    ],
+    "atk": [
+     190.08,
+     3.168
+    ],
+    "def": [
+     267.3,
+     4.455
+    ],
+    "spd": 101,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     574.464,
+     8.448
+    ],
+    "atk": [
+     215.424,
+     3.168
+    ],
+    "def": [
+     302.94,
+     4.455
+    ],
+    "spd": 101,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   }
+  ],
+  "statTraces": {
+   "1502201": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.027
+    }
+   ],
+   "1502202": [
+    {
+     "type": "SpeedDelta",
+     "value": 2
+    }
+   ],
+   "1502203": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.027
+    }
+   ],
+   "1502204": [
+    {
+     "type": "ElationDamageAddedRatioBase",
+     "value": 0.04
+    }
+   ],
+   "1502205": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.04
+    }
+   ],
+   "1502206": [
+    {
+     "type": "SpeedDelta",
+     "value": 3
+    }
+   ],
+   "1502207": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.04
+    }
+   ],
+   "1502208": [
+    {
+     "type": "ElationDamageAddedRatioBase",
+     "value": 0.06
+    }
+   ],
+   "1502209": [
+    {
+     "type": "SpeedDelta",
+     "value": 4
+    }
+   ],
+   "1502210": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.053
+    }
+   ]
+  },
+  "contentId": 6746,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1502.webp",
+  "releaseOrder": 12,
+  "effects": [
+   {
+    "source": "星魂",
+    "name": "飞箭无目，青翎为瞳",
+    "kind": "pct",
+    "value": 12.0,
+    "apply": "team",
+    "durationTurns": 0,
+    "maxStacks": 0,
+    "rank": 2,
+    "superimpose": null,
+    "text": "结界持续期间，我方全体目标速度提高12%，欢愉度额外提高16%"
+   }
+  ],
+  "recommendedCones": [
+   "23054",
+   "21064"
+  ],
+  "signatureCone": "23054",
+  "nameEn": "Yao Guang",
+  "order": 16,
+  "releaseAt": 1770976800,
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1502.webp"
  },
  {
   "id": "1503",
@@ -472,9 +2287,8 @@
    ]
   },
   "contentId": 7935,
-  "icon": "/modules/honkai-star-rail/assets/fac97741543fd039.webp",
-  "splash": "/modules/honkai-star-rail/assets/12547a33b0af08d6.webp",
-  "releaseOrder": 3,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1503.webp",
+  "releaseOrder": 13,
   "effects": [
    {
     "source": "技能",
@@ -495,10 +2309,9 @@
   ],
   "signatureCone": "23055",
   "nameEn": "Pearl",
-  "order": 1,
+  "order": 3,
   "releaseAt": 1790586000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/fac97741543fd039.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/12547a33b0af08d6.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1503.webp"
  },
  {
   "id": "1507",
@@ -697,9 +2510,8 @@
    ]
   },
   "contentId": 7155,
-  "icon": "/modules/honkai-star-rail/assets/a28afce8f90160fe.webp",
-  "splash": "/modules/honkai-star-rail/assets/2255d4e139d666ed.webp",
-  "releaseOrder": 4,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1507.webp",
+  "releaseOrder": 14,
   "effects": [],
   "recommendedCones": [
    "23059",
@@ -708,10 +2520,9 @@
   ],
   "signatureCone": "23059",
   "nameEn": "Mortenax Blade",
-  "order": 7,
+  "order": 9,
   "releaseAt": 1780304400,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/a28afce8f90160fe.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/2255d4e139d666ed.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1507.webp"
  },
  {
   "id": "1505",
@@ -921,9 +2732,8 @@
    ]
   },
   "contentId": 7045,
-  "icon": "/modules/honkai-star-rail/assets/637f00d24d6ea96b.webp",
-  "splash": "/modules/honkai-star-rail/assets/56d99dd58b7b8a6c.webp",
-  "releaseOrder": 5,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1505.webp",
+  "releaseOrder": 15,
   "effects": [],
   "recommendedCones": [
    "23058",
@@ -932,10 +2742,9 @@
   ],
   "signatureCone": "23058",
   "nameEn": "Evanescia",
-  "order": 8,
+  "order": 10,
   "releaseAt": 1778662800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/637f00d24d6ea96b.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/56d99dd58b7b8a6c.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1505.webp"
  },
  {
   "id": "1513",
@@ -1150,9 +2959,8 @@
    ]
   },
   "contentId": 7725,
-  "icon": "/modules/honkai-star-rail/assets/147e3998a4184c53.webp",
-  "splash": "/modules/honkai-star-rail/assets/1a86032120d45041.webp",
-  "releaseOrder": 6,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1513.webp",
+  "releaseOrder": 16,
   "effects": [
    {
     "source": "技能",
@@ -1173,7 +2981,7 @@
    },
    {
     "source": "技能",
-    "name": "",
+    "name": "欢愉万相★三赌牌局",
     "kind": "pct",
     "value": 25.0,
     "apply": "team",
@@ -1191,10 +2999,9 @@
   ],
   "signatureCone": "23064",
   "nameEn": "Aventurine • Waveflair",
-  "order": 2,
+  "order": 4,
   "releaseAt": 1789203600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/147e3998a4184c53.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/1a86032120d45041.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1513.webp"
  },
  {
   "id": "1504",
@@ -1393,9 +3200,8 @@
    ]
   },
   "contentId": 6814,
-  "icon": "/modules/honkai-star-rail/assets/91eb745ab8c280a2.webp",
-  "splash": "/modules/honkai-star-rail/assets/791f84d4e5f5360d.webp",
-  "releaseOrder": 7,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1504.webp",
+  "releaseOrder": 17,
   "effects": [],
   "recommendedCones": [
    "23056",
@@ -1404,10 +3210,9 @@
   ],
   "signatureCone": "23056",
   "nameEn": "Ashveil",
-  "order": 12,
+  "order": 14,
   "releaseAt": 1774432800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/91eb745ab8c280a2.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/791f84d4e5f5360d.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1504.webp"
  },
  {
   "id": "1512",
@@ -1632,9 +3437,8 @@
    ]
   },
   "contentId": 7726,
-  "icon": "/modules/honkai-star-rail/assets/80060caea627daf4.webp",
-  "splash": "/modules/honkai-star-rail/assets/0e5542af995f5c1a.webp",
-  "releaseOrder": 8,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1512.webp",
+  "releaseOrder": 18,
   "effects": [
    {
     "source": "技能",
@@ -1692,10 +3496,9 @@
   ],
   "signatureCone": "23063",
   "nameEn": "Robin • Summeretto",
-  "order": 3,
+  "order": 5,
   "releaseAt": 1787734800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/80060caea627daf4.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/0e5542af995f5c1a.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1512.webp"
  },
  {
   "id": "1409",
@@ -1920,9 +3723,8 @@
    ]
   },
   "contentId": 5108,
-  "icon": "/modules/honkai-star-rail/assets/ca8383888ecaaa1c.webp",
-  "splash": "/modules/honkai-star-rail/assets/1be64147fca12d7b.webp",
-  "releaseOrder": 9,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1409.webp",
+  "releaseOrder": 19,
   "effects": [
    {
     "source": "技能",
@@ -1955,1540 +3757,9 @@
   ],
   "signatureCone": "23042",
   "nameEn": "Hyacine",
-  "order": 25,
+  "order": 27,
   "releaseAt": 1747818000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/ca8383888ecaaa1c.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/1be64147fca12d7b.webp"
- },
- {
-  "id": "1508",
-  "name": "远坂凛",
-  "rarity": 5,
-  "path": "Mage",
-  "pathName": "智识",
-  "element": "Quantum",
-  "elementName": "量子",
-  "baseSpeed": 102,
-  "traceSpeed": 0.0,
-  "traceSpeedPct": 0.0,
-  "traceSpeedDetails": [],
-  "effectiveBaseSpeed": 102.0,
-  "promotions": [
-   {
-    "hp": [
-     142.56,
-     7.128
-    ],
-    "atk": [
-     95.04,
-     4.752
-    ],
-    "def": [
-     62.7,
-     3.135
-    ],
-    "spd": 102,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     199.584,
-     7.128
-    ],
-    "atk": [
-     133.056,
-     4.752
-    ],
-    "def": [
-     87.78,
-     3.135
-    ],
-    "spd": 102,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     256.608,
-     7.128
-    ],
-    "atk": [
-     171.072,
-     4.752
-    ],
-    "def": [
-     112.86,
-     3.135
-    ],
-    "spd": 102,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     313.632,
-     7.128
-    ],
-    "atk": [
-     209.088,
-     4.752
-    ],
-    "def": [
-     137.94,
-     3.135
-    ],
-    "spd": 102,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     370.656,
-     7.128
-    ],
-    "atk": [
-     247.104,
-     4.752
-    ],
-    "def": [
-     163.02,
-     3.135
-    ],
-    "spd": 102,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     427.68,
-     7.128
-    ],
-    "atk": [
-     285.12,
-     4.752
-    ],
-    "def": [
-     188.1,
-     3.135
-    ],
-    "spd": 102,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     484.704,
-     7.128
-    ],
-    "atk": [
-     323.136,
-     4.752
-    ],
-    "def": [
-     213.18,
-     3.135
-    ],
-    "spd": 102,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   }
-  ],
-  "statTraces": {
-   "1508201": [
-    {
-     "type": "CriticalDamageBase",
-     "value": 0.053
-    }
-   ],
-   "1508202": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.04
-    }
-   ],
-   "1508203": [
-    {
-     "type": "CriticalDamageBase",
-     "value": 0.053
-    }
-   ],
-   "1508204": [
-    {
-     "type": "QuantumAddedRatio",
-     "value": 0.032
-    }
-   ],
-   "1508205": [
-    {
-     "type": "CriticalDamageBase",
-     "value": 0.08
-    }
-   ],
-   "1508206": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.06
-    }
-   ],
-   "1508207": [
-    {
-     "type": "CriticalDamageBase",
-     "value": 0.08
-    }
-   ],
-   "1508208": [
-    {
-     "type": "QuantumAddedRatio",
-     "value": 0.048
-    }
-   ],
-   "1508209": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.08
-    }
-   ],
-   "1508210": [
-    {
-     "type": "CriticalDamageBase",
-     "value": 0.107
-    }
-   ]
-  },
-  "contentId": 7500,
-  "icon": "/modules/honkai-star-rail/assets/4080944710b3ac52.webp",
-  "splash": "/modules/honkai-star-rail/assets/268915b38366301e.webp",
-  "releaseOrder": 10,
-  "effects": [
-   {
-    "source": "行迹",
-    "name": "淑女风范",
-    "kind": "pct",
-    "value": 20.0,
-    "apply": "self",
-    "durationTurns": 3,
-    "maxStacks": 0,
-    "rank": null,
-    "superimpose": null,
-    "text": "进入战斗时和施放强化战技后，远坂凛的速度提高20%，持续3回合"
-   }
-  ],
-  "recommendedCones": [
-   "23061",
-   "23037",
-   "24004"
-  ],
-  "signatureCone": "23061",
-  "nameEn": "Rin Tohsaka",
-  "order": 4,
-  "releaseAt": 1784883600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/4080944710b3ac52.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/268915b38366301e.webp"
- },
- {
-  "id": "1509",
-  "name": "吉尔伽美什",
-  "rarity": 5,
-  "path": "Warrior",
-  "pathName": "毁灭",
-  "element": "Thunder",
-  "elementName": "雷",
-  "baseSpeed": 97,
-  "traceSpeed": 0.0,
-  "traceSpeedPct": 0.0,
-  "traceSpeedDetails": [],
-  "effectiveBaseSpeed": 97.0,
-  "promotions": [
-   {
-    "hp": [
-     153.12,
-     7.656
-    ],
-    "atk": [
-     97.68,
-     4.884
-    ],
-    "def": [
-     69.3,
-     3.465
-    ],
-    "spd": 97,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     214.368,
-     7.656
-    ],
-    "atk": [
-     136.752,
-     4.884
-    ],
-    "def": [
-     97.02,
-     3.465
-    ],
-    "spd": 97,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     275.616,
-     7.656
-    ],
-    "atk": [
-     175.824,
-     4.884
-    ],
-    "def": [
-     124.74,
-     3.465
-    ],
-    "spd": 97,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     336.864,
-     7.656
-    ],
-    "atk": [
-     214.896,
-     4.884
-    ],
-    "def": [
-     152.46,
-     3.465
-    ],
-    "spd": 97,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     398.112,
-     7.656
-    ],
-    "atk": [
-     253.968,
-     4.884
-    ],
-    "def": [
-     180.18,
-     3.465
-    ],
-    "spd": 97,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     459.36,
-     7.656
-    ],
-    "atk": [
-     293.04,
-     4.884
-    ],
-    "def": [
-     207.9,
-     3.465
-    ],
-    "spd": 97,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     520.608,
-     7.656
-    ],
-    "atk": [
-     332.112,
-     4.884
-    ],
-    "def": [
-     235.62,
-     3.465
-    ],
-    "spd": 97,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   }
-  ],
-  "statTraces": {
-   "1509201": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.027
-    }
-   ],
-   "1509202": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.04
-    }
-   ],
-   "1509203": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.027
-    }
-   ],
-   "1509204": [
-    {
-     "type": "ThunderAddedRatio",
-     "value": 0.032
-    }
-   ],
-   "1509205": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.04
-    }
-   ],
-   "1509206": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.06
-    }
-   ],
-   "1509207": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.04
-    }
-   ],
-   "1509208": [
-    {
-     "type": "ThunderAddedRatio",
-     "value": 0.048
-    }
-   ],
-   "1509209": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.08
-    }
-   ],
-   "1509210": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.053
-    }
-   ]
-  },
-  "contentId": 7499,
-  "icon": "/modules/honkai-star-rail/assets/8c0a2eeebb9de1c9.webp",
-  "splash": "/modules/honkai-star-rail/assets/0c2a1798ebaa653a.webp",
-  "releaseOrder": 11,
-  "effects": [
-   {
-    "source": "技能",
-    "name": "「尽情取悦本王吧」",
-    "kind": "pct",
-    "value": 10.0,
-    "apply": "self",
-    "durationTurns": 0,
-    "maxStacks": 0,
-    "rank": null,
-    "superimpose": null,
-    "text": "我方其他目标行动时，吉尔伽美什获得1点【兴致】，每拥有1点【兴致】使自身速度提高10%"
-   }
-  ],
-  "recommendedCones": [
-   "23062",
-   "23045",
-   "24000"
-  ],
-  "signatureCone": "23062",
-  "nameEn": "Gilgamesh",
-  "order": 5,
-  "releaseAt": 1784883600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/8c0a2eeebb9de1c9.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/0c2a1798ebaa653a.webp"
- },
- {
-  "id": "1510",
-  "name": "姬子•启行",
-  "rarity": 5,
-  "path": "Mage",
-  "pathName": "智识",
-  "element": "Fire",
-  "elementName": "火",
-  "baseSpeed": 98,
-  "traceSpeed": 0.0,
-  "traceSpeedPct": 0.0,
-  "traceSpeedDetails": [],
-  "effectiveBaseSpeed": 98.0,
-  "promotions": [
-   {
-    "hp": [
-     153.12,
-     7.656
-    ],
-    "atk": [
-     102.96,
-     5.148
-    ],
-    "def": [
-     66,
-     3.3
-    ],
-    "spd": 98,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     214.368,
-     7.656
-    ],
-    "atk": [
-     144.144,
-     5.148
-    ],
-    "def": [
-     92.4,
-     3.3
-    ],
-    "spd": 98,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     275.616,
-     7.656
-    ],
-    "atk": [
-     185.328,
-     5.148
-    ],
-    "def": [
-     118.8,
-     3.3
-    ],
-    "spd": 98,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     336.864,
-     7.656
-    ],
-    "atk": [
-     226.512,
-     5.148
-    ],
-    "def": [
-     145.2,
-     3.3
-    ],
-    "spd": 98,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     398.112,
-     7.656
-    ],
-    "atk": [
-     267.696,
-     5.148
-    ],
-    "def": [
-     171.6,
-     3.3
-    ],
-    "spd": 98,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     459.36,
-     7.656
-    ],
-    "atk": [
-     308.88,
-     5.148
-    ],
-    "def": [
-     198,
-     3.3
-    ],
-    "spd": 98,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     520.608,
-     7.656
-    ],
-    "atk": [
-     350.064,
-     5.148
-    ],
-    "def": [
-     224.4,
-     3.3
-    ],
-    "spd": 98,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   }
-  ],
-  "statTraces": {
-   "1510201": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.04
-    }
-   ],
-   "1510202": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.027
-    }
-   ],
-   "1510203": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.04
-    }
-   ],
-   "1510204": [
-    {
-     "type": "FireAddedRatio",
-     "value": 0.032
-    }
-   ],
-   "1510205": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.06
-    }
-   ],
-   "1510206": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.04
-    }
-   ],
-   "1510207": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.06
-    }
-   ],
-   "1510208": [
-    {
-     "type": "FireAddedRatio",
-     "value": 0.048
-    }
-   ],
-   "1510209": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.053
-    }
-   ],
-   "1510210": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.08
-    }
-   ]
-  },
-  "contentId": 7484,
-  "icon": "/modules/honkai-star-rail/assets/edeff01906513658.webp",
-  "splash": "/modules/honkai-star-rail/assets/feb9b4ce11d70f99.webp",
-  "releaseOrder": 12,
-  "effects": [],
-  "recommendedCones": [
-   "23060",
-   "23037",
-   "24004"
-  ],
-  "signatureCone": "23060",
-  "nameEn": "Himeko • Nova",
-  "order": 6,
-  "releaseAt": 1784106000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/edeff01906513658.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/feb9b4ce11d70f99.webp"
- },
- {
-  "id": "1412",
-  "name": "刻律德菈",
-  "rarity": 5,
-  "path": "Shaman",
-  "pathName": "同谐",
-  "element": "Wind",
-  "elementName": "风",
-  "baseSpeed": 99,
-  "traceSpeed": 0.0,
-  "traceSpeedPct": 0.0,
-  "traceSpeedDetails": [],
-  "effectiveBaseSpeed": 99.0,
-  "promotions": [
-   {
-    "hp": [
-     184.8,
-     9.24
-    ],
-    "atk": [
-     84.48,
-     4.224
-    ],
-    "def": [
-     66,
-     3.3
-    ],
-    "spd": 99,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     258.72,
-     9.24
-    ],
-    "atk": [
-     118.272,
-     4.224
-    ],
-    "def": [
-     92.4,
-     3.3
-    ],
-    "spd": 99,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     332.64,
-     9.24
-    ],
-    "atk": [
-     152.064,
-     4.224
-    ],
-    "def": [
-     118.8,
-     3.3
-    ],
-    "spd": 99,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     406.56,
-     9.24
-    ],
-    "atk": [
-     185.856,
-     4.224
-    ],
-    "def": [
-     145.2,
-     3.3
-    ],
-    "spd": 99,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     480.48,
-     9.24
-    ],
-    "atk": [
-     219.648,
-     4.224
-    ],
-    "def": [
-     171.6,
-     3.3
-    ],
-    "spd": 99,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     554.4,
-     9.24
-    ],
-    "atk": [
-     253.44,
-     4.224
-    ],
-    "def": [
-     198,
-     3.3
-    ],
-    "spd": 99,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     628.32,
-     9.24
-    ],
-    "atk": [
-     287.232,
-     4.224
-    ],
-    "def": [
-     224.4,
-     3.3
-    ],
-    "spd": 99,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   }
-  ],
-  "statTraces": {
-   "1412201": [
-    {
-     "type": "WindAddedRatio",
-     "value": 0.032
-    }
-   ],
-   "1412202": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.04
-    }
-   ],
-   "1412203": [
-    {
-     "type": "WindAddedRatio",
-     "value": 0.032
-    }
-   ],
-   "1412204": [
-    {
-     "type": "HPAddedRatio",
-     "value": 0.04
-    }
-   ],
-   "1412205": [
-    {
-     "type": "WindAddedRatio",
-     "value": 0.048
-    }
-   ],
-   "1412206": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.06
-    }
-   ],
-   "1412207": [
-    {
-     "type": "WindAddedRatio",
-     "value": 0.048
-    }
-   ],
-   "1412208": [
-    {
-     "type": "HPAddedRatio",
-     "value": 0.06
-    }
-   ],
-   "1412209": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.08
-    }
-   ],
-   "1412210": [
-    {
-     "type": "WindAddedRatio",
-     "value": 0.064
-    }
-   ]
-  },
-  "contentId": 5583,
-  "icon": "/modules/honkai-star-rail/assets/86c6377768cd2c4a.webp",
-  "splash": "/modules/honkai-star-rail/assets/4b24b65ae95eb13c.webp",
-  "releaseOrder": 13,
-  "effects": [
-   {
-    "source": "行迹",
-    "name": "征服者",
-    "kind": "flat",
-    "value": 20.0,
-    "apply": "team",
-    "durationTurns": 3,
-    "maxStacks": 0,
-    "rank": null,
-    "superimpose": null,
-    "text": "施放战技时，使自身和持有【军功】的队友速度提高20点，持续3回合"
-   }
-  ],
-  "recommendedCones": [
-   "23048",
-   "23034",
-   "21032"
-  ],
-  "signatureCone": "23048",
-  "nameEn": "Cerydra",
-  "order": 19,
-  "releaseAt": 1756803600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/86c6377768cd2c4a.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/4b24b65ae95eb13c.webp"
- },
- {
-  "id": "1405",
-  "name": "那刻夏",
-  "rarity": 5,
-  "path": "Mage",
-  "pathName": "智识",
-  "element": "Wind",
-  "elementName": "风",
-  "baseSpeed": 97,
-  "traceSpeed": 0.0,
-  "traceSpeedPct": 0.0,
-  "traceSpeedDetails": [],
-  "effectiveBaseSpeed": 97.0,
-  "promotions": [
-   {
-    "hp": [
-     132,
-     6.6
-    ],
-    "atk": [
-     102.96,
-     5.148
-    ],
-    "def": [
-     75.9,
-     3.795
-    ],
-    "spd": 97,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     184.8,
-     6.6
-    ],
-    "atk": [
-     144.144,
-     5.148
-    ],
-    "def": [
-     106.26,
-     3.795
-    ],
-    "spd": 97,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     237.6,
-     6.6
-    ],
-    "atk": [
-     185.328,
-     5.148
-    ],
-    "def": [
-     136.62,
-     3.795
-    ],
-    "spd": 97,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     290.4,
-     6.6
-    ],
-    "atk": [
-     226.512,
-     5.148
-    ],
-    "def": [
-     166.98,
-     3.795
-    ],
-    "spd": 97,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     343.2,
-     6.6
-    ],
-    "atk": [
-     267.696,
-     5.148
-    ],
-    "def": [
-     197.34,
-     3.795
-    ],
-    "spd": 97,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     396,
-     6.6
-    ],
-    "atk": [
-     308.88,
-     5.148
-    ],
-    "def": [
-     227.7,
-     3.795
-    ],
-    "spd": 97,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     448.8,
-     6.6
-    ],
-    "atk": [
-     350.064,
-     5.148
-    ],
-    "def": [
-     258.06,
-     3.795
-    ],
-    "spd": 97,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   }
-  ],
-  "statTraces": {
-   "1405201": [
-    {
-     "type": "WindAddedRatio",
-     "value": 0.032
-    }
-   ],
-   "1405202": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.027
-    }
-   ],
-   "1405203": [
-    {
-     "type": "WindAddedRatio",
-     "value": 0.032
-    }
-   ],
-   "1405204": [
-    {
-     "type": "HPAddedRatio",
-     "value": 0.04
-    }
-   ],
-   "1405205": [
-    {
-     "type": "WindAddedRatio",
-     "value": 0.048
-    }
-   ],
-   "1405206": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.04
-    }
-   ],
-   "1405207": [
-    {
-     "type": "WindAddedRatio",
-     "value": 0.048
-    }
-   ],
-   "1405208": [
-    {
-     "type": "HPAddedRatio",
-     "value": 0.06
-    }
-   ],
-   "1405209": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.053
-    }
-   ],
-   "1405210": [
-    {
-     "type": "WindAddedRatio",
-     "value": 0.064
-    }
-   ]
-  },
-  "contentId": 4917,
-  "icon": "/modules/honkai-star-rail/assets/fa949392fa75d5ce.webp",
-  "splash": "/modules/honkai-star-rail/assets/d91a1cffcb4eb53b.webp",
-  "releaseOrder": 14,
-  "effects": [],
-  "recommendedCones": [
-   "23041",
-   "22004",
-   "24004"
-  ],
-  "signatureCone": "23041",
-  "nameEn": "Anaxa",
-  "order": 26,
-  "releaseAt": 1746003600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/fa949392fa75d5ce.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/d91a1cffcb4eb53b.webp"
- },
- {
-  "id": "1304",
-  "name": "砂金",
-  "rarity": 5,
-  "path": "Knight",
-  "pathName": "存护",
-  "element": "Imaginary",
-  "elementName": "虚数",
-  "baseSpeed": 106,
-  "traceSpeed": 0.0,
-  "traceSpeedPct": 0.0,
-  "traceSpeedDetails": [],
-  "effectiveBaseSpeed": 106.0,
-  "promotions": [
-   {
-    "hp": [
-     163.68,
-     8.184
-    ],
-    "atk": [
-     60.72,
-     3.036
-    ],
-    "def": [
-     89.1,
-     4.455
-    ],
-    "spd": 106,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     229.152,
-     8.184
-    ],
-    "atk": [
-     85.008,
-     3.036
-    ],
-    "def": [
-     124.74,
-     4.455
-    ],
-    "spd": 106,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     294.624,
-     8.184
-    ],
-    "atk": [
-     109.296,
-     3.036
-    ],
-    "def": [
-     160.38,
-     4.455
-    ],
-    "spd": 106,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     360.096,
-     8.184
-    ],
-    "atk": [
-     133.584,
-     3.036
-    ],
-    "def": [
-     196.02,
-     4.455
-    ],
-    "spd": 106,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     425.568,
-     8.184
-    ],
-    "atk": [
-     157.872,
-     3.036
-    ],
-    "def": [
-     231.66,
-     4.455
-    ],
-    "spd": 106,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     491.04,
-     8.184
-    ],
-    "atk": [
-     182.16,
-     3.036
-    ],
-    "def": [
-     267.3,
-     4.455
-    ],
-    "spd": 106,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     556.512,
-     8.184
-    ],
-    "atk": [
-     206.448,
-     3.036
-    ],
-    "def": [
-     302.94,
-     4.455
-    ],
-    "spd": 106,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   }
-  ],
-  "statTraces": {
-   "1304201": [
-    {
-     "type": "DefenceAddedRatio",
-     "value": 0.05
-    }
-   ],
-   "1304202": [
-    {
-     "type": "ImaginaryAddedRatio",
-     "value": 0.032
-    }
-   ],
-   "1304203": [
-    {
-     "type": "DefenceAddedRatio",
-     "value": 0.05
-    }
-   ],
-   "1304204": [
-    {
-     "type": "StatusResistanceBase",
-     "value": 0.04
-    }
-   ],
-   "1304205": [
-    {
-     "type": "DefenceAddedRatio",
-     "value": 0.075
-    }
-   ],
-   "1304206": [
-    {
-     "type": "ImaginaryAddedRatio",
-     "value": 0.048
-    }
-   ],
-   "1304207": [
-    {
-     "type": "DefenceAddedRatio",
-     "value": 0.075
-    }
-   ],
-   "1304208": [
-    {
-     "type": "StatusResistanceBase",
-     "value": 0.06
-    }
-   ],
-   "1304209": [
-    {
-     "type": "ImaginaryAddedRatio",
-     "value": 0.064
-    }
-   ],
-   "1304210": [
-    {
-     "type": "DefenceAddedRatio",
-     "value": 0.1
-    }
-   ]
-  },
-  "contentId": 2302,
-  "icon": "/modules/honkai-star-rail/assets/094ecdd50676bd33.webp",
-  "splash": "/modules/honkai-star-rail/assets/d2fc2bcc76ea4f47.webp",
-  "releaseOrder": 15,
-  "effects": [],
-  "recommendedCones": [
-   "23023",
-   "21016",
-   "23005"
-  ],
-  "signatureCone": "23023",
-  "nameEn": "Aventurine",
-  "order": 49,
-  "releaseAt": 1713344400,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/094ecdd50676bd33.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/d2fc2bcc76ea4f47.webp"
- },
- {
-  "id": "1501",
-  "name": "火花",
-  "rarity": 5,
-  "path": "Elation",
-  "pathName": "欢愉",
-  "element": "Fire",
-  "elementName": "火",
-  "baseSpeed": 107,
-  "traceSpeed": 0.0,
-  "traceSpeedPct": 0.0,
-  "traceSpeedDetails": [],
-  "effectiveBaseSpeed": 107.0,
-  "promotions": [
-   {
-    "hp": [
-     142.56,
-     7.128
-    ],
-    "atk": [
-     87.12,
-     4.356
-    ],
-    "def": [
-     62.7,
-     3.135
-    ],
-    "spd": 107,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     199.584,
-     7.128
-    ],
-    "atk": [
-     121.968,
-     4.356
-    ],
-    "def": [
-     87.78,
-     3.135
-    ],
-    "spd": 107,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     256.608,
-     7.128
-    ],
-    "atk": [
-     156.816,
-     4.356
-    ],
-    "def": [
-     112.86,
-     3.135
-    ],
-    "spd": 107,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     313.632,
-     7.128
-    ],
-    "atk": [
-     191.664,
-     4.356
-    ],
-    "def": [
-     137.94,
-     3.135
-    ],
-    "spd": 107,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     370.656,
-     7.128
-    ],
-    "atk": [
-     226.512,
-     4.356
-    ],
-    "def": [
-     163.02,
-     3.135
-    ],
-    "spd": 107,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     427.68,
-     7.128
-    ],
-    "atk": [
-     261.36,
-     4.356
-    ],
-    "def": [
-     188.1,
-     3.135
-    ],
-    "spd": 107,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     484.704,
-     7.128
-    ],
-    "atk": [
-     296.208,
-     4.356
-    ],
-    "def": [
-     213.18,
-     3.135
-    ],
-    "spd": 107,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   }
-  ],
-  "statTraces": {
-   "1501201": [
-    {
-     "type": "ElationDamageAddedRatioBase",
-     "value": 0.04
-    }
-   ],
-   "1501202": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.027
-    }
-   ],
-   "1501203": [
-    {
-     "type": "ElationDamageAddedRatioBase",
-     "value": 0.04
-    }
-   ],
-   "1501204": [
-    {
-     "type": "CriticalDamageBase",
-     "value": 0.053
-    }
-   ],
-   "1501205": [
-    {
-     "type": "ElationDamageAddedRatioBase",
-     "value": 0.06
-    }
-   ],
-   "1501206": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.04
-    }
-   ],
-   "1501207": [
-    {
-     "type": "ElationDamageAddedRatioBase",
-     "value": 0.06
-    }
-   ],
-   "1501208": [
-    {
-     "type": "CriticalDamageBase",
-     "value": 0.08
-    }
-   ],
-   "1501209": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.053
-    }
-   ],
-   "1501210": [
-    {
-     "type": "ElationDamageAddedRatioBase",
-     "value": 0.08
-    }
-   ]
-  },
-  "contentId": 6747,
-  "icon": "/modules/honkai-star-rail/assets/c7288aee77dc8914.webp",
-  "splash": "/modules/honkai-star-rail/assets/e6b45b8dfe2748fc.webp",
-  "releaseOrder": 16,
-  "effects": [],
-  "recommendedCones": [
-   "23053",
-   "21065",
-   "22009"
-  ],
-  "signatureCone": "23053",
-  "nameEn": "Sparxie",
-  "order": 13,
-  "releaseAt": 1770976800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/c7288aee77dc8914.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/e6b45b8dfe2748fc.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1409.webp"
  },
  {
   "id": "1414",
@@ -3698,9 +3969,8 @@
    ]
   },
   "contentId": 5737,
-  "icon": "/modules/honkai-star-rail/assets/132078f09961df4a.webp",
-  "splash": "/modules/honkai-star-rail/assets/18256cea58b063f7.webp",
-  "releaseOrder": 17,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1414.webp",
+  "releaseOrder": 20,
   "effects": [
    {
     "source": "星魂",
@@ -3745,10 +4015,1314 @@
   ],
   "signatureCone": "23051",
   "nameEn": "Dan Heng • Permansor Terrae",
-  "order": 17,
+  "order": 19,
   "releaseAt": 1760173200,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/132078f09961df4a.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/18256cea58b063f7.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1414.webp"
+ },
+ {
+  "id": "1508",
+  "name": "远坂凛",
+  "rarity": 5,
+  "path": "Mage",
+  "pathName": "智识",
+  "element": "Quantum",
+  "elementName": "量子",
+  "baseSpeed": 102,
+  "traceSpeed": 0.0,
+  "traceSpeedPct": 0.0,
+  "traceSpeedDetails": [],
+  "effectiveBaseSpeed": 102.0,
+  "promotions": [
+   {
+    "hp": [
+     142.56,
+     7.128
+    ],
+    "atk": [
+     95.04,
+     4.752
+    ],
+    "def": [
+     62.7,
+     3.135
+    ],
+    "spd": 102,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     199.584,
+     7.128
+    ],
+    "atk": [
+     133.056,
+     4.752
+    ],
+    "def": [
+     87.78,
+     3.135
+    ],
+    "spd": 102,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     256.608,
+     7.128
+    ],
+    "atk": [
+     171.072,
+     4.752
+    ],
+    "def": [
+     112.86,
+     3.135
+    ],
+    "spd": 102,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     313.632,
+     7.128
+    ],
+    "atk": [
+     209.088,
+     4.752
+    ],
+    "def": [
+     137.94,
+     3.135
+    ],
+    "spd": 102,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     370.656,
+     7.128
+    ],
+    "atk": [
+     247.104,
+     4.752
+    ],
+    "def": [
+     163.02,
+     3.135
+    ],
+    "spd": 102,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     427.68,
+     7.128
+    ],
+    "atk": [
+     285.12,
+     4.752
+    ],
+    "def": [
+     188.1,
+     3.135
+    ],
+    "spd": 102,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     484.704,
+     7.128
+    ],
+    "atk": [
+     323.136,
+     4.752
+    ],
+    "def": [
+     213.18,
+     3.135
+    ],
+    "spd": 102,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   }
+  ],
+  "statTraces": {
+   "1508201": [
+    {
+     "type": "CriticalDamageBase",
+     "value": 0.053
+    }
+   ],
+   "1508202": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.04
+    }
+   ],
+   "1508203": [
+    {
+     "type": "CriticalDamageBase",
+     "value": 0.053
+    }
+   ],
+   "1508204": [
+    {
+     "type": "QuantumAddedRatio",
+     "value": 0.032
+    }
+   ],
+   "1508205": [
+    {
+     "type": "CriticalDamageBase",
+     "value": 0.08
+    }
+   ],
+   "1508206": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.06
+    }
+   ],
+   "1508207": [
+    {
+     "type": "CriticalDamageBase",
+     "value": 0.08
+    }
+   ],
+   "1508208": [
+    {
+     "type": "QuantumAddedRatio",
+     "value": 0.048
+    }
+   ],
+   "1508209": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.08
+    }
+   ],
+   "1508210": [
+    {
+     "type": "CriticalDamageBase",
+     "value": 0.107
+    }
+   ]
+  },
+  "contentId": 7500,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1508.webp",
+  "releaseOrder": 21,
+  "effects": [
+   {
+    "source": "行迹",
+    "name": "淑女风范",
+    "kind": "pct",
+    "value": 20.0,
+    "apply": "self",
+    "durationTurns": 3,
+    "maxStacks": 0,
+    "rank": null,
+    "superimpose": null,
+    "text": "进入战斗时和施放强化战技后，远坂凛的速度提高20%，持续3回合"
+   }
+  ],
+  "recommendedCones": [
+   "23061",
+   "23037",
+   "24004"
+  ],
+  "signatureCone": "23061",
+  "nameEn": "Rin Tohsaka",
+  "order": 6,
+  "releaseAt": 1784883600,
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1508.webp"
+ },
+ {
+  "id": "1509",
+  "name": "吉尔伽美什",
+  "rarity": 5,
+  "path": "Warrior",
+  "pathName": "毁灭",
+  "element": "Thunder",
+  "elementName": "雷",
+  "baseSpeed": 97,
+  "traceSpeed": 0.0,
+  "traceSpeedPct": 0.0,
+  "traceSpeedDetails": [],
+  "effectiveBaseSpeed": 97.0,
+  "promotions": [
+   {
+    "hp": [
+     153.12,
+     7.656
+    ],
+    "atk": [
+     97.68,
+     4.884
+    ],
+    "def": [
+     69.3,
+     3.465
+    ],
+    "spd": 97,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     214.368,
+     7.656
+    ],
+    "atk": [
+     136.752,
+     4.884
+    ],
+    "def": [
+     97.02,
+     3.465
+    ],
+    "spd": 97,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     275.616,
+     7.656
+    ],
+    "atk": [
+     175.824,
+     4.884
+    ],
+    "def": [
+     124.74,
+     3.465
+    ],
+    "spd": 97,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     336.864,
+     7.656
+    ],
+    "atk": [
+     214.896,
+     4.884
+    ],
+    "def": [
+     152.46,
+     3.465
+    ],
+    "spd": 97,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     398.112,
+     7.656
+    ],
+    "atk": [
+     253.968,
+     4.884
+    ],
+    "def": [
+     180.18,
+     3.465
+    ],
+    "spd": 97,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     459.36,
+     7.656
+    ],
+    "atk": [
+     293.04,
+     4.884
+    ],
+    "def": [
+     207.9,
+     3.465
+    ],
+    "spd": 97,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     520.608,
+     7.656
+    ],
+    "atk": [
+     332.112,
+     4.884
+    ],
+    "def": [
+     235.62,
+     3.465
+    ],
+    "spd": 97,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   }
+  ],
+  "statTraces": {
+   "1509201": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.027
+    }
+   ],
+   "1509202": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.04
+    }
+   ],
+   "1509203": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.027
+    }
+   ],
+   "1509204": [
+    {
+     "type": "ThunderAddedRatio",
+     "value": 0.032
+    }
+   ],
+   "1509205": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.04
+    }
+   ],
+   "1509206": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.06
+    }
+   ],
+   "1509207": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.04
+    }
+   ],
+   "1509208": [
+    {
+     "type": "ThunderAddedRatio",
+     "value": 0.048
+    }
+   ],
+   "1509209": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.08
+    }
+   ],
+   "1509210": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.053
+    }
+   ]
+  },
+  "contentId": 7499,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1509.webp",
+  "releaseOrder": 22,
+  "effects": [
+   {
+    "source": "技能",
+    "name": "「尽情取悦本王吧」",
+    "kind": "pct",
+    "value": 10.0,
+    "apply": "self",
+    "durationTurns": 0,
+    "maxStacks": 0,
+    "rank": null,
+    "superimpose": null,
+    "text": "我方其他目标行动时，吉尔伽美什获得1点【兴致】，每拥有1点【兴致】使自身速度提高10%"
+   }
+  ],
+  "recommendedCones": [
+   "23062",
+   "23045",
+   "24000"
+  ],
+  "signatureCone": "23062",
+  "nameEn": "Gilgamesh",
+  "order": 7,
+  "releaseAt": 1784883600,
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1509.webp"
+ },
+ {
+  "id": "1510",
+  "name": "姬子•启行",
+  "rarity": 5,
+  "path": "Mage",
+  "pathName": "智识",
+  "element": "Fire",
+  "elementName": "火",
+  "baseSpeed": 98,
+  "traceSpeed": 0.0,
+  "traceSpeedPct": 0.0,
+  "traceSpeedDetails": [],
+  "effectiveBaseSpeed": 98.0,
+  "promotions": [
+   {
+    "hp": [
+     153.12,
+     7.656
+    ],
+    "atk": [
+     102.96,
+     5.148
+    ],
+    "def": [
+     66,
+     3.3
+    ],
+    "spd": 98,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     214.368,
+     7.656
+    ],
+    "atk": [
+     144.144,
+     5.148
+    ],
+    "def": [
+     92.4,
+     3.3
+    ],
+    "spd": 98,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     275.616,
+     7.656
+    ],
+    "atk": [
+     185.328,
+     5.148
+    ],
+    "def": [
+     118.8,
+     3.3
+    ],
+    "spd": 98,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     336.864,
+     7.656
+    ],
+    "atk": [
+     226.512,
+     5.148
+    ],
+    "def": [
+     145.2,
+     3.3
+    ],
+    "spd": 98,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     398.112,
+     7.656
+    ],
+    "atk": [
+     267.696,
+     5.148
+    ],
+    "def": [
+     171.6,
+     3.3
+    ],
+    "spd": 98,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     459.36,
+     7.656
+    ],
+    "atk": [
+     308.88,
+     5.148
+    ],
+    "def": [
+     198,
+     3.3
+    ],
+    "spd": 98,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     520.608,
+     7.656
+    ],
+    "atk": [
+     350.064,
+     5.148
+    ],
+    "def": [
+     224.4,
+     3.3
+    ],
+    "spd": 98,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   }
+  ],
+  "statTraces": {
+   "1510201": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.04
+    }
+   ],
+   "1510202": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.027
+    }
+   ],
+   "1510203": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.04
+    }
+   ],
+   "1510204": [
+    {
+     "type": "FireAddedRatio",
+     "value": 0.032
+    }
+   ],
+   "1510205": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.06
+    }
+   ],
+   "1510206": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.04
+    }
+   ],
+   "1510207": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.06
+    }
+   ],
+   "1510208": [
+    {
+     "type": "FireAddedRatio",
+     "value": 0.048
+    }
+   ],
+   "1510209": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.053
+    }
+   ],
+   "1510210": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.08
+    }
+   ]
+  },
+  "contentId": 7484,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1510.webp",
+  "releaseOrder": 23,
+  "effects": [],
+  "recommendedCones": [
+   "23060",
+   "23037",
+   "24004"
+  ],
+  "signatureCone": "23060",
+  "nameEn": "Himeko • Nova",
+  "order": 8,
+  "releaseAt": 1784106000,
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1510.webp"
+ },
+ {
+  "id": "1412",
+  "name": "刻律德菈",
+  "rarity": 5,
+  "path": "Shaman",
+  "pathName": "同谐",
+  "element": "Wind",
+  "elementName": "风",
+  "baseSpeed": 99,
+  "traceSpeed": 0.0,
+  "traceSpeedPct": 0.0,
+  "traceSpeedDetails": [],
+  "effectiveBaseSpeed": 99.0,
+  "promotions": [
+   {
+    "hp": [
+     184.8,
+     9.24
+    ],
+    "atk": [
+     84.48,
+     4.224
+    ],
+    "def": [
+     66,
+     3.3
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     258.72,
+     9.24
+    ],
+    "atk": [
+     118.272,
+     4.224
+    ],
+    "def": [
+     92.4,
+     3.3
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     332.64,
+     9.24
+    ],
+    "atk": [
+     152.064,
+     4.224
+    ],
+    "def": [
+     118.8,
+     3.3
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     406.56,
+     9.24
+    ],
+    "atk": [
+     185.856,
+     4.224
+    ],
+    "def": [
+     145.2,
+     3.3
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     480.48,
+     9.24
+    ],
+    "atk": [
+     219.648,
+     4.224
+    ],
+    "def": [
+     171.6,
+     3.3
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     554.4,
+     9.24
+    ],
+    "atk": [
+     253.44,
+     4.224
+    ],
+    "def": [
+     198,
+     3.3
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     628.32,
+     9.24
+    ],
+    "atk": [
+     287.232,
+     4.224
+    ],
+    "def": [
+     224.4,
+     3.3
+    ],
+    "spd": 99,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   }
+  ],
+  "statTraces": {
+   "1412201": [
+    {
+     "type": "WindAddedRatio",
+     "value": 0.032
+    }
+   ],
+   "1412202": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.04
+    }
+   ],
+   "1412203": [
+    {
+     "type": "WindAddedRatio",
+     "value": 0.032
+    }
+   ],
+   "1412204": [
+    {
+     "type": "HPAddedRatio",
+     "value": 0.04
+    }
+   ],
+   "1412205": [
+    {
+     "type": "WindAddedRatio",
+     "value": 0.048
+    }
+   ],
+   "1412206": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.06
+    }
+   ],
+   "1412207": [
+    {
+     "type": "WindAddedRatio",
+     "value": 0.048
+    }
+   ],
+   "1412208": [
+    {
+     "type": "HPAddedRatio",
+     "value": 0.06
+    }
+   ],
+   "1412209": [
+    {
+     "type": "AttackAddedRatio",
+     "value": 0.08
+    }
+   ],
+   "1412210": [
+    {
+     "type": "WindAddedRatio",
+     "value": 0.064
+    }
+   ]
+  },
+  "contentId": 5583,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1412.webp",
+  "releaseOrder": 24,
+  "effects": [
+   {
+    "source": "行迹",
+    "name": "征服者",
+    "kind": "flat",
+    "value": 20.0,
+    "apply": "team",
+    "durationTurns": 3,
+    "maxStacks": 0,
+    "rank": null,
+    "superimpose": null,
+    "text": "施放战技时，使自身和持有【军功】的队友速度提高20点，持续3回合"
+   }
+  ],
+  "recommendedCones": [
+   "23048",
+   "23034",
+   "21032"
+  ],
+  "signatureCone": "23048",
+  "nameEn": "Cerydra",
+  "order": 21,
+  "releaseAt": 1756803600,
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1412.webp"
+ },
+ {
+  "id": "1405",
+  "name": "那刻夏",
+  "rarity": 5,
+  "path": "Mage",
+  "pathName": "智识",
+  "element": "Wind",
+  "elementName": "风",
+  "baseSpeed": 97,
+  "traceSpeed": 0.0,
+  "traceSpeedPct": 0.0,
+  "traceSpeedDetails": [],
+  "effectiveBaseSpeed": 97.0,
+  "promotions": [
+   {
+    "hp": [
+     132,
+     6.6
+    ],
+    "atk": [
+     102.96,
+     5.148
+    ],
+    "def": [
+     75.9,
+     3.795
+    ],
+    "spd": 97,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     184.8,
+     6.6
+    ],
+    "atk": [
+     144.144,
+     5.148
+    ],
+    "def": [
+     106.26,
+     3.795
+    ],
+    "spd": 97,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     237.6,
+     6.6
+    ],
+    "atk": [
+     185.328,
+     5.148
+    ],
+    "def": [
+     136.62,
+     3.795
+    ],
+    "spd": 97,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     290.4,
+     6.6
+    ],
+    "atk": [
+     226.512,
+     5.148
+    ],
+    "def": [
+     166.98,
+     3.795
+    ],
+    "spd": 97,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     343.2,
+     6.6
+    ],
+    "atk": [
+     267.696,
+     5.148
+    ],
+    "def": [
+     197.34,
+     3.795
+    ],
+    "spd": 97,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     396,
+     6.6
+    ],
+    "atk": [
+     308.88,
+     5.148
+    ],
+    "def": [
+     227.7,
+     3.795
+    ],
+    "spd": 97,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     448.8,
+     6.6
+    ],
+    "atk": [
+     350.064,
+     5.148
+    ],
+    "def": [
+     258.06,
+     3.795
+    ],
+    "spd": 97,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   }
+  ],
+  "statTraces": {
+   "1405201": [
+    {
+     "type": "WindAddedRatio",
+     "value": 0.032
+    }
+   ],
+   "1405202": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.027
+    }
+   ],
+   "1405203": [
+    {
+     "type": "WindAddedRatio",
+     "value": 0.032
+    }
+   ],
+   "1405204": [
+    {
+     "type": "HPAddedRatio",
+     "value": 0.04
+    }
+   ],
+   "1405205": [
+    {
+     "type": "WindAddedRatio",
+     "value": 0.048
+    }
+   ],
+   "1405206": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.04
+    }
+   ],
+   "1405207": [
+    {
+     "type": "WindAddedRatio",
+     "value": 0.048
+    }
+   ],
+   "1405208": [
+    {
+     "type": "HPAddedRatio",
+     "value": 0.06
+    }
+   ],
+   "1405209": [
+    {
+     "type": "CriticalChanceBase",
+     "value": 0.053
+    }
+   ],
+   "1405210": [
+    {
+     "type": "WindAddedRatio",
+     "value": 0.064
+    }
+   ]
+  },
+  "contentId": 4917,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1405.webp",
+  "releaseOrder": 25,
+  "effects": [],
+  "recommendedCones": [
+   "23041",
+   "22004",
+   "24004"
+  ],
+  "signatureCone": "23041",
+  "nameEn": "Anaxa",
+  "order": 28,
+  "releaseAt": 1746003600,
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1405.webp"
+ },
+ {
+  "id": "1304",
+  "name": "砂金",
+  "rarity": 5,
+  "path": "Knight",
+  "pathName": "存护",
+  "element": "Imaginary",
+  "elementName": "虚数",
+  "baseSpeed": 106,
+  "traceSpeed": 0.0,
+  "traceSpeedPct": 0.0,
+  "traceSpeedDetails": [],
+  "effectiveBaseSpeed": 106.0,
+  "promotions": [
+   {
+    "hp": [
+     163.68,
+     8.184
+    ],
+    "atk": [
+     60.72,
+     3.036
+    ],
+    "def": [
+     89.1,
+     4.455
+    ],
+    "spd": 106,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     229.152,
+     8.184
+    ],
+    "atk": [
+     85.008,
+     3.036
+    ],
+    "def": [
+     124.74,
+     4.455
+    ],
+    "spd": 106,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     294.624,
+     8.184
+    ],
+    "atk": [
+     109.296,
+     3.036
+    ],
+    "def": [
+     160.38,
+     4.455
+    ],
+    "spd": 106,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     360.096,
+     8.184
+    ],
+    "atk": [
+     133.584,
+     3.036
+    ],
+    "def": [
+     196.02,
+     4.455
+    ],
+    "spd": 106,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     425.568,
+     8.184
+    ],
+    "atk": [
+     157.872,
+     3.036
+    ],
+    "def": [
+     231.66,
+     4.455
+    ],
+    "spd": 106,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     491.04,
+     8.184
+    ],
+    "atk": [
+     182.16,
+     3.036
+    ],
+    "def": [
+     267.3,
+     4.455
+    ],
+    "spd": 106,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   },
+   {
+    "hp": [
+     556.512,
+     8.184
+    ],
+    "atk": [
+     206.448,
+     3.036
+    ],
+    "def": [
+     302.94,
+     4.455
+    ],
+    "spd": 106,
+    "critRate": 0.05,
+    "critDmg": 0.5
+   }
+  ],
+  "statTraces": {
+   "1304201": [
+    {
+     "type": "DefenceAddedRatio",
+     "value": 0.05
+    }
+   ],
+   "1304202": [
+    {
+     "type": "ImaginaryAddedRatio",
+     "value": 0.032
+    }
+   ],
+   "1304203": [
+    {
+     "type": "DefenceAddedRatio",
+     "value": 0.05
+    }
+   ],
+   "1304204": [
+    {
+     "type": "StatusResistanceBase",
+     "value": 0.04
+    }
+   ],
+   "1304205": [
+    {
+     "type": "DefenceAddedRatio",
+     "value": 0.075
+    }
+   ],
+   "1304206": [
+    {
+     "type": "ImaginaryAddedRatio",
+     "value": 0.048
+    }
+   ],
+   "1304207": [
+    {
+     "type": "DefenceAddedRatio",
+     "value": 0.075
+    }
+   ],
+   "1304208": [
+    {
+     "type": "StatusResistanceBase",
+     "value": 0.06
+    }
+   ],
+   "1304209": [
+    {
+     "type": "ImaginaryAddedRatio",
+     "value": 0.064
+    }
+   ],
+   "1304210": [
+    {
+     "type": "DefenceAddedRatio",
+     "value": 0.1
+    }
+   ]
+  },
+  "contentId": 2302,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1304.webp",
+  "releaseOrder": 26,
+  "effects": [],
+  "recommendedCones": [
+   "23023",
+   "21016",
+   "23005"
+  ],
+  "signatureCone": "23023",
+  "nameEn": "Aventurine",
+  "order": 51,
+  "releaseAt": 1713344400,
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1304.webp"
  },
  {
   "id": "1413",
@@ -3947,9 +5521,8 @@
    ]
   },
   "contentId": 5736,
-  "icon": "/modules/honkai-star-rail/assets/035c8f350acfe4ce.webp",
-  "splash": "/modules/honkai-star-rail/assets/ef4e8562d751eea0.webp",
-  "releaseOrder": 18,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1413.webp",
+  "releaseOrder": 27,
   "effects": [
    {
     "source": "技能",
@@ -4007,10 +5580,9 @@
   ],
   "signatureCone": "23049",
   "nameEn": "Evernight",
-  "order": 18,
+  "order": 20,
   "releaseAt": 1758790800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/035c8f350acfe4ce.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/ef4e8562d751eea0.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1413.webp"
  },
  {
   "id": "1415",
@@ -4225,9 +5797,8 @@
    ]
   },
   "contentId": 5851,
-  "icon": "/modules/honkai-star-rail/assets/92c9605096fea29a.webp",
-  "splash": "/modules/honkai-star-rail/assets/390cb67bc41ebe00.webp",
-  "releaseOrder": 19,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1415.webp",
+  "releaseOrder": 28,
   "effects": [
    {
     "source": "技能",
@@ -4285,10 +5856,9 @@
   ],
   "signatureCone": "23052",
   "nameEn": "Cyrene",
-  "order": 16,
+  "order": 18,
   "releaseAt": 1762336800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/92c9605096fea29a.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/390cb67bc41ebe00.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1415.webp"
  },
  {
   "id": "1408",
@@ -4498,9 +6068,8 @@
    ]
   },
   "contentId": 5107,
-  "icon": "/modules/honkai-star-rail/assets/7a096222834c6bc5.webp",
-  "splash": "/modules/honkai-star-rail/assets/18ad4d178270e9fa.webp",
-  "releaseOrder": 20,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1408.webp",
+  "releaseOrder": 29,
   "effects": [
    {
     "source": "技能",
@@ -4522,251 +6091,9 @@
   ],
   "signatureCone": "23044",
   "nameEn": "Phainon",
-  "order": 23,
+  "order": 25,
   "releaseAt": 1751446800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/7a096222834c6bc5.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/18ad4d178270e9fa.webp"
- },
- {
-  "id": "1502",
-  "name": "爻光",
-  "rarity": 5,
-  "path": "Elation",
-  "pathName": "欢愉",
-  "element": "Physical",
-  "elementName": "物理",
-  "baseSpeed": 101,
-  "traceSpeed": 9.0,
-  "traceSpeedPct": 0.0,
-  "traceSpeedDetails": [
-   {
-    "name": "速度强化",
-    "kind": "flat",
-    "value": 2.0
-   },
-   {
-    "name": "速度强化",
-    "kind": "flat",
-    "value": 3.0
-   },
-   {
-    "name": "速度强化",
-    "kind": "flat",
-    "value": 4.0
-   }
-  ],
-  "effectiveBaseSpeed": 110.0,
-  "promotions": [
-   {
-    "hp": [
-     168.96,
-     8.448
-    ],
-    "atk": [
-     63.36,
-     3.168
-    ],
-    "def": [
-     89.1,
-     4.455
-    ],
-    "spd": 101,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     236.544,
-     8.448
-    ],
-    "atk": [
-     88.704,
-     3.168
-    ],
-    "def": [
-     124.74,
-     4.455
-    ],
-    "spd": 101,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     304.128,
-     8.448
-    ],
-    "atk": [
-     114.048,
-     3.168
-    ],
-    "def": [
-     160.38,
-     4.455
-    ],
-    "spd": 101,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     371.712,
-     8.448
-    ],
-    "atk": [
-     139.392,
-     3.168
-    ],
-    "def": [
-     196.02,
-     4.455
-    ],
-    "spd": 101,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     439.296,
-     8.448
-    ],
-    "atk": [
-     164.736,
-     3.168
-    ],
-    "def": [
-     231.66,
-     4.455
-    ],
-    "spd": 101,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     506.88,
-     8.448
-    ],
-    "atk": [
-     190.08,
-     3.168
-    ],
-    "def": [
-     267.3,
-     4.455
-    ],
-    "spd": 101,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     574.464,
-     8.448
-    ],
-    "atk": [
-     215.424,
-     3.168
-    ],
-    "def": [
-     302.94,
-     4.455
-    ],
-    "spd": 101,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   }
-  ],
-  "statTraces": {
-   "1502201": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.027
-    }
-   ],
-   "1502202": [
-    {
-     "type": "SpeedDelta",
-     "value": 2
-    }
-   ],
-   "1502203": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.027
-    }
-   ],
-   "1502204": [
-    {
-     "type": "ElationDamageAddedRatioBase",
-     "value": 0.04
-    }
-   ],
-   "1502205": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.04
-    }
-   ],
-   "1502206": [
-    {
-     "type": "SpeedDelta",
-     "value": 3
-    }
-   ],
-   "1502207": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.04
-    }
-   ],
-   "1502208": [
-    {
-     "type": "ElationDamageAddedRatioBase",
-     "value": 0.06
-    }
-   ],
-   "1502209": [
-    {
-     "type": "SpeedDelta",
-     "value": 4
-    }
-   ],
-   "1502210": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.053
-    }
-   ]
-  },
-  "contentId": 6746,
-  "icon": "/modules/honkai-star-rail/assets/b64ca696a51e795f.webp",
-  "splash": "/modules/honkai-star-rail/assets/53bcbcdff999ce1d.webp",
-  "releaseOrder": 21,
-  "effects": [
-   {
-    "source": "星魂",
-    "name": "飞箭无目，青翎为瞳",
-    "kind": "pct",
-    "value": 12.0,
-    "apply": "team",
-    "durationTurns": 0,
-    "maxStacks": 0,
-    "rank": 2,
-    "superimpose": null,
-    "text": "结界持续期间，我方全体目标速度提高12%，欢愉度额外提高16%"
-   }
-  ],
-  "recommendedCones": [
-   "23054",
-   "21064"
-  ],
-  "signatureCone": "23054",
-  "nameEn": "Yao Guang",
-  "order": 14,
-  "releaseAt": 1770976800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/b64ca696a51e795f.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/53bcbcdff999ce1d.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1408.webp"
  },
  {
   "id": "1403",
@@ -4965,9 +6292,8 @@
    ]
   },
   "contentId": 4608,
-  "icon": "/modules/honkai-star-rail/assets/1315055bd7fab293.webp",
-  "splash": "/modules/honkai-star-rail/assets/87be4b06005aff3c.webp",
-  "releaseOrder": 22,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1403.webp",
+  "releaseOrder": 30,
   "effects": [],
   "recommendedCones": [
    "23038",
@@ -4975,10 +6301,9 @@
   ],
   "signatureCone": "23038",
   "nameEn": "Tribbie",
-  "order": 29,
+  "order": 31,
   "releaseAt": 1740564000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/1315055bd7fab293.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/87be4b06005aff3c.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1403.webp"
  },
  {
   "id": "1313",
@@ -5177,9 +6502,8 @@
    ]
   },
   "contentId": 4174,
-  "icon": "/modules/honkai-star-rail/assets/beec83e4895cc5ca.webp",
-  "splash": "/modules/honkai-star-rail/assets/38f0e92a82a1e80c.webp",
-  "releaseOrder": 23,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1313.webp",
+  "releaseOrder": 31,
   "effects": [],
   "recommendedCones": [
    "23034",
@@ -5188,10 +6512,9 @@
   ],
   "signatureCone": "23034",
   "nameEn": "Sunday",
-  "order": 35,
+  "order": 37,
   "releaseAt": 1733306400,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/beec83e4895cc5ca.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/38f0e92a82a1e80c.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1313.webp"
  },
  {
   "id": "1220",
@@ -5390,9 +6713,8 @@
    ]
   },
   "contentId": 3501,
-  "icon": "/modules/honkai-star-rail/assets/19201b4ad61c46be.webp",
-  "splash": "/modules/honkai-star-rail/assets/26e15bf8af54d5bd.webp",
-  "releaseOrder": 24,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1220.webp",
+  "releaseOrder": 32,
   "effects": [
    {
     "source": "星魂",
@@ -5414,252 +6736,9 @@
   ],
   "signatureCone": "23031",
   "nameEn": "Feixiao",
-  "order": 38,
+  "order": 40,
   "releaseAt": 1725958800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/19201b4ad61c46be.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/26e15bf8af54d5bd.webp"
- },
- {
-  "id": "1506",
-  "name": "银狼LV.999",
-  "rarity": 5,
-  "path": "Elation",
-  "pathName": "欢愉",
-  "element": "Imaginary",
-  "elementName": "虚数",
-  "baseSpeed": 110,
-  "traceSpeed": 9.0,
-  "traceSpeedPct": 0.0,
-  "traceSpeedDetails": [
-   {
-    "name": "速度强化",
-    "kind": "flat",
-    "value": 2.0
-   },
-   {
-    "name": "速度强化",
-    "kind": "flat",
-    "value": 3.0
-   },
-   {
-    "name": "速度强化",
-    "kind": "flat",
-    "value": 4.0
-   }
-  ],
-  "effectiveBaseSpeed": 119.0,
-  "promotions": [
-   {
-    "hp": [
-     142.56,
-     7.128
-    ],
-    "atk": [
-     52.8,
-     2.64
-    ],
-    "def": [
-     89.1,
-     4.455
-    ],
-    "spd": 110,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     199.584,
-     7.128
-    ],
-    "atk": [
-     73.92,
-     2.64
-    ],
-    "def": [
-     124.74,
-     4.455
-    ],
-    "spd": 110,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     256.608,
-     7.128
-    ],
-    "atk": [
-     95.04,
-     2.64
-    ],
-    "def": [
-     160.38,
-     4.455
-    ],
-    "spd": 110,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     313.632,
-     7.128
-    ],
-    "atk": [
-     116.16,
-     2.64
-    ],
-    "def": [
-     196.02,
-     4.455
-    ],
-    "spd": 110,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     370.656,
-     7.128
-    ],
-    "atk": [
-     137.28,
-     2.64
-    ],
-    "def": [
-     231.66,
-     4.455
-    ],
-    "spd": 110,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     427.68,
-     7.128
-    ],
-    "atk": [
-     158.4,
-     2.64
-    ],
-    "def": [
-     267.3,
-     4.455
-    ],
-    "spd": 110,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     484.704,
-     7.128
-    ],
-    "atk": [
-     179.52,
-     2.64
-    ],
-    "def": [
-     302.94,
-     4.455
-    ],
-    "spd": 110,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   }
-  ],
-  "statTraces": {
-   "1506201": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.027
-    }
-   ],
-   "1506202": [
-    {
-     "type": "SpeedDelta",
-     "value": 2
-    }
-   ],
-   "1506203": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.027
-    }
-   ],
-   "1506204": [
-    {
-     "type": "ElationDamageAddedRatioBase",
-     "value": 0.04
-    }
-   ],
-   "1506205": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.04
-    }
-   ],
-   "1506206": [
-    {
-     "type": "SpeedDelta",
-     "value": 3
-    }
-   ],
-   "1506207": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.04
-    }
-   ],
-   "1506208": [
-    {
-     "type": "ElationDamageAddedRatioBase",
-     "value": 0.06
-    }
-   ],
-   "1506209": [
-    {
-     "type": "SpeedDelta",
-     "value": 4
-    }
-   ],
-   "1506210": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.053
-    }
-   ]
-  },
-  "contentId": 7044,
-  "icon": "/modules/honkai-star-rail/assets/004ad8da0498bc47.webp",
-  "splash": "/modules/honkai-star-rail/assets/ec3b86acc2173f8e.webp",
-  "releaseOrder": 25,
-  "effects": [
-   {
-    "source": "技能",
-    "name": "无敌玩家，启动！",
-    "kind": "advance",
-    "value": 100.0,
-    "apply": "self",
-    "durationTurns": 0,
-    "maxStacks": 0,
-    "rank": null,
-    "superimpose": null,
-    "text": "进入【无敌玩家】状态并且行动提前100%"
-   }
-  ],
-  "recommendedCones": [
-   "23057",
-   "21065",
-   "22009"
-  ],
-  "signatureCone": "23057",
-  "nameEn": "Silver Wolf LV.999",
-  "order": 9,
-  "releaseAt": 1776848400,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/004ad8da0498bc47.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/ec3b86acc2173f8e.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1220.webp"
  },
  {
   "id": "1321",
@@ -5869,9 +6948,8 @@
    ]
   },
   "contentId": 6025,
-  "icon": "/modules/honkai-star-rail/assets/7b375ccc163811aa.webp",
-  "splash": "/modules/honkai-star-rail/assets/5ccb94a7a7221d8d.webp",
-  "releaseOrder": 26,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1321.webp",
+  "releaseOrder": 33,
   "effects": [
    {
     "source": "星魂",
@@ -5905,10 +6983,9 @@
   ],
   "signatureCone": "23050",
   "nameEn": "The Dahlia",
-  "order": 15,
+  "order": 17,
   "releaseAt": 1765101600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/7b375ccc163811aa.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/5ccb94a7a7221d8d.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1321.webp"
  },
  {
   "id": "1407",
@@ -6107,9 +7184,8 @@
    ]
   },
   "contentId": 4916,
-  "icon": "/modules/honkai-star-rail/assets/a01e4c5c8efebc83.webp",
-  "splash": "/modules/honkai-star-rail/assets/1fc3acf3a621e99b.webp",
-  "releaseOrder": 27,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1407.webp",
+  "releaseOrder": 34,
   "effects": [
    {
     "source": "技能",
@@ -6167,10 +7243,9 @@
   ],
   "signatureCone": "23040",
   "nameEn": "Castorice",
-  "order": 27,
+  "order": 29,
   "releaseAt": 1744189200,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/a01e4c5c8efebc83.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/1fc3acf3a621e99b.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1407.webp"
  },
  {
   "id": "1310",
@@ -6381,9 +7456,8 @@
    ]
   },
   "contentId": 2674,
-  "icon": "/modules/honkai-star-rail/assets/75634c9f2ac0043f.webp",
-  "splash": "/modules/honkai-star-rail/assets/a20db0808a6f8024.webp",
-  "releaseOrder": 28,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1310.webp",
+  "releaseOrder": 35,
   "effects": [
    {
     "source": "技能",
@@ -6417,10 +7491,9 @@
   ],
   "signatureCone": "23025",
   "nameEn": "Firefly",
-  "order": 44,
+  "order": 46,
   "releaseAt": 1718787600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/75634c9f2ac0043f.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/a20db0808a6f8024.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1310.webp"
  },
  {
   "id": "1217",
@@ -6631,9 +7704,8 @@
    ]
   },
   "contentId": 1712,
-  "icon": "/modules/honkai-star-rail/assets/0c51b0724af035b5.webp",
-  "splash": "/modules/honkai-star-rail/assets/f5c74cf35ccb072c.webp",
-  "releaseOrder": 29,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1217.webp",
+  "releaseOrder": 36,
   "effects": [
    {
     "source": "星魂",
@@ -6655,10 +7727,9 @@
   ],
   "signatureCone": "23017",
   "nameEn": "Huohuo",
-  "order": 60,
+  "order": 62,
   "releaseAt": 1700042400,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/0c51b0724af035b5.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/f5c74cf35ccb072c.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1217.webp"
  },
  {
   "id": "1102",
@@ -6858,9 +7929,8 @@
    ]
   },
   "contentId": 317,
-  "icon": "/modules/honkai-star-rail/assets/d5b87c518a6e1ba7.webp",
-  "splash": "/modules/honkai-star-rail/assets/8e020724eaced87d.webp",
-  "releaseOrder": 30,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1102.webp",
+  "releaseOrder": 37,
   "effects": [
    {
     "source": "技能",
@@ -6908,10 +7978,9 @@
   ],
   "signatureCone": "23001",
   "nameEn": "Seele",
-  "order": 82,
+  "order": 84,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/d5b87c518a6e1ba7.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/8e020724eaced87d.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1102.webp"
  },
  {
   "id": "1004",
@@ -7143,9 +8212,8 @@
    ]
   },
   "contentId": 560,
-  "icon": "/modules/honkai-star-rail/assets/919ed744fbdf4143.webp",
-  "splash": "/modules/honkai-star-rail/assets/a5054566fac4ce61.webp",
-  "releaseOrder": 31,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1004.webp",
+  "releaseOrder": 38,
   "effects": [
    {
     "source": "技能",
@@ -7204,10 +8272,9 @@
   ],
   "signatureCone": "23004",
   "nameEn": "Welt",
-  "order": 77,
+  "order": 79,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/919ed744fbdf4143.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/a5054566fac4ce61.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1004.webp"
  },
  {
   "id": "8009",
@@ -7406,9 +8473,8 @@
    ]
   },
   "contentId": 7046,
-  "icon": "/modules/honkai-star-rail/assets/5419723582b0ddfa.webp",
-  "splash": "/modules/honkai-star-rail/assets/c27360605e038698.webp",
-  "releaseOrder": 33,
+  "icon": "/modules/honkai-star-rail/assets/avatars/8009.webp",
+  "releaseOrder": 40,
   "effects": [
    {
     "source": "技能",
@@ -7429,10 +8495,9 @@
    "22007"
   ],
   "nameEn": "Trailblazer",
-  "order": 10,
+  "order": 12,
   "releaseAt": 1776848400,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/5419723582b0ddfa.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/c27360605e038698.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/8009.webp"
  },
  {
   "id": "1315",
@@ -7631,9 +8696,8 @@
    ]
   },
   "contentId": 2526,
-  "icon": "/modules/honkai-star-rail/assets/bbedc1fe27739fb9.webp",
-  "splash": "/modules/honkai-star-rail/assets/179b4bc4374ef80b.webp",
-  "releaseOrder": 34,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1315.webp",
+  "releaseOrder": 41,
   "effects": [],
   "recommendedCones": [
    "23027",
@@ -7641,10 +8705,9 @@
   ],
   "signatureCone": "23027",
   "nameEn": "Boothill",
-  "order": 45,
+  "order": 47,
   "releaseAt": 1716973200,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/bbedc1fe27739fb9.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/179b4bc4374ef80b.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1315.webp"
  },
  {
   "id": "1317",
@@ -7859,9 +8922,8 @@
    ]
   },
   "contentId": 3732,
-  "icon": "/modules/honkai-star-rail/assets/e74fde14fef58c33.webp",
-  "splash": "/modules/honkai-star-rail/assets/f7ffbebc7b4a5182.webp",
-  "releaseOrder": 35,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1317.webp",
+  "releaseOrder": 42,
   "effects": [
    {
     "source": "星魂",
@@ -7882,10 +8944,9 @@
   ],
   "signatureCone": "23033",
   "nameEn": "Rappa",
-  "order": 36,
+  "order": 38,
   "releaseAt": 1729674000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/e74fde14fef58c33.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/f7ffbebc7b4a5182.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1317.webp"
  },
  {
   "id": "1306",
@@ -8085,9 +9146,8 @@
    ]
   },
   "contentId": 2087,
-  "icon": "/modules/honkai-star-rail/assets/fcfcc0e53c4b62e6.webp",
-  "splash": "/modules/honkai-star-rail/assets/c345a7d950fe3033.webp",
-  "releaseOrder": 36,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1306.webp",
+  "releaseOrder": 43,
   "effects": [
    {
     "source": "星魂",
@@ -8136,10 +9196,9 @@
   ],
   "signatureCone": "23021",
   "nameEn": "Sparkle",
-  "order": 53,
+  "order": 55,
   "releaseAt": 1707213600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/fcfcc0e53c4b62e6.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/c345a7d950fe3033.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1306.webp"
  },
  {
   "id": "1307",
@@ -8339,9 +9398,8 @@
    ]
   },
   "contentId": 2082,
-  "icon": "/modules/honkai-star-rail/assets/39557ceda5560139.webp",
-  "splash": "/modules/honkai-star-rail/assets/6175a911ef155c83.webp",
-  "releaseOrder": 37,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1307.webp",
+  "releaseOrder": 44,
   "effects": [],
   "recommendedCones": [
    "23022",
@@ -8350,10 +9408,9 @@
   ],
   "signatureCone": "23022",
   "nameEn": "Black Swan",
-  "order": 54,
+  "order": 56,
   "releaseAt": 1707213600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/39557ceda5560139.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/6175a911ef155c83.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1307.webp"
  },
  {
   "id": "1410",
@@ -8578,9 +9635,8 @@
    ]
   },
   "contentId": 5582,
-  "icon": "/modules/honkai-star-rail/assets/d4f5d8b99d4071d7.webp",
-  "splash": "/modules/honkai-star-rail/assets/a201ce88720a77e8.webp",
-  "releaseOrder": 38,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1410.webp",
+  "releaseOrder": 45,
   "effects": [],
   "recommendedCones": [
    "23047",
@@ -8589,10 +9645,9 @@
   ],
   "signatureCone": "23047",
   "nameEn": "Hysilens",
-  "order": 20,
+  "order": 22,
   "releaseAt": 1755075600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/d4f5d8b99d4071d7.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/a201ce88720a77e8.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1410.webp"
  },
  {
   "id": "1402",
@@ -8791,9 +9846,8 @@
    ]
   },
   "contentId": 4440,
-  "icon": "/modules/honkai-star-rail/assets/36b05124f9ef6344.webp",
-  "splash": "/modules/honkai-star-rail/assets/2c3e039764365cd3.webp",
-  "releaseOrder": 39,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1402.webp",
+  "releaseOrder": 46,
   "effects": [
    {
     "source": "技能",
@@ -8849,10 +9903,9 @@
   ],
   "signatureCone": "23036",
   "nameEn": "Aglaea",
-  "order": 30,
+  "order": 32,
   "releaseAt": 1738749600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/36b05124f9ef6344.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/2c3e039764365cd3.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1402.webp"
  },
  {
   "id": "1225",
@@ -9077,9 +10130,8 @@
    ]
   },
   "contentId": 4175,
-  "icon": "/modules/honkai-star-rail/assets/113722c4ef8abce0.webp",
-  "splash": "/modules/honkai-star-rail/assets/e32dc38640100f33.webp",
-  "releaseOrder": 40,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1225.webp",
+  "releaseOrder": 47,
   "effects": [
    {
     "source": "星魂",
@@ -9101,10 +10153,9 @@
   ],
   "signatureCone": "23035",
   "nameEn": "Fugue",
-  "order": 34,
+  "order": 36,
   "releaseAt": 1735120800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/113722c4ef8abce0.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/e32dc38640100f33.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1225.webp"
  },
  {
   "id": "1222",
@@ -9303,9 +10354,8 @@
    ]
   },
   "contentId": 3502,
-  "icon": "/modules/honkai-star-rail/assets/8d37276bb2f45e66.webp",
-  "splash": "/modules/honkai-star-rail/assets/e941685160c9fabb.webp",
-  "releaseOrder": 41,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1222.webp",
+  "releaseOrder": 48,
   "effects": [
    {
     "source": "技能",
@@ -9339,10 +10389,9 @@
   ],
   "signatureCone": "23032",
   "nameEn": "Lingsha",
-  "order": 37,
+  "order": 39,
   "releaseAt": 1727859600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/8d37276bb2f45e66.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/e941685160c9fabb.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1222.webp"
  },
  {
   "id": "1406",
@@ -9567,9 +10616,8 @@
    ]
   },
   "contentId": 5109,
-  "icon": "/modules/honkai-star-rail/assets/7f2264bf6be02d87.webp",
-  "splash": "/modules/honkai-star-rail/assets/7f6d3f31dd31ac9b.webp",
-  "releaseOrder": 42,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1406.webp",
+  "releaseOrder": 49,
   "effects": [],
   "recommendedCones": [
    "23043",
@@ -9577,10 +10625,9 @@
   ],
   "signatureCone": "23043",
   "nameEn": "Cipher",
-  "order": 24,
+  "order": 26,
   "releaseAt": 1749632400,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/7f2264bf6be02d87.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/7f6d3f31dd31ac9b.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1406.webp"
  },
  {
   "id": "1404",
@@ -9790,9 +10837,8 @@
    ]
   },
   "contentId": 4609,
-  "icon": "/modules/honkai-star-rail/assets/3f14620cdd12968d.webp",
-  "splash": "/modules/honkai-star-rail/assets/7b8d42e6f00f3237.webp",
-  "releaseOrder": 43,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1404.webp",
+  "releaseOrder": 50,
   "effects": [
    {
     "source": "技能",
@@ -9814,10 +10860,9 @@
   ],
   "signatureCone": "23039",
   "nameEn": "Mydei",
-  "order": 28,
+  "order": 30,
   "releaseAt": 1742378400,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/3f14620cdd12968d.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/7b8d42e6f00f3237.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1404.webp"
  },
  {
   "id": "1401",
@@ -10027,9 +11072,8 @@
    ]
   },
   "contentId": 4439,
-  "icon": "/modules/honkai-star-rail/assets/436e440a9184c093.webp",
-  "splash": "/modules/honkai-star-rail/assets/68293b41140f2d78.webp",
-  "releaseOrder": 44,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1401.webp",
+  "releaseOrder": 51,
   "effects": [
    {
     "source": "星魂",
@@ -10063,10 +11107,9 @@
   ],
   "signatureCone": "23037",
   "nameEn": "The Herta",
-  "order": 31,
+  "order": 33,
   "releaseAt": 1736935200,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/436e440a9184c093.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/68293b41140f2d78.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1401.webp"
  },
  {
   "id": "1006",
@@ -10266,9 +11309,8 @@
    ]
   },
   "contentId": 1085,
-  "icon": "/modules/honkai-star-rail/assets/3de96f5e3d62a249.webp",
-  "splash": "/modules/honkai-star-rail/assets/927b76693df637de.webp",
-  "releaseOrder": 45,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1006.webp",
+  "releaseOrder": 52,
   "effects": [
    {
     "source": "技能",
@@ -10295,10 +11337,9 @@
   ],
   "signatureCone": "23007",
   "nameEn": "Silver Wolf",
-  "order": 72,
+  "order": 74,
   "releaseAt": 1686128400,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/3de96f5e3d62a249.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/927b76693df637de.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1006.webp"
  },
  {
   "id": "1005",
@@ -10498,9 +11539,8 @@
    ]
   },
   "contentId": 1298,
-  "icon": "/modules/honkai-star-rail/assets/bb3400f50eaca375.webp",
-  "splash": "/modules/honkai-star-rail/assets/214639c88f121639.webp",
-  "releaseOrder": 46,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1005.webp",
+  "releaseOrder": 53,
   "effects": [],
   "recommendedCones": [
    "23006",
@@ -10509,10 +11549,9 @@
   ],
   "signatureCone": "23006",
   "nameEn": "Kafka",
-  "order": 67,
+  "order": 69,
   "releaseAt": 1689757200,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/bb3400f50eaca375.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/214639c88f121639.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1005.webp"
  },
  {
   "id": "1212",
@@ -10728,9 +11767,8 @@
    ]
   },
   "contentId": 1708,
-  "icon": "/modules/honkai-star-rail/assets/96514d6aa74977a5.webp",
-  "splash": "/modules/honkai-star-rail/assets/288de74ac4b75b93.webp",
-  "releaseOrder": 47,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1212.webp",
+  "releaseOrder": 54,
   "effects": [
    {
     "source": "技能",
@@ -10765,10 +11803,9 @@
   ],
   "signatureCone": "23014",
   "nameEn": "Jingliu",
-  "order": 63,
+  "order": 65,
   "releaseAt": 1697014800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/96514d6aa74977a5.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/288de74ac4b75b93.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1212.webp"
  },
  {
   "id": "1205",
@@ -10968,9 +12005,8 @@
    ]
   },
   "contentId": 1214,
-  "icon": "/modules/honkai-star-rail/assets/022d6d9532cc6a50.webp",
-  "splash": "/modules/honkai-star-rail/assets/15245ed0afc6f665.webp",
-  "releaseOrder": 48,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1205.webp",
+  "releaseOrder": 55,
   "effects": [],
   "recommendedCones": [
    "23009",
@@ -10979,10 +12015,9 @@
   ],
   "signatureCone": "23009",
   "nameEn": "Blade",
-  "order": 69,
+  "order": 71,
   "releaseAt": 1689757200,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/022d6d9532cc6a50.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/15245ed0afc6f665.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1205.webp"
  },
  {
   "id": "1014",
@@ -11181,9 +12216,8 @@
    ]
   },
   "contentId": 5339,
-  "icon": "/modules/honkai-star-rail/assets/6be274c5c42488d2.webp",
-  "splash": "/modules/honkai-star-rail/assets/d4097381184ec698.webp",
-  "releaseOrder": 49,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1014.webp",
+  "releaseOrder": 56,
   "effects": [],
   "recommendedCones": [
    "23045",
@@ -11191,10 +12225,9 @@
   ],
   "signatureCone": "23045",
   "nameEn": "Saber",
-  "order": 21,
+  "order": 23,
   "releaseAt": 1752224400,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/6be274c5c42488d2.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/d4097381184ec698.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1014.webp"
  },
  {
   "id": "1015",
@@ -11393,9 +12426,8 @@
    ]
   },
   "contentId": 5338,
-  "icon": "/modules/honkai-star-rail/assets/7ef1c9fce84ea8b4.webp",
-  "splash": "/modules/honkai-star-rail/assets/92a5155af3d778b9.webp",
-  "releaseOrder": 50,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1015.webp",
+  "releaseOrder": 57,
   "effects": [],
   "recommendedCones": [
    "23046",
@@ -11403,10 +12435,9 @@
   ],
   "signatureCone": "23046",
   "nameEn": "Archer",
-  "order": 22,
+  "order": 24,
   "releaseAt": 1752224400,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/7ef1c9fce84ea8b4.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/92a5155af3d778b9.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1015.webp"
  },
  {
   "id": "1305",
@@ -11605,9 +12636,8 @@
    ]
   },
   "contentId": 1873,
-  "icon": "/modules/honkai-star-rail/assets/148159715d4263dd.webp",
-  "splash": "/modules/honkai-star-rail/assets/4cc22aeb0fe6b173.webp",
-  "releaseOrder": 51,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1305.webp",
+  "releaseOrder": 58,
   "effects": [],
   "recommendedCones": [
    "23020",
@@ -11616,10 +12646,9 @@
   ],
   "signatureCone": "23020",
   "nameEn": "Dr. Ratio",
-  "order": 55,
+  "order": 57,
   "releaseAt": 1705485600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/148159715d4263dd.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/4cc22aeb0fe6b173.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1305.webp"
  },
  {
   "id": "1218",
@@ -11829,9 +12858,8 @@
    ]
   },
   "contentId": 3058,
-  "icon": "/modules/honkai-star-rail/assets/d818549bbd65f263.webp",
-  "splash": "/modules/honkai-star-rail/assets/9a719813b6907079.webp",
-  "releaseOrder": 52,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1218.webp",
+  "releaseOrder": 59,
   "effects": [],
   "recommendedCones": [
    "23029",
@@ -11840,223 +12868,9 @@
   ],
   "signatureCone": "23029",
   "nameEn": "Jiaoqiu",
-  "order": 40,
+  "order": 42,
   "releaseAt": 1724230800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/d818549bbd65f263.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/9a719813b6907079.webp"
- },
- {
-  "id": "1308",
-  "name": "黄泉",
-  "rarity": 5,
-  "path": "Warlock",
-  "pathName": "虚无",
-  "element": "Thunder",
-  "elementName": "雷",
-  "baseSpeed": 101,
-  "traceSpeed": 0.0,
-  "traceSpeedPct": 0.0,
-  "traceSpeedDetails": [],
-  "effectiveBaseSpeed": 101.0,
-  "promotions": [
-   {
-    "hp": [
-     153.12,
-     7.656
-    ],
-    "atk": [
-     95.04,
-     4.752
-    ],
-    "def": [
-     59.4,
-     2.97
-    ],
-    "spd": 101,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     214.368,
-     7.656
-    ],
-    "atk": [
-     133.056,
-     4.752
-    ],
-    "def": [
-     83.16,
-     2.97
-    ],
-    "spd": 101,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     275.616,
-     7.656
-    ],
-    "atk": [
-     171.072,
-     4.752
-    ],
-    "def": [
-     106.92,
-     2.97
-    ],
-    "spd": 101,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     336.864,
-     7.656
-    ],
-    "atk": [
-     209.088,
-     4.752
-    ],
-    "def": [
-     130.68,
-     2.97
-    ],
-    "spd": 101,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     398.112,
-     7.656
-    ],
-    "atk": [
-     247.104,
-     4.752
-    ],
-    "def": [
-     154.44,
-     2.97
-    ],
-    "spd": 101,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     459.36,
-     7.656
-    ],
-    "atk": [
-     285.12,
-     4.752
-    ],
-    "def": [
-     178.2,
-     2.97
-    ],
-    "spd": 101,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     520.608,
-     7.656
-    ],
-    "atk": [
-     323.136,
-     4.752
-    ],
-    "def": [
-     201.96,
-     2.97
-    ],
-    "spd": 101,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   }
-  ],
-  "statTraces": {
-   "1308201": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.04
-    }
-   ],
-   "1308202": [
-    {
-     "type": "CriticalDamageBase",
-     "value": 0.053
-    }
-   ],
-   "1308203": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.04
-    }
-   ],
-   "1308204": [
-    {
-     "type": "ThunderAddedRatio",
-     "value": 0.032
-    }
-   ],
-   "1308205": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.06
-    }
-   ],
-   "1308206": [
-    {
-     "type": "CriticalDamageBase",
-     "value": 0.08
-    }
-   ],
-   "1308207": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.06
-    }
-   ],
-   "1308208": [
-    {
-     "type": "ThunderAddedRatio",
-     "value": 0.048
-    }
-   ],
-   "1308209": [
-    {
-     "type": "CriticalDamageBase",
-     "value": 0.107
-    }
-   ],
-   "1308210": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.08
-    }
-   ]
-  },
-  "contentId": 2300,
-  "icon": "/modules/honkai-star-rail/assets/ded0d7b5d57fd2de.webp",
-  "splash": "/modules/honkai-star-rail/assets/55fddde5c670920e.webp",
-  "releaseOrder": 53,
-  "effects": [],
-  "recommendedCones": [
-   "23024",
-   "21001",
-   "21044"
-  ],
-  "signatureCone": "23024",
-  "nameEn": "Acheron",
-  "order": 51,
-  "releaseAt": 1711533600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/ded0d7b5d57fd2de.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/55fddde5c670920e.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1218.webp"
  },
  {
   "id": "1221",
@@ -12255,9 +13069,8 @@
    ]
   },
   "contentId": 3056,
-  "icon": "/modules/honkai-star-rail/assets/51b61a59e3e7f635.webp",
-  "splash": "/modules/honkai-star-rail/assets/553e718855c170b6.webp",
-  "releaseOrder": 54,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1221.webp",
+  "releaseOrder": 60,
   "effects": [],
   "recommendedCones": [
    "23030",
@@ -12266,10 +13079,9 @@
   ],
   "signatureCone": "23030",
   "nameEn": "Yunli",
-  "order": 41,
+  "order": 43,
   "releaseAt": 1722416400,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/51b61a59e3e7f635.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/553e718855c170b6.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1221.webp"
  },
  {
   "id": "1309",
@@ -12479,9 +13291,8 @@
    ]
   },
   "contentId": 2524,
-  "icon": "/modules/honkai-star-rail/assets/377c1ec7472f602c.webp",
-  "splash": "/modules/honkai-star-rail/assets/2dc9f670b6da64c2.webp",
-  "releaseOrder": 55,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1309.webp",
+  "releaseOrder": 61,
   "effects": [
    {
     "source": "星魂",
@@ -12515,10 +13326,9 @@
   ],
   "signatureCone": "23026",
   "nameEn": "Robin",
-  "order": 46,
+  "order": 48,
   "releaseAt": 1715158800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/377c1ec7472f602c.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/2dc9f670b6da64c2.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1309.webp"
  },
  {
   "id": "8007",
@@ -12717,9 +13527,8 @@
    ]
   },
   "contentId": 4441,
-  "icon": "/modules/honkai-star-rail/assets/e8d2e38cdba2c9b5.webp",
-  "splash": "/modules/honkai-star-rail/assets/e73efcc95481fb34.webp",
-  "releaseOrder": 57,
+  "icon": "/modules/honkai-star-rail/assets/avatars/8007.webp",
+  "releaseOrder": 63,
   "effects": [
    {
     "source": "技能",
@@ -12763,10 +13572,9 @@
    "24005"
   ],
   "nameEn": "Trailblazer",
-  "order": 32,
+  "order": 34,
   "releaseAt": 1736935200,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/e8d2e38cdba2c9b5.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/e73efcc95481fb34.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/8007.webp"
  },
  {
   "id": "1314",
@@ -12965,9 +13773,8 @@
    ]
   },
   "contentId": 2675,
-  "icon": "/modules/honkai-star-rail/assets/2e66ac6ab209674a.webp",
-  "splash": "/modules/honkai-star-rail/assets/edf225369e1492db.webp",
-  "releaseOrder": 58,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1314.webp",
+  "releaseOrder": 64,
   "effects": [
    {
     "source": "技能",
@@ -13001,462 +13808,9 @@
   ],
   "signatureCone": "23028",
   "nameEn": "Jade",
-  "order": 43,
+  "order": 45,
   "releaseAt": 1720602000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/2e66ac6ab209674a.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/edf225369e1492db.webp"
- },
- {
-  "id": "1204",
-  "name": "景元",
-  "rarity": 5,
-  "path": "Mage",
-  "pathName": "智识",
-  "element": "Thunder",
-  "elementName": "雷",
-  "baseSpeed": 99,
-  "traceSpeed": 0.0,
-  "traceSpeedPct": 0.0,
-  "traceSpeedDetails": [],
-  "effectiveBaseSpeed": 99.0,
-  "promotions": [
-   {
-    "hp": [
-     158.4,
-     7.92
-    ],
-    "atk": [
-     95.04,
-     4.752
-    ],
-    "def": [
-     66,
-     3.3
-    ],
-    "spd": 99,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     221.76,
-     7.92
-    ],
-    "atk": [
-     133.056,
-     4.752
-    ],
-    "def": [
-     92.4,
-     3.3
-    ],
-    "spd": 99,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     285.12,
-     7.92
-    ],
-    "atk": [
-     171.072,
-     4.752
-    ],
-    "def": [
-     118.8,
-     3.3
-    ],
-    "spd": 99,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     348.48,
-     7.92
-    ],
-    "atk": [
-     209.088,
-     4.752
-    ],
-    "def": [
-     145.2,
-     3.3
-    ],
-    "spd": 99,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     411.84,
-     7.92
-    ],
-    "atk": [
-     247.104,
-     4.752
-    ],
-    "def": [
-     171.6,
-     3.3
-    ],
-    "spd": 99,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     475.2,
-     7.92
-    ],
-    "atk": [
-     285.12,
-     4.752
-    ],
-    "def": [
-     198,
-     3.3
-    ],
-    "spd": 99,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     538.56,
-     7.92
-    ],
-    "atk": [
-     323.136,
-     4.752
-    ],
-    "def": [
-     224.4,
-     3.3
-    ],
-    "spd": 99,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   }
-  ],
-  "statTraces": {
-   "1204201": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.04
-    }
-   ],
-   "1204202": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.027
-    }
-   ],
-   "1204203": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.04
-    }
-   ],
-   "1204204": [
-    {
-     "type": "DefenceAddedRatio",
-     "value": 0.05
-    }
-   ],
-   "1204205": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.06
-    }
-   ],
-   "1204206": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.04
-    }
-   ],
-   "1204207": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.06
-    }
-   ],
-   "1204208": [
-    {
-     "type": "DefenceAddedRatio",
-     "value": 0.075
-    }
-   ],
-   "1204209": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.053
-    }
-   ],
-   "1204210": [
-    {
-     "type": "AttackAddedRatio",
-     "value": 0.08
-    }
-   ]
-  },
-  "contentId": 389,
-  "icon": "/modules/honkai-star-rail/assets/804610899eedee3f.webp",
-  "splash": "/modules/honkai-star-rail/assets/eadf03fff06f5596.webp",
-  "releaseOrder": 59,
-  "effects": [
-   {
-    "source": "技能",
-    "name": "斩勘神形",
-    "kind": "flat",
-    "value": 10.0,
-    "apply": "self",
-    "durationTurns": 0,
-    "maxStacks": 0,
-    "rank": null,
-    "superimpose": null,
-    "text": "【神君】最多累计10段攻击段数且每增加1段攻击段数，速度提高10点，行动结束后速度和攻击段数恢复至初始状态"
-   }
-  ],
-  "recommendedCones": [
-   "23010",
-   "23000",
-   "21034"
-  ],
-  "signatureCone": "23010",
-  "nameEn": "Jing Yuan",
-  "order": 73,
-  "releaseAt": 1684335600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/804610899eedee3f.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/eadf03fff06f5596.webp"
- },
- {
-  "id": "1213",
-  "name": "丹恒•饮月",
-  "rarity": 5,
-  "path": "Warrior",
-  "pathName": "毁灭",
-  "element": "Imaginary",
-  "elementName": "虚数",
-  "baseSpeed": 102,
-  "traceSpeed": 0.0,
-  "traceSpeedPct": 0.0,
-  "traceSpeedDetails": [],
-  "effectiveBaseSpeed": 102.0,
-  "promotions": [
-   {
-    "hp": [
-     168.96,
-     8.448
-    ],
-    "atk": [
-     95.04,
-     4.752
-    ],
-    "def": [
-     49.5,
-     2.475
-    ],
-    "spd": 102,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     236.544,
-     8.448
-    ],
-    "atk": [
-     133.056,
-     4.752
-    ],
-    "def": [
-     69.3,
-     2.475
-    ],
-    "spd": 102,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     304.128,
-     8.448
-    ],
-    "atk": [
-     171.072,
-     4.752
-    ],
-    "def": [
-     89.1,
-     2.475
-    ],
-    "spd": 102,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     371.712,
-     8.448
-    ],
-    "atk": [
-     209.088,
-     4.752
-    ],
-    "def": [
-     108.9,
-     2.475
-    ],
-    "spd": 102,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     439.296,
-     8.448
-    ],
-    "atk": [
-     247.104,
-     4.752
-    ],
-    "def": [
-     128.7,
-     2.475
-    ],
-    "spd": 102,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     506.88,
-     8.448
-    ],
-    "atk": [
-     285.12,
-     4.752
-    ],
-    "def": [
-     148.5,
-     2.475
-    ],
-    "spd": 102,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   },
-   {
-    "hp": [
-     574.464,
-     8.448
-    ],
-    "atk": [
-     323.136,
-     4.752
-    ],
-    "def": [
-     168.3,
-     2.475
-    ],
-    "spd": 102,
-    "critRate": 0.05,
-    "critDmg": 0.5
-   }
-  ],
-  "statTraces": {
-   "1213201": [
-    {
-     "type": "ImaginaryAddedRatio",
-     "value": 0.032
-    }
-   ],
-   "1213202": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.027
-    }
-   ],
-   "1213203": [
-    {
-     "type": "ImaginaryAddedRatio",
-     "value": 0.032
-    }
-   ],
-   "1213204": [
-    {
-     "type": "HPAddedRatio",
-     "value": 0.04
-    }
-   ],
-   "1213205": [
-    {
-     "type": "ImaginaryAddedRatio",
-     "value": 0.048
-    }
-   ],
-   "1213206": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.04
-    }
-   ],
-   "1213207": [
-    {
-     "type": "ImaginaryAddedRatio",
-     "value": 0.048
-    }
-   ],
-   "1213208": [
-    {
-     "type": "HPAddedRatio",
-     "value": 0.06
-    }
-   ],
-   "1213209": [
-    {
-     "type": "CriticalChanceBase",
-     "value": 0.053
-    }
-   ],
-   "1213210": [
-    {
-     "type": "ImaginaryAddedRatio",
-     "value": 0.064
-    }
-   ]
-  },
-  "contentId": 1472,
-  "icon": "/modules/honkai-star-rail/assets/4ecea2f051bdf80c.webp",
-  "splash": "/modules/honkai-star-rail/assets/5d16421614109d01.webp",
-  "releaseOrder": 60,
-  "effects": [
-   {
-    "source": "星魂",
-    "name": "九斿",
-    "kind": "advance",
-    "value": 100.0,
-    "apply": "self",
-    "durationTurns": 0,
-    "maxStacks": 0,
-    "rank": 2,
-    "superimpose": null,
-    "text": "施放终结技后丹恒•饮月行动提前100%，并且会额外获得1个【逆鳞】"
-   }
-  ],
-  "recommendedCones": [
-   "23015",
-   "24000",
-   "21019"
-  ],
-  "signatureCone": "23015",
-  "nameEn": "Dan Heng • Imbibitor Lunae",
-  "order": 66,
-  "releaseAt": 1693386000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/4ecea2f051bdf80c.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/5d16421614109d01.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1314.webp"
  },
  {
   "id": "1303",
@@ -13666,9 +14020,8 @@
    ]
   },
   "contentId": 1874,
-  "icon": "/modules/honkai-star-rail/assets/b7a77a98e4409de3.webp",
-  "splash": "/modules/honkai-star-rail/assets/c7004c8e54753d7a.webp",
-  "releaseOrder": 61,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1303.webp",
+  "releaseOrder": 65,
   "effects": [
    {
     "source": "技能",
@@ -13695,10 +14048,9 @@
   ],
   "signatureCone": "23019",
   "nameEn": "Ruan Mei",
-  "order": 57,
+  "order": 59,
   "releaseAt": 1703671200,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/b7a77a98e4409de3.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/c7004c8e54753d7a.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1303.webp"
  },
  {
   "id": "1302",
@@ -13897,9 +14249,8 @@
    ]
   },
   "contentId": 1714,
-  "icon": "/modules/honkai-star-rail/assets/c98c60e12747beda.webp",
-  "splash": "/modules/honkai-star-rail/assets/df55fe355ed4e610.webp",
-  "releaseOrder": 62,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1302.webp",
+  "releaseOrder": 66,
   "effects": [],
   "recommendedCones": [
    "23018",
@@ -13908,10 +14259,9 @@
   ],
   "signatureCone": "23018",
   "nameEn": "Argenti",
-  "order": 59,
+  "order": 61,
   "releaseAt": 1701856800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/c98c60e12747beda.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/df55fe355ed4e610.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1302.webp"
  },
  {
   "id": "1211",
@@ -14110,9 +14460,8 @@
    ]
   },
   "contentId": 564,
-  "icon": "/modules/honkai-star-rail/assets/c09a9929a9b482c8.webp",
-  "splash": "/modules/honkai-star-rail/assets/ccfa18b0861cc55e.webp",
-  "releaseOrder": 63,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1211.webp",
+  "releaseOrder": 67,
   "effects": [],
   "recommendedCones": [
    "23013",
@@ -14121,10 +14470,9 @@
   ],
   "signatureCone": "23013",
   "nameEn": "Bailu",
-  "order": 94,
+  "order": 96,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/c09a9929a9b482c8.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/ccfa18b0861cc55e.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1211.webp"
  },
  {
   "id": "1209",
@@ -14323,9 +14671,8 @@
    ]
   },
   "contentId": 565,
-  "icon": "/modules/honkai-star-rail/assets/e40bd9d3a3e7c6aa.webp",
-  "splash": "/modules/honkai-star-rail/assets/4917b895c2fa1db7.webp",
-  "releaseOrder": 64,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1209.webp",
+  "releaseOrder": 68,
   "effects": [
    {
     "source": "行迹",
@@ -14347,10 +14694,9 @@
   ],
   "signatureCone": "23012",
   "nameEn": "Yanqing",
-  "order": 93,
+  "order": 95,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/e40bd9d3a3e7c6aa.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/4917b895c2fa1db7.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1209.webp"
  },
  {
   "id": "1208",
@@ -14549,9 +14895,8 @@
    ]
   },
   "contentId": 1646,
-  "icon": "/modules/honkai-star-rail/assets/025bbe219934b428.webp",
-  "splash": "/modules/honkai-star-rail/assets/9466366e7c8482a6.webp",
-  "releaseOrder": 65,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1208.webp",
+  "releaseOrder": 69,
   "effects": [],
   "recommendedCones": [
    "23011",
@@ -14560,10 +14905,9 @@
   ],
   "signatureCone": "23011",
   "nameEn": "Fu Xuan",
-  "order": 65,
+  "order": 67,
   "releaseAt": 1695200400,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/025bbe219934b428.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/9466366e7c8482a6.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1208.webp"
  },
  {
   "id": "1203",
@@ -14762,9 +15106,8 @@
    ]
   },
   "contentId": 1188,
-  "icon": "/modules/honkai-star-rail/assets/6c4445cb76b2088a.webp",
-  "splash": "/modules/honkai-star-rail/assets/b20fda07d3033c50.webp",
-  "releaseOrder": 66,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1203.webp",
+  "releaseOrder": 70,
   "effects": [],
   "recommendedCones": [
    "23008",
@@ -14773,10 +15116,9 @@
   ],
   "signatureCone": "23008",
   "nameEn": "Luocha",
-  "order": 70,
+  "order": 72,
   "releaseAt": 1687942800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/6c4445cb76b2088a.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/b20fda07d3033c50.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1203.webp"
  },
  {
   "id": "1112",
@@ -14975,9 +15317,8 @@
    ]
   },
   "contentId": 1709,
-  "icon": "/modules/honkai-star-rail/assets/37862623af5e2c00.webp",
-  "splash": "/modules/honkai-star-rail/assets/b99aa41378dcbec5.webp",
-  "releaseOrder": 67,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1112.webp",
+  "releaseOrder": 71,
   "effects": [
    {
     "source": "技能",
@@ -15023,10 +15364,9 @@
   ],
   "signatureCone": "23016",
   "nameEn": "Topaz & Numby",
-  "order": 61,
+  "order": 63,
   "releaseAt": 1698483600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/37862623af5e2c00.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/b99aa41378dcbec5.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1112.webp"
  },
  {
   "id": "1107",
@@ -15225,9 +15565,8 @@
    ]
   },
   "contentId": 414,
-  "icon": "/modules/honkai-star-rail/assets/1d3132c796a03720.webp",
-  "splash": "/modules/honkai-star-rail/assets/a54873d61125fc32.webp",
-  "releaseOrder": 68,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1107.webp",
+  "releaseOrder": 72,
   "effects": [],
   "recommendedCones": [
    "23002",
@@ -15236,10 +15575,9 @@
   ],
   "signatureCone": "23002",
   "nameEn": "Clara",
-  "order": 87,
+  "order": 89,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/1d3132c796a03720.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/a54873d61125fc32.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1107.webp"
  },
  {
   "id": "1104",
@@ -15438,9 +15776,8 @@
    ]
   },
   "contentId": 424,
-  "icon": "/modules/honkai-star-rail/assets/ca68bea1bed2afa8.webp",
-  "splash": "/modules/honkai-star-rail/assets/89fb99c99965fe6d.webp",
-  "releaseOrder": 69,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1104.webp",
+  "releaseOrder": 73,
   "effects": [],
   "recommendedCones": [
    "23005",
@@ -15449,10 +15786,9 @@
   ],
   "signatureCone": "23005",
   "nameEn": "Gepard",
-  "order": 84,
+  "order": 86,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/ca68bea1bed2afa8.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/89fb99c99965fe6d.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1104.webp"
  },
  {
   "id": "1101",
@@ -15651,9 +15987,8 @@
    ]
   },
   "contentId": 453,
-  "icon": "/modules/honkai-star-rail/assets/427c6ba6a5bea1ff.webp",
-  "splash": "/modules/honkai-star-rail/assets/c23ade499f7242ff.webp",
-  "releaseOrder": 70,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1101.webp",
+  "releaseOrder": 74,
   "effects": [
    {
     "source": "技能",
@@ -15692,10 +16027,9 @@
   ],
   "signatureCone": "23003",
   "nameEn": "Bronya",
-  "order": 81,
+  "order": 83,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/427c6ba6a5bea1ff.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/c23ade499f7242ff.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1101.webp"
  },
  {
   "id": "1003",
@@ -15894,9 +16228,8 @@
    ]
   },
   "contentId": 407,
-  "icon": "/modules/honkai-star-rail/assets/4d4191fac04bca81.webp",
-  "splash": "/modules/honkai-star-rail/assets/14b5d5b5e2676784.webp",
-  "releaseOrder": 71,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1003.webp",
+  "releaseOrder": 75,
   "effects": [
    {
     "source": "星魂",
@@ -15918,10 +16251,9 @@
   ],
   "signatureCone": "23000",
   "nameEn": "Himeko",
-  "order": 76,
+  "order": 78,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/4d4191fac04bca81.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/14b5d5b5e2676784.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1003.webp"
  },
  {
   "id": "8005",
@@ -16120,9 +16452,8 @@
    ]
   },
   "contentId": 872,
-  "icon": "/modules/honkai-star-rail/assets/e49ee84ca5bcf985.webp",
-  "splash": "/modules/honkai-star-rail/assets/102f61893f25307c.webp",
-  "releaseOrder": 73,
+  "icon": "/modules/honkai-star-rail/assets/avatars/8005.webp",
+  "releaseOrder": 77,
   "effects": [],
   "recommendedCones": [
    "21056",
@@ -16130,10 +16461,9 @@
    "21018"
   ],
   "nameEn": "Trailblazer",
-  "order": 47,
+  "order": 49,
   "releaseAt": 1715158800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/e49ee84ca5bcf985.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/102f61893f25307c.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/8005.webp"
  },
  {
   "id": "8003",
@@ -16332,9 +16662,8 @@
    ]
   },
   "contentId": 3123,
-  "icon": "/modules/honkai-star-rail/assets/f4b079f5a1d9b7e5.webp",
-  "splash": "/modules/honkai-star-rail/assets/88c5c449334f8ca5.webp",
-  "releaseOrder": 75,
+  "icon": "/modules/honkai-star-rail/assets/avatars/8003.webp",
+  "releaseOrder": 79,
   "effects": [],
   "recommendedCones": [
    "23005",
@@ -16342,10 +16671,9 @@
    "21016"
   ],
   "nameEn": "Trailblazer",
-  "order": 97,
+  "order": 99,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/f4b079f5a1d9b7e5.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/88c5c449334f8ca5.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/8003.webp"
  },
  {
   "id": "8001",
@@ -16544,9 +16872,8 @@
    ]
   },
   "contentId": 3128,
-  "icon": "/modules/honkai-star-rail/assets/535d38d17eab28db.webp",
-  "splash": "/modules/honkai-star-rail/assets/ff351386cb28aa33.webp",
-  "releaseOrder": 77,
+  "icon": "/modules/honkai-star-rail/assets/avatars/8001.webp",
+  "releaseOrder": 81,
   "effects": [],
   "recommendedCones": [
    "23015",
@@ -16554,10 +16881,9 @@
    "21019"
   ],
   "nameEn": "Trailblazer",
-  "order": 95,
+  "order": 97,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/535d38d17eab28db.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/ff351386cb28aa33.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/8001.webp"
  },
  {
   "id": "1312",
@@ -16756,19 +17082,17 @@
    ]
   },
   "contentId": 2086,
-  "icon": "/modules/honkai-star-rail/assets/572545c14817d364.webp",
-  "splash": "/modules/honkai-star-rail/assets/4bd9b42dd04e6477.webp",
-  "releaseOrder": 78,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1312.webp",
+  "releaseOrder": 82,
   "effects": [],
   "recommendedCones": [
    "24000",
    "21005"
   ],
   "nameEn": "Misha",
-  "order": 52,
+  "order": 54,
   "releaseAt": 1709200800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/572545c14817d364.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/4bd9b42dd04e6477.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1312.webp"
  },
  {
   "id": "1301",
@@ -16967,9 +17291,8 @@
    ]
   },
   "contentId": 2304,
-  "icon": "/modules/honkai-star-rail/assets/153e5cd661a50f9a.webp",
-  "splash": "/modules/honkai-star-rail/assets/01e2c23d86d5ea89.webp",
-  "releaseOrder": 79,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1301.webp",
+  "releaseOrder": 83,
   "effects": [
    {
     "source": "行迹",
@@ -16989,10 +17312,9 @@
    "21021"
   ],
   "nameEn": "Gallagher",
-  "order": 50,
+  "order": 52,
   "releaseAt": 1711533600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/153e5cd661a50f9a.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/01e2c23d86d5ea89.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1301.webp"
  },
  {
   "id": "1224",
@@ -17191,9 +17513,8 @@
    ]
   },
   "contentId": 3121,
-  "icon": "/modules/honkai-star-rail/assets/56b9ab74f56b1501.webp",
-  "splash": "/modules/honkai-star-rail/assets/f1842db7cf41d021.webp",
-  "releaseOrder": 80,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1224.webp",
+  "releaseOrder": 84,
   "effects": [
    {
     "source": "技能",
@@ -17243,10 +17564,9 @@
    "21010"
   ],
   "nameEn": "March 7th",
-  "order": 42,
+  "order": 44,
   "releaseAt": 1722416400,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/56b9ab74f56b1501.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/f1842db7cf41d021.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1224.webp"
  },
  {
   "id": "1223",
@@ -17445,9 +17765,8 @@
    ]
   },
   "contentId": 3505,
-  "icon": "/modules/honkai-star-rail/assets/79f0364929443bb5.webp",
-  "splash": "/modules/honkai-star-rail/assets/4ba1d35d5ec88750.webp",
-  "releaseOrder": 81,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1223.webp",
+  "releaseOrder": 85,
   "effects": [
    {
     "source": "行迹",
@@ -17480,10 +17799,9 @@
    "23016"
   ],
   "nameEn": "Moze",
-  "order": 39,
+  "order": 41,
   "releaseAt": 1725958800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/79f0364929443bb5.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/4ba1d35d5ec88750.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1223.webp"
  },
  {
   "id": "1215",
@@ -17698,9 +18016,8 @@
    ]
   },
   "contentId": 1717,
-  "icon": "/modules/honkai-star-rail/assets/3105faaaf37cb2d3.webp",
-  "splash": "/modules/honkai-star-rail/assets/3a320ce5d48b54c0.webp",
-  "releaseOrder": 82,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1215.webp",
+  "releaseOrder": 86,
   "effects": [
    {
     "source": "星魂",
@@ -17732,10 +18049,9 @@
    "21032"
   ],
   "nameEn": "Hanya",
-  "order": 58,
+  "order": 60,
   "releaseAt": 1701856800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/3105faaaf37cb2d3.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/3a320ce5d48b54c0.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1215.webp"
  },
  {
   "id": "1214",
@@ -17934,19 +18250,17 @@
    ]
   },
   "contentId": 1872,
-  "icon": "/modules/honkai-star-rail/assets/e41c2d709667fcf7.webp",
-  "splash": "/modules/honkai-star-rail/assets/e9e6be373910b880.webp",
-  "releaseOrder": 83,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1214.webp",
+  "releaseOrder": 87,
   "effects": [],
   "recommendedCones": [
    "21042",
    "21019"
   ],
   "nameEn": "Xueyi",
-  "order": 56,
+  "order": 58,
   "releaseAt": 1703671200,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/e41c2d709667fcf7.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/e9e6be373910b880.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1214.webp"
  },
  {
   "id": "1210",
@@ -18145,9 +18459,8 @@
    ]
   },
   "contentId": 1710,
-  "icon": "/modules/honkai-star-rail/assets/6543779cd7ce99c0.webp",
-  "splash": "/modules/honkai-star-rail/assets/7efdfdf4a9fff115.webp",
-  "releaseOrder": 84,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1210.webp",
+  "releaseOrder": 88,
   "effects": [
    {
     "source": "行迹",
@@ -18168,10 +18481,9 @@
    "24003"
   ],
   "nameEn": "Guinaifen",
-  "order": 62,
+  "order": 64,
   "releaseAt": 1698483600,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/6543779cd7ce99c0.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/7efdfdf4a9fff115.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1210.webp"
  },
  {
   "id": "1207",
@@ -18370,9 +18682,8 @@
    ]
   },
   "contentId": 1187,
-  "icon": "/modules/honkai-star-rail/assets/aaef0e8e0602e2bc.webp",
-  "splash": "/modules/honkai-star-rail/assets/b6dbe77a6e6a55bb.webp",
-  "releaseOrder": 85,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1207.webp",
+  "releaseOrder": 89,
   "effects": [
    {
     "source": "星魂",
@@ -18392,10 +18703,9 @@
    "21032"
   ],
   "nameEn": "Yukong",
-  "order": 71,
+  "order": 73,
   "releaseAt": 1687942800,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/aaef0e8e0602e2bc.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/b6dbe77a6e6a55bb.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1207.webp"
  },
  {
   "id": "1206",
@@ -18594,9 +18904,8 @@
    ]
   },
   "contentId": 412,
-  "icon": "/modules/honkai-star-rail/assets/641ff29b975e4365.webp",
-  "splash": "/modules/honkai-star-rail/assets/711d1b111cad2d40.webp",
-  "releaseOrder": 86,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1206.webp",
+  "releaseOrder": 90,
   "effects": [
    {
     "source": "技能",
@@ -18633,10 +18942,9 @@
    "24001"
   ],
   "nameEn": "Sushang",
-  "order": 92,
+  "order": 94,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/641ff29b975e4365.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/711d1b111cad2d40.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1206.webp"
  },
  {
   "id": "1202",
@@ -18835,9 +19143,8 @@
    ]
   },
   "contentId": 561,
-  "icon": "/modules/honkai-star-rail/assets/76cb037a5918f103.webp",
-  "splash": "/modules/honkai-star-rail/assets/a095724b363fbfe2.webp",
-  "releaseOrder": 87,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1202.webp",
+  "releaseOrder": 91,
   "effects": [
    {
     "source": "星魂",
@@ -18870,10 +19177,9 @@
    "21011"
   ],
   "nameEn": "Tingyun",
-  "order": 91,
+  "order": 93,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/76cb037a5918f103.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/a095724b363fbfe2.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1202.webp"
  },
  {
   "id": "1201",
@@ -19072,9 +19378,8 @@
    ]
   },
   "contentId": 497,
-  "icon": "/modules/honkai-star-rail/assets/54e58c04d819a29a.webp",
-  "splash": "/modules/honkai-star-rail/assets/2611b283121ba4ee.webp",
-  "releaseOrder": 88,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1201.webp",
+  "releaseOrder": 92,
   "effects": [
    {
     "source": "行迹",
@@ -19095,10 +19400,9 @@
    "23010"
   ],
   "nameEn": "Qingque",
-  "order": 90,
+  "order": 92,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/54e58c04d819a29a.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/2611b283121ba4ee.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1201.webp"
  },
  {
   "id": "1111",
@@ -19297,19 +19601,17 @@
    ]
   },
   "contentId": 1325,
-  "icon": "/modules/honkai-star-rail/assets/f8246596a2f8379f.webp",
-  "splash": "/modules/honkai-star-rail/assets/87742afb339bd270.webp",
-  "releaseOrder": 89,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1111.webp",
+  "releaseOrder": 93,
   "effects": [],
   "recommendedCones": [
    "21015",
    "21001"
   ],
   "nameEn": "Luka",
-  "order": 68,
+  "order": 70,
   "releaseAt": 1689757200,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/f8246596a2f8379f.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/87742afb339bd270.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1111.webp"
  },
  {
   "id": "1110",
@@ -19508,19 +19810,17 @@
    ]
   },
   "contentId": 1543,
-  "icon": "/modules/honkai-star-rail/assets/8d6ff71aeeb029c2.webp",
-  "splash": "/modules/honkai-star-rail/assets/d3a9c8478e747c47.webp",
-  "releaseOrder": 90,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1110.webp",
+  "releaseOrder": 94,
   "effects": [],
   "recommendedCones": [
    "21028",
    "21000"
   ],
   "nameEn": "Lynx",
-  "order": 64,
+  "order": 66,
   "releaseAt": 1695200400,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/8d6ff71aeeb029c2.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/d3a9c8478e747c47.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1110.webp"
  },
  {
   "id": "1109",
@@ -19719,9 +20019,8 @@
    ]
   },
   "contentId": 76,
-  "icon": "/modules/honkai-star-rail/assets/ad727ecd222f1ce2.webp",
-  "splash": "/modules/honkai-star-rail/assets/62c71b5347d84df7.webp",
-  "releaseOrder": 91,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1109.webp",
+  "releaseOrder": 95,
   "effects": [
    {
     "source": "行迹",
@@ -19742,10 +20041,9 @@
    "24000"
   ],
   "nameEn": "Hook",
-  "order": 89,
+  "order": 91,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/ad727ecd222f1ce2.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/62c71b5347d84df7.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1109.webp"
  },
  {
   "id": "1108",
@@ -19944,9 +20242,8 @@
    ]
   },
   "contentId": 386,
-  "icon": "/modules/honkai-star-rail/assets/1a61c99d5f44d307.webp",
-  "splash": "/modules/honkai-star-rail/assets/85c04fa3fa913cc7.webp",
-  "releaseOrder": 92,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1108.webp",
+  "releaseOrder": 96,
   "effects": [],
   "recommendedCones": [
    "21008",
@@ -19954,10 +20251,9 @@
    "24003"
   ],
   "nameEn": "Sampo",
-  "order": 88,
+  "order": 90,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/1a61c99d5f44d307.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/85c04fa3fa913cc7.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1108.webp"
  },
  {
   "id": "1106",
@@ -20156,9 +20452,8 @@
    ]
   },
   "contentId": 422,
-  "icon": "/modules/honkai-star-rail/assets/b63d54041437999b.webp",
-  "splash": "/modules/honkai-star-rail/assets/c41f3f2af7b3e363.webp",
-  "releaseOrder": 93,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1106.webp",
+  "releaseOrder": 97,
   "effects": [
    {
     "source": "星魂",
@@ -20179,10 +20474,9 @@
    "21001"
   ],
   "nameEn": "Pela",
-  "order": 86,
+  "order": 88,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/b63d54041437999b.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/c41f3f2af7b3e363.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1106.webp"
  },
  {
   "id": "1105",
@@ -20381,9 +20675,8 @@
    ]
   },
   "contentId": 46,
-  "icon": "/modules/honkai-star-rail/assets/095525e0156134af.webp",
-  "splash": "/modules/honkai-star-rail/assets/b1e52e9816326abe.webp",
-  "releaseOrder": 94,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1105.webp",
+  "releaseOrder": 98,
   "effects": [],
   "recommendedCones": [
    "21000",
@@ -20391,10 +20684,9 @@
    "21021"
   ],
   "nameEn": "Natasha",
-  "order": 85,
+  "order": 87,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/095525e0156134af.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/b1e52e9816326abe.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1105.webp"
  },
  {
   "id": "1103",
@@ -20593,9 +20885,8 @@
    ]
   },
   "contentId": 423,
-  "icon": "/modules/honkai-star-rail/assets/c648c8edabf17b47.webp",
-  "splash": "/modules/honkai-star-rail/assets/bab3cd7eb9254ebc.webp",
-  "releaseOrder": 95,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1103.webp",
+  "releaseOrder": 99,
   "effects": [],
   "recommendedCones": [
    "21013",
@@ -20603,10 +20894,9 @@
    "21027"
   ],
   "nameEn": "Serval",
-  "order": 83,
+  "order": 85,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/c648c8edabf17b47.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/bab3cd7eb9254ebc.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1103.webp"
  },
  {
   "id": "1013",
@@ -20805,9 +21095,8 @@
    ]
   },
   "contentId": 49,
-  "icon": "/modules/honkai-star-rail/assets/06c4a2e9254a3498.webp",
-  "splash": "/modules/honkai-star-rail/assets/4d42b6d061859044.webp",
-  "releaseOrder": 96,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1013.webp",
+  "releaseOrder": 100,
   "effects": [],
   "recommendedCones": [
    "23000",
@@ -20815,10 +21104,9 @@
    "24004"
   ],
   "nameEn": "Herta",
-  "order": 80,
+  "order": 82,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/06c4a2e9254a3498.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/4d42b6d061859044.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1013.webp"
  },
  {
   "id": "1009",
@@ -21017,9 +21305,8 @@
    ]
   },
   "contentId": 52,
-  "icon": "/modules/honkai-star-rail/assets/179f788897aef962.webp",
-  "splash": "/modules/honkai-star-rail/assets/ccd51f2a7697363b.webp",
-  "releaseOrder": 97,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1009.webp",
+  "releaseOrder": 101,
   "effects": [
    {
     "source": "技能",
@@ -21044,10 +21331,9 @@
    "21011"
   ],
   "nameEn": "Asta",
-  "order": 79,
+  "order": 81,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/179f788897aef962.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/ccd51f2a7697363b.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1009.webp"
  },
  {
   "id": "1008",
@@ -21246,19 +21532,17 @@
    ]
   },
   "contentId": 380,
-  "icon": "/modules/honkai-star-rail/assets/ce3f9fd8136cee20.webp",
-  "splash": "/modules/honkai-star-rail/assets/a50dcf81f1ee8a1c.webp",
-  "releaseOrder": 98,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1008.webp",
+  "releaseOrder": 102,
   "effects": [],
   "recommendedCones": [
    "21012",
    "24000"
   ],
   "nameEn": "Arlan",
-  "order": 78,
+  "order": 80,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/ce3f9fd8136cee20.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/a50dcf81f1ee8a1c.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1008.webp"
  },
  {
   "id": "1002",
@@ -21457,9 +21741,8 @@
    ]
   },
   "contentId": 406,
-  "icon": "/modules/honkai-star-rail/assets/978e65ce4b4e576d.webp",
-  "splash": "/modules/honkai-star-rail/assets/ed6e4c126cc3ac4d.webp",
-  "releaseOrder": 99,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1002.webp",
+  "releaseOrder": 103,
   "effects": [
    {
     "source": "技能",
@@ -21492,10 +21775,9 @@
    "21003"
   ],
   "nameEn": "Dan Heng",
-  "order": 75,
+  "order": 77,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/978e65ce4b4e576d.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/ed6e4c126cc3ac4d.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1002.webp"
  },
  {
   "id": "1001",
@@ -21694,9 +21976,8 @@
    ]
   },
   "contentId": 48,
-  "icon": "/modules/honkai-star-rail/assets/a71f8ff1613d5caa.webp",
-  "splash": "/modules/honkai-star-rail/assets/c009acf93b2e18b8.webp",
-  "releaseOrder": 100,
+  "icon": "/modules/honkai-star-rail/assets/avatars/1001.webp",
+  "releaseOrder": 104,
   "effects": [],
   "recommendedCones": [
    "21002",
@@ -21704,9 +21985,8 @@
    "24002"
   ],
   "nameEn": "March 7th",
-  "order": 74,
+  "order": 76,
   "releaseAt": 1682460000,
-  "iconHd": "/modules/honkai-star-rail/assets/hd/a71f8ff1613d5caa.webp",
-  "splashHd": "/modules/honkai-star-rail/assets/hd/c009acf93b2e18b8.webp"
+  "portrait": "/modules/honkai-star-rail/assets/portraits/1001.webp"
  }
 ]

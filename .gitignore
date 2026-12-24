@@ -21,3 +21,6 @@ pipeline/.cache/
 # release signing
 keystore/
 keystore.properties
+
+# 图标抓取暂存区（随资源包发布，应用本体不内置）
+app/src/main/assets/wiki_icons/

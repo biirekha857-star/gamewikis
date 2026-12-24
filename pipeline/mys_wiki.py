@@ -10,27 +10,70 @@
 
 缓存: pipeline/.cache/mys_pages.json
 """
-import os, re, json, time, html
+import os, re, json, time, random, html
 import requests
 
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
 BASE = "https://act-api-takumi-static.mihoyo.com/common/blackboard/sr_wiki"
 CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pipeline", ".cache", "mys_pages.json")
 SITE = "https://bbs.mihoyo.com/sr/wiki/content/%s/detail"
 
 S = requests.Session()
-S.headers.update({"User-Agent": UA, "Referer": "https://bbs.mihoyo.com/sr/wiki/"})
+S.headers.update({
+    "User-Agent": UA,
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "zh-CN,zh;q=0.9",
+    "Origin": "https://bbs.mihoyo.com",
+    "Referer": "https://bbs.mihoyo.com/sr/wiki/",
+    "sec-ch-ua": '"Chromium";v="142", "Google Chrome";v="142", "Not?A_Brand";v="24"',
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": '"Windows"',
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-site",
+})
+
+IMG_HEADERS = {
+    "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+    "Referer": "https://bbs.mihoyo.com/",
+    "Sec-Fetch-Dest": "image",
+    "Sec-Fetch-Mode": "no-cors",
+    "Sec-Fetch-Site": "same-site",
+}
+
+_WARMED = False
 
 
 def log(*a):
     print(*a, flush=True)
 
 
-def api(path, tries=5, delay=0.35, **params):
+def _jitter(lo, hi):
+    """随机区间 [lo, hi]，把节拍打散避免固定间隔被识别。"""
+    return lo + (hi - lo) * random.random()
+
+
+def _ensure_warm():
+    """首次联网前先像浏览器一样访问一次页面，带上 Cookie 后再走 API。"""
+    global _WARMED
+    if _WARMED:
+        return
+    _WARMED = True
+    try:
+        S.get("https://bbs.mihoyo.com/sr/wiki/", timeout=20)
+        time.sleep(_jitter(0.6, 1.3))
+    except Exception:
+        pass
+
+
+def api(path, tries=6, delay=0.9, **params):
     params.setdefault("app_sn", "sr_wiki")
     last = None
     for i in range(tries):
-        time.sleep(delay * (1 + i))
+        if i:
+            time.sleep(_jitter(1.2, 2.4) * (1 + i))
+        else:
+            time.sleep(_jitter(0.4, 0.9))
         try:
             r = S.get(BASE + path, params=params, timeout=30)
             if r.status_code == 200:
@@ -492,9 +535,11 @@ def sync_icons(jobs, log=log):
     todo = [(p, u, s) for p, (u, s) in uniq.items() if not os.path.exists(os.path.join(ASSETS, p))]
     log("icons: total=%d existing=%d todo=%d" % (len(uniq), len(uniq) - len(todo), len(todo)))
     ok = fail = 0
+    _ensure_warm()
     for i, (path, url, size) in enumerate(todo):
+        time.sleep(_jitter(0.3, 0.7))
         try:
-            r = S.get(url, timeout=40)
+            r = S.get(url, headers=IMG_HEADERS, timeout=40)
             r.raise_for_status()
             im = Image.open(BytesIO(r.content))
             if im.mode != "RGBA":
@@ -505,6 +550,7 @@ def sync_icons(jobs, log=log):
         except Exception as e:
             fail += 1
             log("  icon fail", path, url[:90], repr(e)[:90])
+            time.sleep(_jitter(1.5, 3.0))
         if (i + 1) % 50 == 0:
             log("  icons %d/%d" % (i + 1, len(todo)))
     log("icons done: ok=%d fail=%d" % (ok, fail))

@@ -2,11 +2,8 @@
  "8001": {
   "male": {
    "id": "8001",
-   "icon": "/modules/honkai-star-rail/assets/trailblazer/8001-icon.webp",
-   "iconHd": "/modules/honkai-star-rail/assets/trailblazer/8001-icon-hd.webp",
-   "splash": "/modules/honkai-star-rail/assets/trailblazer/8001-splash.webp",
-   "splashHd": "/modules/honkai-star-rail/assets/trailblazer/8001-splash-hd.webp",
-   "avatar": "/modules/honkai-star-rail/assets/avatars/8001.webp",
+   "icon": "/modules/honkai-star-rail/assets/avatars/8001.webp",
+   "portrait": "/modules/honkai-star-rail/assets/portraits/8001.webp",
    "eidolons": [
     "/modules/honkai-star-rail/assets/eidolons/8001-1-art.webp",
     "/modules/honkai-star-rail/assets/eidolons/8001-2-art.webp",
@@ -18,11 +15,8 @@
   },
   "female": {
    "id": "8002",
-   "icon": "/modules/honkai-star-rail/assets/trailblazer/8002-icon.webp",
-   "iconHd": "/modules/honkai-star-rail/assets/trailblazer/8002-icon-hd.webp",
-   "splash": "/modules/honkai-star-rail/assets/trailblazer/8002-splash.webp",
-   "splashHd": "/modules/honkai-star-rail/assets/trailblazer/8002-splash-hd.webp",
-   "avatar": "/modules/honkai-star-rail/assets/avatars/8002.webp",
+   "icon": "/modules/honkai-star-rail/assets/avatars/8002.webp",
+   "portrait": "/modules/honkai-star-rail/assets/portraits/8002.webp",
    "eidolons": [
     "/modules/honkai-star-rail/assets/eidolons/8002-1-art.webp",
     "/modules/honkai-star-rail/assets/eidolons/8002-2-art.webp",
@@ -36,11 +30,8 @@
  "8003": {
   "male": {
    "id": "8003",
-   "icon": "/modules/honkai-star-rail/assets/trailblazer/8003-icon.webp",
-   "iconHd": "/modules/honkai-star-rail/assets/trailblazer/8003-icon-hd.webp",
-   "splash": "/modules/honkai-star-rail/assets/trailblazer/8003-splash.webp",
-   "splashHd": "/modules/honkai-star-rail/assets/trailblazer/8003-splash-hd.webp",
-   "avatar": "/modules/honkai-star-rail/assets/avatars/8003.webp",
+   "icon": "/modules/honkai-star-rail/assets/avatars/8003.webp",
+   "portrait": "/modules/honkai-star-rail/assets/portraits/8003.webp",
    "eidolons": [
     "/modules/honkai-star-rail/assets/eidolons/8003-1-art.webp",
     "/modules/honkai-star-rail/assets/eidolons/8003-2-art.webp",
@@ -52,11 +43,8 @@
   },
   "female": {
    "id": "8004",
-   "icon": "/modules/honkai-star-rail/assets/trailblazer/8004-icon.webp",
-   "iconHd": "/modules/honkai-star-rail/assets/trailblazer/8004-icon-hd.webp",
-   "splash": "/modules/honkai-star-rail/assets/trailblazer/8004-splash.webp",
-   "splashHd": "/modules/honkai-star-rail/assets/trailblazer/8004-splash-hd.webp",
-   "avatar": "/modules/honkai-star-rail/assets/avatars/8004.webp",
+   "icon": "/modules/honkai-star-rail/assets/avatars/8004.webp",
+   "portrait": "/modules/honkai-star-rail/assets/portraits/8004.webp",
    "eidolons": [
     "/modules/honkai-star-rail/assets/eidolons/8004-1-art.webp",
     "/modules/honkai-star-rail/assets/eidolons/8004-2-art.webp",
@@ -70,11 +58,8 @@
  "8005": {
   "male": {
    "id": "8005",
-   "icon": "/modules/honkai-star-rail/assets/trailblazer/8005-icon.webp",
-   "iconHd": "/modules/honkai-star-rail/assets/trailblazer/8005-icon-hd.webp",
-   "splash": "/modules/honkai-star-rail/assets/trailblazer/8005-splash.webp",
-   "splashHd": "/modules/honkai-star-rail/assets/trailblazer/8005-splash-hd.webp",
-   "avatar": "/modules/honkai-star-rail/assets/avatars/8005.webp",
+   "icon": "/modules/honkai-star-rail/assets/avatars/8005.webp",
+   "portrait": "/modules/honkai-star-rail/assets/portraits/8005.webp",
    "eidolons": [
     "/modules/honkai-star-rail/assets/eidolons/8005-1-art.webp",
     "/modules/honkai-star-rail/assets/eidolons/8005-2-art.webp",
@@ -86,11 +71,8 @@
   },
   "female": {
    "id": "8006",
-   "icon": "/modules/honkai-star-rail/assets/trailblazer/8006-icon.webp",
-   "iconHd": "/modules/honkai-star-rail/assets/trailblazer/8006-icon-hd.webp",
-   "splash": "/modules/honkai-star-rail/assets/trailblazer/8006-splash.webp",
-   "splashHd": "/modules/honkai-star-rail/assets/trailblazer/8006-splash-hd.webp",
-   "avatar": "/modules/honkai-star-rail/assets/avatars/8006.webp",
+   "icon": "/modules/honkai-star-rail/assets/avatars/8006.webp",
+   "portrait": "/modules/honkai-star-rail/assets/portraits/8006.webp",
    "eidolons": [
     "/modules/honkai-star-rail/assets/eidolons/8006-1-art.webp",
     "/modules/honkai-star-rail/assets/eidolons/8006-2-art.webp",
@@ -104,11 +86,8 @@
  "8007": {
   "male": {
    "id": "8007",
-   "icon": "/modules/honkai-star-rail/assets/trailblazer/8007-icon.webp",
-   "iconHd": "/modules/honkai-star-rail/assets/trailblazer/8007-icon-hd.webp",
-   "splash": "/modules/honkai-star-rail/assets/trailblazer/8007-splash.webp",
-   "splashHd": "/modules/honkai-star-rail/assets/trailblazer/8007-splash-hd.webp",
-   "avatar": "/modules/honkai-star-rail/assets/avatars/8007.webp",
+   "icon": "/modules/honkai-star-rail/assets/avatars/8007.webp",
+   "portrait": "/modules/honkai-star-rail/assets/portraits/8007.webp",
    "eidolons": [
     "/modules/honkai-star-rail/assets/eidolons/8007-1-art.webp",
     "/modules/honkai-star-rail/assets/eidolons/8007-2-art.webp",
@@ -120,11 +99,8 @@
   },
   "female": {
    "id": "8008",
-   "icon": "/modules/honkai-star-rail/assets/trailblazer/8008-icon.webp",
-   "iconHd": "/modules/honkai-star-rail/assets/trailblazer/8008-icon-hd.webp",
-   "splash": "/modules/honkai-star-rail/assets/trailblazer/8008-splash.webp",
-   "splashHd": "/modules/honkai-star-rail/assets/trailblazer/8008-splash-hd.webp",
-   "avatar": "/modules/honkai-star-rail/assets/avatars/8008.webp",
+   "icon": "/modules/honkai-star-rail/assets/avatars/8008.webp",
+   "portrait": "/modules/honkai-star-rail/assets/portraits/8008.webp",
    "eidolons": [
     "/modules/honkai-star-rail/assets/eidolons/8008-1-art.webp",
     "/modules/honkai-star-rail/assets/eidolons/8008-2-art.webp",
@@ -138,11 +114,8 @@
  "8009": {
   "male": {
    "id": "8009",
-   "icon": "/modules/honkai-star-rail/assets/trailblazer/8009-icon.webp",
-   "iconHd": "/modules/honkai-star-rail/assets/trailblazer/8009-icon-hd.webp",
-   "splash": "/modules/honkai-star-rail/assets/trailblazer/8009-splash.webp",
-   "splashHd": "/modules/honkai-star-rail/assets/trailblazer/8009-splash-hd.webp",
-   "avatar": "/modules/honkai-star-rail/assets/avatars/8009.webp",
+   "icon": "/modules/honkai-star-rail/assets/avatars/8009.webp",
+   "portrait": "/modules/honkai-star-rail/assets/portraits/8009.webp",
    "eidolons": [
     "/modules/honkai-star-rail/assets/eidolons/8009-1-art.webp",
     "/modules/honkai-star-rail/assets/eidolons/8009-2-art.webp",
@@ -154,11 +127,8 @@
   },
   "female": {
    "id": "8010",
-   "icon": "/modules/honkai-star-rail/assets/trailblazer/8010-icon.webp",
-   "iconHd": "/modules/honkai-star-rail/assets/trailblazer/8010-icon-hd.webp",
-   "splash": "/modules/honkai-star-rail/assets/trailblazer/8010-splash.webp",
-   "splashHd": "/modules/honkai-star-rail/assets/trailblazer/8010-splash-hd.webp",
-   "avatar": "/modules/honkai-star-rail/assets/avatars/8010.webp",
+   "icon": "/modules/honkai-star-rail/assets/avatars/8010.webp",
+   "portrait": "/modules/honkai-star-rail/assets/portraits/8010.webp",
    "eidolons": [
     "/modules/honkai-star-rail/assets/eidolons/8010-1-art.webp",
     "/modules/honkai-star-rail/assets/eidolons/8010-2-art.webp",

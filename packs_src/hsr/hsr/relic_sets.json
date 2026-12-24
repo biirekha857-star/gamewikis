@@ -53,9 +53,9 @@
     }
    ]
   ],
-  "contentId": null,
-  "icon": "/modules/honkai-star-rail/assets/6306511e6e1a965b.webp",
-  "releaseOrder": 1,
+  "contentId": 8621,
+  "icon": "/modules/honkai-star-rail/assets/7df53e7edae30399.webp",
+  "releaseOrder": 0,
   "effects": [
    {
     "source": "遗器·2件套",
@@ -1087,9 +1087,9 @@
     }
    ]
   ],
-  "contentId": null,
-  "icon": "/modules/honkai-star-rail/assets/9cb698ae2e431571.webp",
-  "releaseOrder": 0,
+  "contentId": 8620,
+  "icon": "/modules/honkai-star-rail/assets/89d84edae52665a4.webp",
+  "releaseOrder": 1,
   "effects": [
    {
     "source": "遗器·2件套",
