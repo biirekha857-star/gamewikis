@@ -72,11 +72,19 @@ fun CodexScreen(
     types: List<EntryTypeSpec>,
     onBack: (() -> Unit)? = null
 ) {
+    // 导航栈：entry 详情可沿关联继续跳（干员 → 武器 → 适配干员…），back 逐级返回
     var selectedType by rememberSaveable { mutableStateOf("") }
-    var selectedEntry by remember { mutableStateOf<WikiEntry?>(null) }
+    var stack by remember { mutableStateOf<List<WikiEntry>>(emptyList()) }
 
     when {
-        selectedEntry != null -> CodexDetail(entry = selectedEntry!!, onBack = { selectedEntry = null })
+        stack.isNotEmpty() -> CodexDetail(
+            entry = stack.last(),
+            onBack = { stack = stack.dropLast(1) },
+            onOpenEntry = { entry ->
+                val full = repo.getEntry(entry.type, entry.id) ?: entry
+                stack = stack + full
+            }
+        )
         selectedType.isNotBlank() -> {
             val t = types.firstOrNull { it.type == selectedType }
                 ?: EntryTypeSpec(selectedType, selectedType, 0)
@@ -86,12 +94,19 @@ fun CodexScreen(
     }
 }
 
-/** 单类型列表页（资料目录 / 搜索「查看全部」直达），内部可进详情。 */
+/** 单类型列表页（资料目录 / 搜索「查看全部」直达），内部可进详情（含关联跳转）。 */
 @Composable
 fun CodexTypeScreen(repo: WikiRepository, type: EntryTypeSpec, onBack: () -> Unit) {
-    var selectedEntry by remember { mutableStateOf<WikiEntry?>(null) }
-    if (selectedEntry != null) {
-        CodexDetail(entry = selectedEntry!!, onBack = { selectedEntry = null })
+    var stack by remember { mutableStateOf<List<WikiEntry>>(emptyList()) }
+    if (stack.isNotEmpty()) {
+        CodexDetail(
+            entry = stack.last(),
+            onBack = { stack = stack.dropLast(1) },
+            onOpenEntry = { entry ->
+                val full = repo.getEntry(entry.type, entry.id) ?: entry
+                stack = stack + full
+            }
+        )
         return
     }
     var category by rememberSaveable(type.type) { mutableStateOf("") }
@@ -132,7 +147,7 @@ fun CodexTypeScreen(repo: WikiRepository, type: EntryTypeSpec, onBack: () -> Uni
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(entries, key = { it.type + ":" + it.id }) { e ->
-                    CodexEntryCard(e, onClick = { selectedEntry = e })
+                    CodexEntryCard(e, onClick = { stack = listOf(e) })
                 }
             }
         }
@@ -247,9 +262,16 @@ private fun CodexEntryCard(e: WikiEntry, onClick: () -> Unit) {
     }
 }
 
+/** 块内关联条目（contentJson 的 links 项）：点击跳转到对应详情。 */
+data class CodexLink(val type: String, val id: String, val name: String, val sub: String)
+
 /** 条目详情（公开：搜索命中 / 图鉴导航共用）。 */
 @Composable
-fun CodexDetail(entry: WikiEntry, onBack: () -> Unit) {
+fun CodexDetail(
+    entry: WikiEntry,
+    onBack: () -> Unit,
+    onOpenEntry: (WikiEntry) -> Unit = {}
+) {
     val sections = remember(entry.id, entry.type) { parseEntrySections(entry.contentJson) }
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(AppBg),
@@ -311,6 +333,27 @@ fun CodexDetail(entry: WikiEntry, onBack: () -> Unit) {
                         .border(1.dp, AppBorder, RoundedCornerShape(13.dp))
                 ) {
                     var first = true
+                    // 1) 文本块
+                    if (sec.text.isNotBlank() && sec.kv.isEmpty() && sec.rows.isEmpty()) {
+                        Text(
+                            sec.text,
+                            color = TextPrimary,
+                            fontSize = 12.sp,
+                            lineHeight = 18.sp,
+                            modifier = Modifier.padding(12.dp)
+                        )
+                        first = false
+                    } else if (sec.text.isNotBlank()) {
+                        Text(
+                            sec.text,
+                            color = TextSecondary,
+                            fontSize = 11.sp,
+                            lineHeight = 17.sp,
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp)
+                        )
+                        first = false
+                    }
+                    // 2) 键值表
                     sec.kv.forEach { (k, v) ->
                         if (!first) Hairline()
                         first = false
@@ -319,6 +362,7 @@ fun CodexDetail(entry: WikiEntry, onBack: () -> Unit) {
                             Text(v, color = TextPrimary, fontSize = 11.sp, lineHeight = 16.sp, modifier = Modifier.weight(1f))
                         }
                     }
+                    // 3) 行表（单元格宽度自适应，首列加粗）
                     sec.rows.forEachIndexed { ri, row ->
                         if (!first || ri > 0) Hairline()
                         first = false
@@ -329,21 +373,42 @@ fun CodexDetail(entry: WikiEntry, onBack: () -> Unit) {
                                     color = if (j == 0) TextPrimary else TextSecondary,
                                     fontSize = 10.sp,
                                     fontWeight = if (j == 0) FontWeight.SemiBold else FontWeight.Normal,
-                                    maxLines = 3,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f)
+                                    lineHeight = 15.sp,
+                                    modifier = Modifier.weight(if (j == 0) 0.8f else 1f)
                                 )
                             }
                         }
                     }
-                    if (sec.kv.isEmpty() && sec.rows.isEmpty() && sec.text.isNotBlank()) {
-                        Text(
-                            sec.text,
-                            color = TextPrimary,
-                            fontSize = 11.sp,
-                            lineHeight = 17.sp,
-                            modifier = Modifier.padding(12.dp)
-                        )
+                    // 4) 关联条目（可点击）
+                    sec.links.forEach { link ->
+                        if (!first) Hairline()
+                        first = false
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    onOpenEntry(WikiEntry(link.id, link.type, link.name, link.sub, "", 0, "", "", "", "[]", ""))
+                                }
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            WikiIcon(
+                                path = "",
+                                width = 30.dp,
+                                height = 30.dp,
+                                placeholderText = link.name,
+                                shape = RoundedCornerShape(8.dp)
+                            )
+                            Spacer(Modifier.width(9.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(link.name, color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                if (link.sub.isNotBlank()) {
+                                    Spacer(Modifier.height(1.dp))
+                                    Text(link.sub, color = TextSecondary, fontSize = 10.sp)
+                                }
+                            }
+                            Icon(AppIcons.Chevron, contentDescription = null, tint = Dim, modifier = Modifier.size(16.dp))
+                        }
                     }
                 }
                 Spacer(Modifier.height(13.dp))
@@ -360,9 +425,15 @@ fun CodexDetail(entry: WikiEntry, onBack: () -> Unit) {
     }
 }
 
-data class CodexSection(val title: String, val kv: List<Pair<String, String>>, val rows: List<List<String>>, val text: String)
+data class CodexSection(
+    val title: String,
+    val kv: List<Pair<String, String>>,
+    val rows: List<List<String>>,
+    val text: String,
+    val links: List<CodexLink> = emptyList()
+)
 
-/** 极简解析：contentJson → sections（键值表 / 行表 / 纯文本），由包生成端保证结构。 */
+/** 极简解析：contentJson → sections（键值表 / 文本 / 行表 / 关联），由包生成端保证结构。 */
 private fun parseEntrySections(json: String): List<CodexSection> {
     if (json.isBlank()) return emptyList()
     return runCatching {
@@ -372,10 +443,19 @@ private fun parseEntrySections(json: String): List<CodexSection> {
             val kv = ArrayList<Pair<String, String>>()
             val rows = ArrayList<List<String>>()
             o.optJSONObject("kv")?.let { kvObj ->
-                val keys = kvObj.keys()
-                while (keys.hasNext()) {
-                    val k = keys.next()
-                    kv += k to kvObj.optString(k)
+                if (kvObj.length() > 0) {
+                    val keys = kvObj.keys()
+                    while (keys.hasNext()) {
+                        val k = keys.next()
+                        kv += k to kvObj.optString(k)
+                    }
+                }
+            }
+            // v2: kv 也可是 [[k,v],…] 数组
+            o.optJSONArray("kv")?.let { kvArr ->
+                (0 until kvArr.length()).forEach { ki ->
+                    val pair = kvArr.optJSONArray(ki) ?: return@forEach
+                    kv += pair.optString(0) to pair.optString(1)
                 }
             }
             o.optJSONArray("rows")?.let { rarr ->
@@ -384,11 +464,24 @@ private fun parseEntrySections(json: String): List<CodexSection> {
                     rows += (0 until cells.length()).map { cells.optString(it) }
                 }
             }
+            val links = ArrayList<CodexLink>()
+            o.optJSONArray("links")?.let { larr ->
+                (0 until larr.length()).forEach { li ->
+                    val l = larr.optJSONObject(li) ?: return@forEach
+                    links += CodexLink(
+                        type = l.optString("type"),
+                        id = l.optString("id"),
+                        name = l.optString("name"),
+                        sub = l.optString("sub")
+                    )
+                }
+            }
             CodexSection(
                 title = o.optString("title"),
                 kv = kv,
                 rows = rows,
-                text = o.optString("text")
+                text = o.optString("text"),
+                links = links
             )
         }
     }.getOrDefault(emptyList())

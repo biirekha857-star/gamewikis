@@ -1,13 +1,9 @@
 # -*- coding: utf-8 -*-
-"""
-endfield 资源包构建：out/endfield_merged.json → endfield.db（通用图鉴 schema 101）+ 图标资产。
-schema 101 = meta + entries + search_index，与 App 端 WikiRepository 双 schema 支持配套。
-"""
-import os, sys, json, sqlite3, time, random, re, faulthandler
+"""endfield 资源包构建 v2：sections 改为「块」结构（kv/text/rows/links），补全跨实体关联。"""
+import os, sys, json, sqlite3, time, random, re
 import requests
 
 sys.stdout.reconfigure(encoding="utf-8")
-faulthandler.dump_traceback_later(90, repeat=True, file=sys.stderr)
 
 ROOT = r"E:/gameshelper/_work/endfield"
 OUTD = os.path.join(ROOT, "out")
@@ -17,37 +13,43 @@ DB_PATH = os.path.join(ASSETS, "endfield.db")
 GAME_ID = "endfield"
 GAME_NAME = "明日方舟：终末地"
 SCHEMA_VERSION = 101
-PACK_VERSION = "1.0.0"
+PACK_VERSION = "1.1.0"
 DATA_VERSION = "1.7"
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
 S = requests.Session()
 S.headers.update({"User-Agent": UA, "Accept": "image/avif,image/webp,image/png,*/*", "Referer": "https://www.fz.wiki/"})
 
-try:
-    from pypinyin import lazy_pinyin, Style
-    def initials(name):
-        return "".join(p[0].lower() for p in lazy_pinyin(name, style=Style.NORMAL) if p)
-    def full_pinyin(name):
-        return "".join(lazy_pinyin(name, style=Style.NORMAL)).lower()
-except Exception:
-    def initials(name): return ""
-    def full_pinyin(name): return ""
+from pypinyin import lazy_pinyin, Style
+def initials(name):
+    return "".join(p[0].lower() for p in lazy_pinyin(name, style=Style.NORMAL) if p)
+def full_pinyin(name):
+    return "".join(lazy_pinyin(name, style=Style.NORMAL)).lower()
 
 merged = json.load(open(os.path.join(OUTD, "endfield_merged.json"), encoding="utf-8"))
 
 def clean(v):
     if v is None:
         return ""
+    if isinstance(v, bool):
+        return ""
     if isinstance(v, (int, float)):
         return str(int(v)) if isinstance(v, float) and v == int(v) else str(v)
     return str(v).strip()
+
+PLACEHOLDER = re.compile(r"\{[a-zA-Z_]+(?::[^{}]*)?\}")
+
+def fix_text(t):
+    """清理 fz 文本里的 {poise:0} 之类占位符。"""
+    t = clean(t)
+    t = PLACEHOLDER.sub("", t)
+    return t.replace("：\n", "：").strip()
 
 def slug_of(name):
     return re.sub(r"[\s/]+", "_", name)
 
 # ---------------- 图标 ----------------
-icon_jobs = []  # (url, rel_path)
+icon_jobs = []
 def want_icon(url, etype, slug):
     if not url or not str(url).startswith("http"):
         return ""
@@ -57,7 +59,7 @@ def want_icon(url, etype, slug):
 
 def download_icons():
     ok = skip = fail = 0
-    for i, (url, rel) in enumerate(icon_jobs):
+    for url, rel in icon_jobs:
         dst = os.path.join(ASSETS, rel.replace("/", os.sep))
         if os.path.exists(dst) and os.path.getsize(dst) > 500:
             skip += 1
@@ -70,211 +72,380 @@ def download_icons():
                 ok += 1
             else:
                 fail += 1
-                print("icon FAIL", r.status_code, url[:70], flush=True)
-        except Exception as e:
+        except Exception:
             fail += 1
-            print("icon ERR", repr(e)[:60], url[:60], flush=True)
-        time.sleep(random.uniform(0.08, 0.2))
+        time.sleep(random.uniform(0.05, 0.15))
     print(f"icons: ok={ok} skip={skip} fail={fail}", flush=True)
 
-# ---------------- sections 构造 ----------------
-def sec(title, kv=None, rows=None, text=None):
-    d = {"title": title}
-    if kv: d["kv"] = {clean(k): clean(v) for k, v in kv if clean(v)}
-    if rows: d["rows"] = [[clean(c) for c in row] for row in rows]
-    if text: d["text"] = clean(text)[:1500]
-    return d
+# ---------------- 实体 id 映射（关联用） ----------------
+op_ids = {name: slug_of(name) for name in merged["operators"]}
+weapon_ids = {name: slug_of(name) for name in merged["weapons"]}
+gear_ids = {name: slug_of(name) for name in merged["equipment"]}
+item_ids = {}
+for name in merged["items"]:
+    disp = name.split("/")[-1] if "/" in name else name
+    item_ids.setdefault(disp, slug_of(disp))
+
+def link(type_, id_, name, sub=""):
+    return {"type": type_, "id": id_, "name": name, "sub": sub}
+
+# 武器 → 适配干员（由干员的 fitWeapons 反向索引）
+weapon_fit_ops = {}
+for name, o in merged["operators"].items():
+    for grp in ("skillFit", "attrFit"):
+        for w in ((o.get("fz") or {}).get("fitWeapons") or {}).get(grp, []):
+            wname = w.get("name")
+            if wname:
+                weapon_fit_ops.setdefault(wname, {"skillFit": [], "attrFit": []})[grp].append(
+                    link("operator", op_ids[name], name, "★" * (w.get("rarity") or 0)))
+
+# 材料引用 → 物品条目（name → item id）
+def item_link(name, qty=None, tier=None):
+    disp = name.split("/")[-1] if "/" in name else name
+    iid = item_ids.get(disp)
+    if not iid:
+        return None
+    sub = " ×%s" % qty if qty else ""
+    if tier:
+        sub += " T%s" % tier
+    return link("item", iid, disp, sub)
+
+# 装备 → 同套组
+suit_gear = {}
+for name, g in merged["equipment"].items():
+    sn = g.get("suitName")
+    if sn:
+        suit_gear.setdefault(sn, []).append(link("gear", gear_ids[name], name, g.get("slotType") or ""))
+
+# ---------------- 块构造 ----------------
+def blk(title):
+    return {"title": title, "kv": [], "text": None, "rows": [], "links": []}
+
+def kv(blocks, title, pairs):
+    items = [(clean(k), clean(v)) for k, v in pairs if clean(v)]
+    if not items:
+        return
+    b = blk(title)
+    b["kv"] = items
+    blocks.append(b)
+
+def textb(blocks, title, text):
+    t = fix_text(text)
+    if t:
+        blocks.append({"title": title, "text": t, "kv": [], "rows": [], "links": []})
+
+def rowsb(blocks, title, rows, note=None):
+    rr = [[clean(c) for c in r] for r in (rows or []) if any(clean(c) for c in r)]
+    if not rr:
+        return
+    b = blk(title)
+    b["rows"] = rr
+    if note:
+        b["text"] = note
+    blocks.append(b)
+
+def linksb(blocks, title, links, sub=""):
+    ls = [l for l in links if l]
+    if not ls:
+        return
+    blocks.append({"title": title, "text": sub, "kv": [], "rows": [], "links": ls})
 
 def build_operator(name, o):
     fz, y = o.get("fz") or {}, o.get("yuan") or {}
-    bio = fz.get("bio") or {}
-    meta_kv = fz.get("metaKV") or {}
-    secs = []
-    kv = []
-    kv += [("稀有度", "★" * (fz.get("rarity") or y.get("rarity") or 0) if (fz.get("rarity") or y.get("rarity")) else ""),
-           ("职业", fz.get("profession") or y.get("profession") or ""),
-           ("属性", fz.get("element") or y.get("element") or ""),
-           ("武器类型", fz.get("weaponType") or y.get("mainAttr", {}).get("weapon") if isinstance(y.get("mainAttr"), dict) else "")]
-    # metaKV 可能是 dict 或 [k,v] 行列表
+    blocks = []
+    rar = fz.get("rarity") or y.get("rarity") or 0
+    kvp = [
+        ("稀有度", "★" * int(rar) if rar else ""),
+        ("职业", fz.get("profession") or y.get("profession") or ""),
+        ("属性", fz.get("element") or y.get("element") or ""),
+        ("武器类型", fz.get("weaponType") or ""),
+        ("阵营", fz.get("faction") or y.get("faction") or ""),
+    ]
     mk = fz.get("metaKV")
     if isinstance(mk, dict):
-        kv += [(k, v) for k, v in mk.items() if k not in ("代号",)]
+        kvp += [(k, v) for k, v in mk.items() if k != "代号"]
     elif isinstance(mk, list):
-        kv += [(r[0], r[1] if len(r) > 1 else "") for r in mk if isinstance(r, list) and r and clean(r[0]) and clean(r[0]) != "代号"]
-    if y.get("cv") or bio.get("cv"):
-        cv = y.get("cv") or bio.get("cv")
-        if isinstance(cv, dict):
-            cv = " / ".join(f"{k.replace('配音', '')} {v}" for k, v in cv.items() if v)
-        elif isinstance(cv, list):
-            cv = "、".join(clean(x) for x in cv)
-        kv.append(("CV", cv))
+        kvp += [(r[0], r[1] if len(r) > 1 else "") for r in mk if isinstance(r, list) and r and clean(r[0]) != "代号"]
+    cv = y.get("cv") or (fz.get("bio") or {}).get("cv") if isinstance(fz.get("bio"), dict) else None
+    if isinstance(cv, dict):
+        cv = " / ".join(f"{k.replace('配音', '')} {v}" for k, v in cv.items() if v)
+    elif isinstance(cv, list):
+        cv = "、".join(clean(x) for x in cv)
+    kvp.append(("CV", cv))
     if y.get("aliases"):
-        kv.append(("别名", "、".join(y["aliases"]) if isinstance(y["aliases"], list) else clean(y["aliases"])))
-    if fz.get("faction") or y.get("faction"):
-        kv.append(("阵营", fz.get("faction") or y.get("faction")))
-    secs.append(sec("基本资料", kv=kv))
-    # 基础数值
+        kvp.append(("别名", "、".join(y["aliases"]) if isinstance(y["aliases"], list) else clean(y["aliases"])))
+    kv(blocks, "基本资料", kvp)
+
+    # 基础数值：Lv1 / 满级 两列
     stat_rows = []
+    sr = fz.get("statRows")
+    if isinstance(sr, dict):
+        for key, v in sr.items():
+            if isinstance(v, dict):
+                lab = v.get("label") or key
+                lv1, lvmax = v.get("lv1"), v.get("lvMax")
+                if lv1 is not None or lvmax is not None:
+                    stat_rows.append([lab, clean(lv1) + " → " + clean(lvmax)])
     for t in (fz.get("statTalents") or []):
         if isinstance(t, dict) and t.get("name"):
-            stat_rows.append([t.get("name"), clean(t.get("desc"))])
-    basic = y.get("basic") or {}
-    if isinstance(basic, dict):
-        for row in basic.get("rows") or []:
-            if row:
-                stat_rows.append([clean(c) for c in row])
-    if stat_rows:
-        secs.append(sec("基础数值与成长", rows=stat_rows))
-    # 技能（fz paramTable：{levelLabels:[Lv1..M3], rows:[{label, values[]}]}）
+            stat_rows.append([clean(t["name"]), fix_text(t.get("desc"))])
+    rowsb(blocks, "基础数值", stat_rows)
+
+    # 技能：描述 + 12 级参数表（窄表：参数 | Lv1→M3 一行）
     for sk in (fz.get("skills") or []):
         title = clean(sk.get("name"))
+        desc = fix_text(sk.get("desc"))
         pt = sk.get("paramTable") or {}
         prows = []
         if isinstance(pt, dict) and pt.get("rows"):
             lv = pt.get("levelLabels") or []
-            note = "等级：" + "、".join(clean(x) for x in lv) if lv else ""
-            prows = [[clean(r.get("label")), "  ".join(f"{lv[i] if i < len(lv) else '?'} {clean(v)}" for i, v in enumerate(r.get("values") or []))]
-                     for r in pt["rows"] if isinstance(r, dict) and r.get("label")]
-            secs.append(sec(f"技能 · {title}", rows=prows, text=clean(sk.get("desc")) + ("\n" + note if note else "")))
-        else:
-            secs.append(sec(f"技能 · {title}", rows=sk.get("table") or None, text=clean(sk.get("desc"))))
-    # 属性天赋（同名多条时编号）
+            for r in pt["rows"]:
+                if not isinstance(r, dict) or not r.get("label"):
+                    continue
+                vals = [clean(v) for v in (r.get("values") or [])]
+                # 若所有等级值相同，只显示一个值，避免刷屏
+                if len(set(vals)) == 1 and vals:
+                    prows.append([clean(r["label"]), vals[0]])
+                else:
+                    prows.append([clean(r["label"]), " ".join(f"{lv[i] if i < len(lv) else i+1}:{v}" for i, v in enumerate(vals))])
+        b = blk(f"技能 · {title}")
+        if desc:
+            b["text"] = desc
+        if prows:
+            b["rows"] = prows
+        if b["text"] or b["rows"]:
+            blocks.append(b)
+
+    # 属性天赋（同名编号）
     seen_tal = {}
     for t in (fz.get("attributeTalents") or []):
         if isinstance(t, dict) and t.get("name"):
             seen_tal[t["name"]] = seen_tal.get(t["name"], 0) + 1
-            title = t["name"] if seen_tal[t["name"]] == 1 else f"{t['name']} {seen_tal[t['name']]}"
-            secs.append(sec(f"属性天赋 · {title}", text=clean(t.get("desc"))))
-    # 天赋 / 潜能 / 后勤（yuan）
-    ysec = y.get("skillsSection") or {}
-    if isinstance(ysec, dict) and ysec.get("tables"):
-        for tname, rows in list(ysec["tables"].items())[:6]:
-            if rows:
-                secs.append(sec(tname, rows=rows))
+            suffix = "" if seen_tal[t["name"]] == 1 else f" {seen_tal[t['name']]}"
+            textb(blocks, f"属性天赋 · {t['name']}{suffix}", t.get("desc"))
+
+    # 潜能
     pot = fz.get("potentialsRaw") or []
     if pot:
-        secs.append(sec("潜能", rows=[[clean(p.get("idx", i + 1)), clean(p.get("name")), clean(p.get("desc"))]
-                                     for i, p in enumerate(pot) if isinstance(p, dict)]))
+        rowsb(blocks, "潜能", [[clean(p.get("idx", i + 1)), clean(p.get("name")), fix_text(p.get("desc"))]
+                              for i, p in enumerate(pot) if isinstance(p, dict)])
+
+    # 适配武器（关联 → 武器详情）
+    fw = fz.get("fitWeapons") or {}
+    skill_fit = [link("weapon", weapon_ids.get(w.get("name"), slug_of(w.get("name") or "")), w.get("name") or "",
+                      "技能适配" + (" · ★%s" % w.get("rarity") if w.get("rarity") else ""))
+                 for w in (fw.get("skillFit") or []) if w.get("name")]
+    attr_fit = [link("weapon", weapon_ids.get(w.get("name"), slug_of(w.get("name") or "")), w.get("name") or "",
+                     "属性适配" + (" · ★%s" % w.get("rarity") if w.get("rarity") else ""))
+                for w in (fw.get("attrFit") or []) if w.get("name")]
+    linksb(blocks, "推荐武器 · 技能适配", skill_fit)
+    linksb(blocks, "推荐武器 · 属性适配", attr_fit)
+
+    # 突破 / 技能升级材料 → 物品
+    mat_links = []
+    mats = fz.get("materials") or {}
+    for key, title in (("ascension", "精英化材料"), ("skillUp", "技能升级材料")):
+        for group in (mats.get(key) or []):
+            if not isinstance(group, dict):
+                continue
+            for it in (group.get("items") or []):
+                l = item_link(it.get("name") or "", qty=it.get("qty"), tier=it.get("tier"))
+                if l:
+                    l["sub"] = f"{title} · {l['sub']}".strip(" ·")
+                    mat_links.append(l)
+    if mat_links:
+        # 去重保序
+        seen = set(); uniq = []
+        for l in mat_links:
+            k = (l["type"], l["id"])
+            if k not in seen:
+                seen.add(k); uniq.append(l)
+        linksb(blocks, "培养材料", uniq)
+
     logi = y.get("logisticsText")
     if logi:
-        secs.append(sec("后勤技能", text=logi if isinstance(logi, str) else json.dumps(logi, ensure_ascii=False)))
-    mats = y.get("ascensionTable")
-    if isinstance(mats, dict) and mats.get("rows"):
-        secs.append(sec("精英化材料", rows=mats["rows"]))
+        textb(blocks, "后勤技能", logi if isinstance(logi, str) else json.dumps(logi, ensure_ascii=False))
+
     bio = fz.get("bio")
     bio_profile = bio.get("profile") if isinstance(bio, dict) else ""
     if bio_profile or y.get("quote"):
-        secs.append(sec("档案简介", text=bio_profile or y.get("quote")))
-    return secs
+        textb(blocks, "档案简介", bio_profile or y.get("quote"))
+    return blocks
 
 def build_weapon(name, w):
     fz, y = w.get("fz") or {}, {k: v for k, v in w.items() if k != "fz"}
-    secs = []
-    secs.append(sec("基本资料", kv=[
-        ("稀有度", "★" * (fz.get("rarity") or y.get("rarity") or 0)),
-        ("类别", y.get("weaponClass") or ""),
-        ("攻击曲线", y.get("atkCurve") or ""),
-        ("副词条", y.get("subStats") or ""),
-        ("推荐", y.get("recommended") or ""),
-        ("适配", "、".join(o for o in (fz.get("fitWeapons") or [])) if fz.get("fitWeapons") else ""),
-    ]))
-    stats = fz.get("stats")
-    if stats:
-        secs.append(sec("面板数值", rows=stats.get("rows") or []))
+    blocks = []
+    rar = fz.get("rarity") or y.get("rarity") or 0
+    kvp = [("稀有度", "★" * int(rar) if rar else ""), ("类别", y.get("weaponClass") or fz.get("weaponClass") or ""),
+           ("攻击曲线", y.get("atkCurve") or ""), ("副词条", y.get("subStats") or ""), ("推荐", y.get("recommended") or "")]
+    kv(blocks, "基本资料", kvp)
+
+    # 属性：曲线取首尾 + 副词条
+    st = fz.get("stats")
+    if isinstance(st, dict):
+        curve = st.get("curve") or []
+        if curve:
+            rowsb(blocks, "攻击曲线", [["Lv%s" % c.get("lv"), clean(c.get("atk"))] for c in curve[:10]] +
+                  ([["…", "（共 %d 级）" % len(curve)]] if len(curve) > 10 else []))
+
     for sk in (fz.get("skills") or []):
-        secs.append(sec(f"技能 · {clean(sk.get('name'))}", text=clean(sk.get("desc"))))
+        nm = clean(sk.get("name"))
+        ds = fix_text(sk.get("desc"))
+        if nm:
+            textb(blocks, f"技能 · {nm}", ds or "（无描述）")
+
+    # 适配干员（反向索引）
+    fo = weapon_fit_ops.get(name) or {}
+    linksb(blocks, "适配干员 · 技能适配", fo.get("skillFit") or [])
+    linksb(blocks, "适配干员 · 属性适配", fo.get("attrFit") or [])
+
+    # 升级材料
+    mat_links = []
     mats = fz.get("materials") or {}
     if isinstance(mats, dict):
-        for mk, mv in mats.items():
-            if isinstance(mv, list) and mv:
-                secs.append(sec(f"培养材料 · {mk}", rows=mv))
+        gold = mats.get("goldItem")
+        if isinstance(gold, dict) and gold.get("name"):
+            l = item_link(gold.get("name"), tier=gold.get("tier"))
+            if l: mat_links.append(l)
+        for mk in ("break", "upgrade", "items"):
+            mv = mats.get(mk)
+            if isinstance(mv, list):
+                for it in mv:
+                    if isinstance(it, dict):
+                        l = item_link(it.get("name") or "", qty=it.get("qty"), tier=it.get("tier"))
+                        if l: mat_links.append(l)
+    if mat_links:
+        seen = set(); uniq = []
+        for l in mat_links:
+            k = (l["type"], l["id"])
+            if k not in seen:
+                seen.add(k); uniq.append(l)
+        linksb(blocks, "培养材料", uniq)
+
     if y.get("flavor") or fz.get("flavor"):
-        secs.append(sec("武器描述", text=fz.get("flavor") or y.get("flavor")))
-    return secs
+        textb(blocks, "武器描述", fz.get("flavor") or y.get("flavor"))
+    return blocks
 
 def build_gear(name, g):
-    secs = [sec("基本资料", kv=[
-        ("稀有度", "★" * (g.get("rarity") or 0)),
-        ("部位", g.get("slotType") or ""),
-        ("部件类型", g.get("partType") or ""),
-        ("套组", g.get("suitName") or ""),
-        ("等级", g.get("level") or ""),
-        ("获取", g.get("source") or ""),
-    ])]
-    if g.get("stats"):
-        secs.append(sec("属性", rows=g["stats"] if isinstance(g["stats"], list) else None))
+    blocks = []
+    kv(blocks, "基本资料", [
+        ("稀有度", "★" * int(g.get("rarity") or 0) if g.get("rarity") else ""),
+        ("部位", g.get("slotType") or ""), ("部件类型", g.get("partType") or ""),
+        ("套组", g.get("suitName") or ""), ("等级", g.get("level") or ""), ("获取", g.get("source") or ""),
+    ])
+    # 属性：rows 里 label + value
+    st = g.get("stats")
+    if isinstance(st, dict) and st.get("rows"):
+        rr = []
+        for row in st["rows"]:
+            if not isinstance(row, dict):
+                continue
+            lab = row.get("label") or ""
+            val = row.get("value")
+            if val is None:
+                continue
+            v = clean(val)
+            if row.get("isPercent"):
+                v = v + "%"
+            rr.append([lab, v])
+        rowsb(blocks, "属性", rr)
     if g.get("description"):
-        secs.append(sec("效果说明", text=g["description"]))
+        textb(blocks, "效果说明", g.get("description"))
     if g.get("flavor"):
-        secs.append(sec(" flavor ", text=g["flavor"]))
+        textb(blocks, "描述", g.get("flavor"))
+    # 同套组装备（关联）
+    sn = g.get("suitName")
+    if sn and sn in suit_gear:
+        others = [l for l in suit_gear[sn] if l["id"] != gear_ids.get(name)]
+        linksb(blocks, f"同套组 · {sn}", others)
+    # 制造材料 → 物品
+    items = []
+    sg = g.get("suit") or {}
+    for p in (sg.get("pieces") or []) if isinstance(sg, dict) else []:
+        pass
     mats = g.get("materials")
-    if isinstance(mats, list) and mats:
-        secs.append(sec("制造材料", rows=mats))
-    return secs
+    if isinstance(mats, list):
+        for m in mats:
+            if isinstance(m, dict):
+                l = item_link(m.get("name") or "", qty=m.get("qty"), tier=m.get("tier"))
+                if l: items.append(l)
+    if items:
+        linksb(blocks, "制造材料", items)
+    return blocks
 
 def build_enemy(name, e):
-    secs = [sec("基本资料", kv=[
-        ("类别", e.get("displayType") or ""),
-        ("称号", e.get("title") or ""),
-    ])]
+    blocks = []
+    kv(blocks, "基本资料", [("类别", e.get("displayType") or ""), ("称号", e.get("title") or "")])
     if e.get("stats"):
-        secs.append(sec("数值", rows=e["stats"]))
+        rowsb(blocks, "数值", e["stats"] if isinstance(e["stats"], list) else None)
     if e.get("combatStats"):
-        secs.append(sec("战斗数值", rows=e["combatStats"]))
+        rowsb(blocks, "战斗数值", e["combatStats"] if isinstance(e["combatStats"], list) else None)
     if e.get("resistances"):
-        secs.append(sec("抗性", rows=e["resistances"]))
-    if e.get("abilities"):
-        secs.append(sec("能力", rows=e["abilities"] if isinstance(e["abilities"], list) and e["abilities"] and isinstance(e["abilities"][0], list) else None,
-                        text=json.dumps(e["abilities"], ensure_ascii=False)[:800] if e["abilities"] else None))
-    if e.get("drops"):
-        secs.append(sec("掉落", rows=e["drops"] if isinstance(e["drops"], list) and e["drops"] and isinstance(e["drops"][0], list) else None,
-                        text=json.dumps(e["drops"], ensure_ascii=False)[:800] if e["drops"] else None))
+        rowsb(blocks, "抗性", e["resistances"] if isinstance(e["resistances"], list) else None)
+    for key, title in (("abilities", "能力"), ("drops", "掉落")):
+        v = e.get(key)
+        if v:
+            if isinstance(v, list) and v and isinstance(v[0], list):
+                rowsb(blocks, title, v)
+            else:
+                textb(blocks, title, json.dumps(v, ensure_ascii=False)[:900])
     if e.get("tips"):
-        secs.append(sec("应对提示", text=json.dumps(e["tips"], ensure_ascii=False)[:700]))
-    return secs
+        textb(blocks, "应对提示", json.dumps(e["tips"], ensure_ascii=False)[:700])
+    return blocks
 
 def build_item(name, it):
-    secs = [sec("物品信息", kv=[("分类", it.get("category") or "")], text=it.get("body"))]
-    gems = it.get("gems")
-    if isinstance(gems, dict) and gems:
-        secs.append(sec("刻写参数", kv=[(k, v) for k, v in gems.items() if not isinstance(v, (list, dict))]))
-    return secs
+    blocks = []
+    kv(blocks, "物品信息", [("分类", it.get("category") or "")])
+    if it.get("body"):
+        textb(blocks, "描述", it["body"])
+    return blocks
 
 def build_pool(name, p):
+    blocks = []
     up = "、".join(f"{u.get('name')}({clean(u.get('rarity'))}★)" for u in (p.get("up") or []))
-    secs = [sec("卡池信息", kv=[
-        ("类型", p.get("typeLabel") or p.get("poolType") or ""),
-        ("UP", up),
-        ("单抽", p.get("costSingle") or ""),
-        ("十连", p.get("costTen") or ""),
+    kv(blocks, "卡池信息", [
+        ("类型", p.get("typeLabel") or p.get("poolType") or ""), ("UP", up),
+        ("单抽", p.get("costSingle") or ""), ("十连", p.get("costTen") or ""),
         ("时间", f"{p.get('open') or ''} ~ {p.get('close') or ''}"),
-    ])]
-    return secs
+    ])
+    # UP 角色关联
+    ls = []
+    for u in (p.get("up") or []):
+        nm = u.get("name")
+        if nm and nm in op_ids:
+            ls.append(link("operator", op_ids[nm], nm, "UP 干员"))
+    linksb(blocks, "UP 干员", ls)
+    return blocks
 
 def build_dungeon(name, d):
-    secs = [sec("副本信息", kv=[
-        ("BOSS", d.get("bossName") or ""),
-        ("类别", d.get("category") or ""),
-        ("系列", d.get("seriesName") or ""),
+    blocks = []
+    kv(blocks, "副本信息", [
+        ("BOSS", d.get("bossName") or ""), ("类别", d.get("category") or ""), ("系列", d.get("seriesName") or ""),
         ("推荐等级", f"{d.get('minRecLv') or '?'} ~ {d.get('maxRecLv') or '?'}"),
-    ])]
+    ])
     if d.get("intro"):
-        secs.append(sec("简介", text=d["intro"]))
+        textb(blocks, "简介", d["intro"])
     if d.get("stages"):
-        secs.append(sec("关卡", rows=[[s.get("title") or "", s.get("recommendedLevel") or "", (s.get("description") or "")[:200]]
-                                     for s in d["stages"]]))
-    return secs
+        rowsb(blocks, "关卡", [[s.get("title") or "", s.get("recommendedLevel") or "",
+                               clean(s.get("description"))[:200]] for s in d["stages"]])
+    return blocks
 
 def build_doc(name, doc, group):
-    secs = []
+    blocks = []
     if doc.get("quote"):
-        secs.append(sec("", text=doc["quote"]))
+        textb(blocks, "", doc["quote"])
     for t, s in (doc.get("sections") or {}).items():
-        secs.append(sec(t, rows=s.get("tables") or None, text=s.get("text")))
-    return secs
+        b = blk(t)
+        if s.get("text"):
+            b["text"] = fix_text(s["text"])
+        if s.get("tables"):
+            b["rows"] = [[clean(c) for c in r] for r in s["tables"] if any(clean(c) for c in r)]
+        if b["text"] or b["rows"]:
+            blocks.append(b)
+    return blocks
 
 # ---------------- 组装 entries ----------------
-rows = []  # (type, id, name, subtitle, category, rarity, tags, icon, summary, content_json, source_url, sort)
+rows = []
 built_names = set()
 
 for name, o in merged["operators"].items():
@@ -287,8 +458,7 @@ for name, o in merged["operators"].items():
     secs = build_operator(name, o)
     rows.append(("operator", slug_of(name), name, f"{prof} · {elem}".strip(" ·"), prof, int(rar or 0),
                  json.dumps({"element": elem, "faction": fz.get("faction") or y.get("faction") or ""}, ensure_ascii=False),
-                 icon, (y.get("quote") or fz.get("bio", {}).get("profile") or "")[:140],
-                 json.dumps(secs, ensure_ascii=False), "https://www.fz.wiki/wiki/" + o.get("yuan", {}).get("title", name), 0))
+                 icon, clean(y.get("quote"))[:140], json.dumps(secs, ensure_ascii=False), "", 0))
 
 for name, w in merged["weapons"].items():
     fz, y = w.get("fz") or {}, {k: v for k, v in w.items() if k != "fz"}
@@ -297,40 +467,36 @@ for name, w in merged["weapons"].items():
     icon = want_icon(fz.get("icon"), "weapon", slug_of(name))
     secs = build_weapon(name, w)
     rows.append(("weapon", slug_of(name), name, wc, wc, int(rar or 0), "", icon,
-                 clean(y.get("flavor"))[:140], json.dumps(secs, ensure_ascii=False),
-                 "https://www.fz.wiki/wiki/武器/" + name, 0))
+                 clean(y.get("flavor"))[:140], json.dumps(secs, ensure_ascii=False), "", 0))
 
 for name, g in merged["equipment"].items():
     icon = want_icon(g.get("icon"), "gear", slug_of(name))
     secs = build_gear(name, g)
     rows.append(("gear", slug_of(name), name, f"{g.get('suitName') or ''} · {g.get('slotType') or ''}".strip(" ·"),
                  g.get("partType") or "", int(g.get("rarity") or 0), "", icon, clean(g.get("description"))[:140],
-                 json.dumps(secs, ensure_ascii=False), "https://www.fz.wiki/wiki/" + clean(g.get("title") or "装备/" + name), 0))
+                 json.dumps(secs, ensure_ascii=False), "", 0))
 
 for name, e in merged["enemies"].items():
     icon = want_icon(e.get("icon"), "enemy", slug_of(name))
     secs = build_enemy(name, e)
     rows.append(("enemy", slug_of(name), name, e.get("displayType") or "", e.get("displayType") or "",
-                 0, "", icon, "", json.dumps(secs, ensure_ascii=False),
-                 "https://www.fz.wiki/wiki/敌人/" + name, 0))
+                 0, "", icon, "", json.dumps(secs, ensure_ascii=False), "", 0))
 
 for name, it in merged["items"].items():
-    # 名称取最后一段（"物品/A/B" → "B"），避免子路径条目重复
     disp_name = name.split("/")[-1] if "/" in name else name
     if disp_name in built_names:
         continue
     built_names.add(disp_name)
     secs = build_item(disp_name, it)
     cat = (it.get("category") or "").split(" / ")[0]
-    rows.append(("item", slug_of(disp_name), disp_name, it.get("category") or "", cat, 0, "", "", it.get("summary") or "",
-                 json.dumps(secs, ensure_ascii=False), "", 0))
+    rows.append(("item", slug_of(disp_name), disp_name, it.get("category") or "", cat, 0, "", "",
+                 clean(it.get("summary"))[:140], json.dumps(secs, ensure_ascii=False), "", 0))
 
 for p in merged["gacha"]["pools"]:
     name = p.get("name") or p.get("poolId")
     secs = build_pool(name, p)
     rows.append(("pool", clean(p.get("poolId")) or slug_of(name), name, p.get("typeLabel") or "", p.get("typeLabel") or "",
-                 0, "", "", (p.get("open") or "")[:60], json.dumps(secs, ensure_ascii=False),
-                 "https://www.fz.wiki/wiki/卡池/" + name, 0))
+                 0, "", "", (p.get("open") or "")[:60], json.dumps(secs, ensure_ascii=False), "", 0))
 
 for name, d in merged["dungeons"].items():
     title = d.get("title") or name
@@ -339,18 +505,14 @@ for name, d in merged["dungeons"].items():
                  d.get("category") or "", d.get("category") or "", 0, "", "", clean(d.get("intro"))[:140],
                  json.dumps(secs, ensure_ascii=False), "", 0))
 
-doc_groups = [
-    ("systems", "游戏系统", merged["systems"]),
-    ("aic", "集成工业", merged["aic"]),
-    ("missions", "任务", merged["missions"]),
-    ("community", "社区与版本", merged["community"]),
-]
+doc_groups = [("systems", "游戏系统", merged["systems"]), ("aic", "集成工业", merged["aic"]),
+              ("missions", "任务", merged["missions"]), ("community", "社区与版本", merged["community"])]
 for key, group, src in doc_groups:
     for slug, doc in src.items():
         secs = build_doc(slug, doc, group)
         title = doc.get("title") or slug
-        rows.append(("doc", slug, title, group, group, 0, "", "", doc.get("quote") or "",
-                     json.dumps(secs, ensure_ascii=False), "https://yuanaruru.com/endfield-wiki/zh-cn", 0))
+        rows.append(("doc", slug, title, group, group, 0, "", "", fix_text(doc.get("quote"))[:140],
+                     json.dumps(secs, ensure_ascii=False), "", 0))
 
 print("entries:", len(rows), {t: sum(1 for r in rows if r[0] == t) for t in set(r[0] for r in rows)}, flush=True)
 
@@ -404,17 +566,12 @@ meta = {
     "source": "fz.wiki + yuanaruru", "source_url": "https://www.fz.wiki/",
     "package_names": "com.hypergryph.endfield,com.Hypergryph.Endfield",
     "equip_label": "装备", "set_label": "武器", "unit_label": "干员",
-    "data_note": "数据整理自 fz.wiki 与 yuanaruru 终末地维基（游戏数据版本 %s），仅保存结构化文本与图标用于离线速查；原文、图片与攻略版权归原作者及原站所有。详情页可跳转原页面。" % DATA_VERSION,
-    "count_characters": str(counts.get("operator", 0)),
-    "count_equipment": str(counts.get("gear", 0)),
-    "count_sets": str(counts.get("weapon", 0)),
-    "count_materials": str(counts.get("item", 0)),
-    "count_guides": str(counts.get("doc", 0)),
-    "count_builds": str(counts.get("dungeon", 0)),
-    "count_build_chars": "0",
-    "count_loadouts": str(counts.get("pool", 0)),
-    "entry_types": json.dumps(entry_types, ensure_ascii=False),
-    "data_version": DATA_VERSION,
+    "data_note": "数据整理自 fz.wiki 与 yuanaruru 终末地维基（游戏数据版本 %s），仅保存结构化文本与图标用于离线速查；原文、图片与攻略版权归原作者及原站所有。" % DATA_VERSION,
+    "count_characters": str(counts.get("operator", 0)), "count_equipment": str(counts.get("gear", 0)),
+    "count_sets": str(counts.get("weapon", 0)), "count_materials": str(counts.get("item", 0)),
+    "count_guides": str(counts.get("doc", 0)), "count_builds": str(counts.get("dungeon", 0)),
+    "count_build_chars": "0", "count_loadouts": str(counts.get("pool", 0)),
+    "entry_types": json.dumps(entry_types, ensure_ascii=False), "data_version": DATA_VERSION,
 }
 for k, v in meta.items():
     conn.execute("INSERT OR REPLACE INTO meta (key,value) VALUES (?,?)", (k, v))
@@ -424,5 +581,4 @@ conn.execute("VACUUM")
 conn.close()
 print("db written:", DB_PATH, f"{os.path.getsize(DB_PATH)/1024/1024:.1f} MB", flush=True)
 
-# ---------------- 图标下载 ----------------
 download_icons()

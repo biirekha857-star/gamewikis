@@ -637,7 +637,17 @@ private fun AppRouteContent(
                     )
                 }
             } else {
-                com.gameshelper.app.ui.screens.CodexDetail(entry, onBack = back)
+                // 从搜索命中进入：点关联条目继续在堆栈里跳（用 repo 解析出完整条目）
+                var trail by remember { mutableStateOf(listOf(entry)) }
+                val top = trail.last()
+                com.gameshelper.app.ui.screens.CodexDetail(
+                    entry = top,
+                    onBack = { if (trail.size > 1) trail = trail.dropLast(1) else back() },
+                    onOpenEntry = { ref ->
+                        val full = repo.getEntry(ref.type, ref.id) ?: ref
+                        trail = trail + full
+                    }
+                )
             }
         }
     }
