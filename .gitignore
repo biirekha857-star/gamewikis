@@ -7,6 +7,7 @@ local.properties
 
 # 临时工作目录与缓存
 _work/
+dist/
 pipeline/.cache/
 **/__pycache__/
 *.pyc
