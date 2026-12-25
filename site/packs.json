@@ -17,6 +17,22 @@
         "com.HoYoverse.hkrpgoversea"
       ],
       "updatedAt": "2026-12-24"
+    },
+    {
+      "gameId": "endfield",
+      "gameName": "明日方舟：终末地",
+      "packVersion": "1.0.0",
+      "url": "https://gitee.com/miguan443/gamewikis/releases/download/pack-endfield-1.0.0/GameWIKIS-endfield-1.0.0.zip",
+      "mirrors": [
+        "https://github.com/biirekha857-star/gamewikis/releases/download/pack-endfield-1.0.0/GameWIKIS-endfield-1.0.0.zip"
+      ],
+      "size": 8442084,
+      "sha256": "e90fbb9439fe5a598c4aabb23c79d84ec4f96e64428e607b89b547192a252cfb",
+      "packages": [
+        "com.hypergryph.endfield",
+        "com.Hypergryph.Endfield"
+      ],
+      "updatedAt": "2026-12-25"
     }
   ]
 }

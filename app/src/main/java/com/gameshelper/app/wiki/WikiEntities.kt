@@ -1,5 +1,12 @@
 package com.gameshelper.app.wiki
 
+/** 图鉴包的实体类型声明（meta.entry_types）：type 是 entries.type 的取值。 */
+data class EntryTypeSpec(
+    val type: String,
+    val label: String,
+    val count: Int
+)
+
 /** 统一 Wiki 数据包元信息（meta 表）。 */
 data class WikiMeta(
     val gameId: String,
@@ -22,8 +29,13 @@ data class WikiMeta(
     val countGuides: Int,
     val countBuilds: Int,
     val countBuildChars: Int,
-    val countLoadouts: Int
-)
+    val countLoadouts: Int,
+    /** 图鉴包（schema 101）：实体类型清单；HSR 包为空。非空时 App 进入通用图鉴模式。 */
+    val entryTypes: List<EntryTypeSpec> = emptyList()
+) {
+    /** 是否为通用图鉴包（多游戏聚合的通用 schema）。 */
+    val isCodexPack: Boolean get() = entryTypes.isNotEmpty()
+}
 
 /** 米游社「光锥推荐」条目：带推荐度星级与光锥面板数值。 */
 data class WikiRecommendedLightCone(
@@ -200,3 +212,18 @@ object WikiTypes {
     const val MATERIAL = "material"
     const val GUIDE = "guide"
 }
+
+/** 图鉴包通用条目：contentJson 是包内自定义结构（详情页按 schema 渲染）。 */
+data class WikiEntry(
+    val id: String,
+    val type: String,
+    val name: String,
+    val subtitle: String,
+    val category: String,
+    val rarity: Int,
+    val tags: String,
+    val icon: String,
+    val summary: String,
+    val contentJson: String,
+    val sourceUrl: String
+)

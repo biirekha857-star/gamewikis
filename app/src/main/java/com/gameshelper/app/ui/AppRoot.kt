@@ -75,17 +75,21 @@ import com.gameshelper.app.hsr.RosterStore
 import com.gameshelper.app.hsr.AxisSaveStore
 import com.gameshelper.app.hsr.TeamStore
 import com.gameshelper.app.data.AppSettings
+import com.gameshelper.app.data.HomeToolsStore
 import com.gameshelper.app.overlay.OverlayNav
 import com.gameshelper.app.overlay.OverlayService
 import com.gameshelper.app.overlay.OverlayState
 import com.gameshelper.app.ui.screens.CharactersScreen
 import com.gameshelper.app.ui.screens.CharacterDetailScreen
+import com.gameshelper.app.ui.screens.CodexScreen
+import com.gameshelper.app.ui.screens.CodexDetail
 import com.gameshelper.app.ui.screens.EquipmentDetailScreen
 import com.gameshelper.app.ui.screens.EquipmentScreen
 import com.gameshelper.app.ui.screens.GuidesScreen
 import com.gameshelper.app.ui.screens.HomeScreen
 import com.gameshelper.app.ui.screens.MaterialDetailScreen
 import com.gameshelper.app.ui.screens.MaterialsScreen
+import com.gameshelper.app.ui.components.ScreenTopBar
 import com.gameshelper.app.ui.screens.PacksScreen
 import com.gameshelper.app.ui.screens.PackSetupScreen
 import com.gameshelper.app.ui.screens.AxisScreen
@@ -121,6 +125,7 @@ import com.gameshelper.app.ui.theme.TextPrimary
 import com.gameshelper.app.ui.theme.TextSecondary
 import com.gameshelper.app.wiki.WikiMeta
 import com.gameshelper.app.wiki.WikiPackEntry
+import com.gameshelper.app.wiki.WikiPackManager
 import com.gameshelper.app.wiki.WikiRepository
 import com.gameshelper.app.wiki.WikiTypes
 
@@ -161,6 +166,10 @@ sealed interface Route {
     data class EquipmentDetail(val id: String) : Route
     data class SetDetail(val id: String) : Route
     data class MaterialDetail(val id: String) : Route
+    // ---- 通用图鉴（多游戏聚合） ----
+    data object Codex : Route
+    data class CodexType(val type: String) : Route
+    data class CodexDetail(val type: String, val id: String) : Route
 }
 
 @Composable
@@ -196,6 +205,10 @@ fun AppRoot() {
     val teamStore = remember { TeamStore(context.applicationContext).also { it.load() } }
     val axisSaveStore = remember { AxisSaveStore(context.applicationContext).also { it.load() } }
     val mysSession = remember { MysSession(context.applicationContext).also { it.load() } }
+    val homeToolsStore = remember { HomeToolsStore(context.applicationContext) }
+    var homeToolIds by remember(meta?.gameId) {
+        mutableStateOf(homeToolsStore.load(meta?.gameId ?: WikiPackManager.DEFAULT_GAME_ID))
+    }
 
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -312,6 +325,11 @@ fun AppRoot() {
                         mysSession = mysSession,
                         searchCategory = searchCategory,
                         onSearchCategoryChange = { searchCategory = it },
+                        homeToolIds = homeToolIds,
+                        onSaveHomeTools = { ids ->
+                            homeToolIds = ids
+                            homeToolsStore.save(ids, meta?.gameId ?: WikiPackManager.DEFAULT_GAME_ID)
+                        },
                         go = ::go,
                         back = ::back,
                         switchTab = ::switchTab,
@@ -410,6 +428,8 @@ private fun AppRouteContent(
     mysSession: MysSession,
     searchCategory: String,
     onSearchCategoryChange: (String) -> Unit,
+    homeToolIds: List<String>,
+    onSaveHomeTools: (List<String>) -> Unit,
     go: (Route) -> Unit,
     back: () -> Unit,
     switchTab: (Route) -> Unit,
@@ -426,19 +446,38 @@ private fun AppRouteContent(
                 switchTab(Route.Search)
             },
             onOpenCategory = { type ->
-                onSearchCategoryChange(type)
-                switchTab(Route.Search)
+                // 通用图鉴包：资料目录分类直达图鉴列表；HSR 走搜索页
+                if (meta.entryTypes.any { it.type == type }) {
+                    go(Route.CodexType(type))
+                } else {
+                    onSearchCategoryChange(type)
+                    switchTab(Route.Search)
+                }
             },
             onOpenTool = { key ->
                 when (key) {
                     "panel" -> go(Route.ToolPanel)
-                    "axis" -> go(Route.Axis())
-                    "relic" -> go(Route.RelicLib)
                     "roster" -> go(Route.RosterList)
+                    "train" -> go(Route.TrainPlan)
+                    "relic" -> go(Route.RelicLib)
+                    "relicscore" -> go(Route.RelicScore)
+                    "compare" -> go(Route.BuildCompare)
+                    "axis" -> go(Route.Axis())
+                    "odyssey" -> go(Route.Odyssey)
+                    "endgame" -> go(Route.EndgameGuide)
+                    "videos" -> go(Route.Videos)
+                    "records" -> go(Route.Records)
+                    "gacha" -> go(Route.GachaLinks)
+                    "gachaplan" -> go(Route.GachaPlan)
+                    "backup" -> go(Route.Backup)
+                    "codex" -> go(Route.Codex)
+                    "pools" -> go(Route.CodexType("pool"))
                 }
             },
             onOpenTools = { switchTab(Route.Tools) },
-            onOpenPacks = { go(Route.Packs) }
+            onOpenPacks = { go(Route.Packs) },
+            homeToolIds = homeToolIds,
+            onSaveHomeTools = onSaveHomeTools
         )
         Route.Search -> SearchScreen(
             repo = repo,
@@ -452,6 +491,8 @@ private fun AppRouteContent(
                     WikiTypes.SET -> go(Route.SetDetail(hit.entityId))
                     WikiTypes.MATERIAL -> go(Route.MaterialDetail(hit.entityId))
                     WikiTypes.GUIDE -> repo.getGuide(hit.entityId)?.url?.let(onOpenUrl)
+                    // 通用图鉴包的任意实体类型（endfield 等）：统一进图鉴详情
+                    else -> go(Route.CodexDetail(hit.entityType, hit.entityId))
                 }
             },
             onOpenList = { type ->
@@ -461,6 +502,7 @@ private fun AppRouteContent(
                     WikiTypes.SET -> go(Route.Sets)
                     WikiTypes.MATERIAL -> go(Route.Materials)
                     WikiTypes.GUIDE -> go(Route.Guides)
+                    else -> go(Route.CodexType(type))
                 }
             }
         )
@@ -481,7 +523,10 @@ private fun AppRouteContent(
         Route.Sets -> SetsScreen(repo, meta, onBack = back, onOpen = { go(Route.SetDetail(it)) })
         Route.Materials -> MaterialsScreen(repo, meta, onBack = back, onOpen = { go(Route.MaterialDetail(it)) })
         Route.Guides -> GuidesScreen(repo, meta, onBack = back, onOpenUrl = onOpenUrl)
-        Route.Tools -> ToolHubScreen(
+        Route.Tools -> if (meta.isCodexPack) {
+            // 通用图鉴游戏：工具箱即图鉴总览
+            CodexScreen(repo, meta.entryTypes)
+        } else ToolHubScreen(
             meta, onBack = null,
             onOpenRoster = { go(Route.RosterList) },
             onOpenRelicLib = { go(Route.RelicLib) },
@@ -574,6 +619,27 @@ private fun AppRouteContent(
         is Route.EquipmentDetail -> EquipmentDetailScreen(repo, route.id, meta, onBack = back)
         is Route.SetDetail -> SetDetailScreen(repo, route.id, meta, onBack = back)
         is Route.MaterialDetail -> MaterialDetailScreen(repo, route.id, meta, onBack = back)
+        // ---- 通用图鉴（多游戏聚合） ----
+        Route.Codex -> CodexScreen(repo, meta.entryTypes, onBack = back)
+        is Route.CodexType -> CodexScreen(repo, listOf(
+            meta.entryTypes.firstOrNull { it.type == route.type }
+                ?: com.gameshelper.app.wiki.EntryTypeSpec(route.type, route.type, 0)
+        ), onBack = back)
+        is Route.CodexDetail -> {
+            val entry = repo.getEntry(route.type, route.id)
+            if (entry == null) {
+                Column(Modifier.fillMaxSize().background(com.gameshelper.app.ui.theme.AppBg)) {
+                    ScreenTopBar("图鉴", onBack = back)
+                    Text(
+                        "条目不存在或数据包版本过旧。",
+                        color = com.gameshelper.app.ui.theme.TextSecondary,
+                        modifier = Modifier.padding(24.dp)
+                    )
+                }
+            } else {
+                com.gameshelper.app.ui.screens.CodexDetail(entry, onBack = back)
+            }
+        }
     }
 }
 

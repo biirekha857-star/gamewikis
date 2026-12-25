@@ -19,10 +19,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,7 +44,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.gameshelper.app.data.HomeToolsStore
 import com.gameshelper.app.ui.AppIcons
+import com.gameshelper.app.ui.components.AlertDialog
 import com.gameshelper.app.ui.components.EditorialCard
 import com.gameshelper.app.ui.components.Hairline
 import com.gameshelper.app.ui.components.SoftIcon
@@ -66,8 +75,15 @@ fun HomeScreen(
     onOpenCategory: (String) -> Unit,
     onOpenTool: (String) -> Unit,
     onOpenTools: () -> Unit,
-    onOpenPacks: () -> Unit
+    onOpenPacks: () -> Unit,
+    homeToolIds: List<String> = com.gameshelper.app.data.HomeToolsStore.DEFAULT,
+    onSaveHomeTools: (List<String>) -> Unit = {}
 ) {
+    val spec = com.gameshelper.app.data.GameSpec.resolve(meta)
+    val catalog = com.gameshelper.app.data.homeToolCatalogFor(spec)
+    var showCustomize by remember { mutableStateOf(false) }
+    val homeTools = homeToolIds.mapNotNull { id -> catalog.firstOrNull { it.id == id } }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(AppBg),
         contentPadding = PaddingValues(start = pagePadding(), end = pagePadding(), top = 10.dp, bottom = 32.dp)
@@ -75,8 +91,10 @@ fun HomeScreen(
         item { BrandBar(meta, onOpenPacks) }
         item { Spacer(Modifier.height(4.dp)) }
         item { HeroCard(onOpenSearch, onOpenTools) }
-        item { Spacer(Modifier.height(10.dp)) }
-        item { OverlayStrip(overlayRunning, onToggleOverlay) }
+        if (spec.dataMode == com.gameshelper.app.data.GameSpec.DataMode.HsrTables) {
+            item { Spacer(Modifier.height(10.dp)) }
+            item { OverlayStrip(overlayRunning, onToggleOverlay) }
+        }
 
         item { Spacer(Modifier.height(24.dp)) }
         item { SectionHead("资料目录", "DATABASE") }
@@ -84,18 +102,40 @@ fun HomeScreen(
         item { CategoryGrid(meta, onOpenCategory) }
 
         item { Spacer(Modifier.height(24.dp)) }
-        item { SectionHead("实用工具", "WORKSPACE", action = "全部工具", onAction = onOpenTools) }
-        item { Spacer(Modifier.height(10.dp)) }
-        item { FeatureToolCard { onOpenTool("panel") } }
-        item { Spacer(Modifier.height(9.dp)) }
         item {
-            EditorialCard(radius = 15.dp) {
-                Column(Modifier.padding(horizontal = 13.dp)) {
-                    ToolListRow(AppIcons.Gauge, "行动轴规划", "速度配置与行动顺序") { onOpenTool("axis") }
-                    Hairline()
-                    ToolListRow(AppIcons.Relic, "遗器库", "词条录入与套装效果") { onOpenTool("relic") }
-                    Hairline()
-                    ToolListRow(AppIcons.Char, "我的角色", "角色仓库与多套配装") { onOpenTool("roster") }
+            SectionHead(
+                "实用工具",
+                "WORKSPACE",
+                action = "全部工具",
+                onAction = onOpenTools,
+                onCustomize = { showCustomize = true }
+            )
+        }
+        item { Spacer(Modifier.height(10.dp)) }
+        if (homeTools.isEmpty()) {
+            item {
+                EditorialCard(radius = 15.dp) {
+                    Column(Modifier.padding(horizontal = 14.dp, vertical = 15.dp)) {
+                        Text("还没有选择首页工具", color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        Spacer(Modifier.height(3.dp))
+                        Text("点击右上角「自定义」，勾选想显示的工具。", color = TextSecondary, fontSize = 11.sp, lineHeight = 16.sp)
+                    }
+                }
+            }
+        } else {
+            item { FeatureToolCard(homeTools.first()) { onOpenTool(homeTools.first().id) } }
+            val rest = homeTools.drop(1)
+            if (rest.isNotEmpty()) {
+                item { Spacer(Modifier.height(9.dp)) }
+                item {
+                    EditorialCard(radius = 15.dp) {
+                        Column(Modifier.padding(horizontal = 13.dp)) {
+                            rest.forEachIndexed { index, spec ->
+                                if (index > 0) Hairline()
+                                ToolListRow(spec.icon, spec.title, spec.desc) { onOpenTool(spec.id) }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -115,6 +155,96 @@ fun HomeScreen(
             )
         }
     }
+
+    if (showCustomize) {
+        HomeToolsDialog(
+            catalog = catalog,
+            selectedIds = homeToolIds,
+            onDismiss = { showCustomize = false },
+            onSave = { ids ->
+                showCustomize = false
+                onSaveHomeTools(ids)
+            }
+        )
+    }
+}
+
+@Composable
+private fun HomeToolsDialog(
+    catalog: List<HomeToolSpec>,
+    selectedIds: List<String>,
+    onDismiss: () -> Unit,
+    onSave: (List<String>) -> Unit
+) {
+    var selected by remember { mutableStateOf(selectedIds.toSet()) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = AppSurface,
+        titleContentColor = TextPrimary,
+        textContentColor = TextSecondary,
+        title = { Text("自定义首页工具", fontSize = 17.sp, fontWeight = FontWeight.SemiBold) },
+        text = {
+            Column(Modifier.heightIn(max = 430.dp).verticalScroll(rememberScrollState())) {
+                Text(
+                    "勾选要在首页「实用工具」显示的工具，按列表顺序展示，最靠前的一项作为主卡片。",
+                    color = TextSecondary,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp
+                )
+                Spacer(Modifier.height(6.dp))
+                HomeToolCatalog.forEach { spec ->
+                    if (spec.id !in catalog.map { it.id }) return@forEach
+                    val checked = spec.id in selected
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable { selected = if (checked) selected - spec.id else selected + spec.id }
+                            .padding(vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(22.dp)
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(if (checked) Accent else Color.Transparent)
+                                .border(1.5.dp, if (checked) Accent else AppBorder, RoundedCornerShape(6.dp)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (checked) {
+                                Icon(AppIcons.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))
+                            }
+                        }
+                        Spacer(Modifier.width(10.dp))
+                        SoftIcon(spec.icon, size = 28.dp)
+                        Spacer(Modifier.width(9.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(spec.title, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            Text(
+                                spec.desc,
+                                color = TextSecondary,
+                                fontSize = 10.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                onSave(catalog.map { it.id }.filter { it in selected })
+            }) {
+                Text("保存", color = Accent)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("取消", color = TextSecondary)
+            }
+        }
+    )
 }
 
 @Composable
@@ -271,7 +401,8 @@ private fun SectionHead(
     title: String,
     tag: String,
     action: String? = null,
-    onAction: (() -> Unit)? = null
+    onAction: (() -> Unit)? = null,
+    onCustomize: (() -> Unit)? = null
 ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
         Text(
@@ -282,6 +413,19 @@ private fun SectionHead(
             letterSpacing = (-0.25).sp,
             modifier = Modifier.weight(1f)
         )
+        if (onCustomize != null) {
+            Text(
+                "自定义",
+                color = Accent,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(6.dp))
+                    .clickable(onClick = onCustomize)
+                    .padding(horizontal = 4.dp, vertical = 2.dp)
+            )
+            Spacer(Modifier.width(4.dp))
+        }
         if (action != null && onAction != null) {
             Text(
                 action,
@@ -308,7 +452,12 @@ private data class CategorySpec(
 
 @Composable
 private fun CategoryGrid(meta: WikiMeta, onOpenCategory: (String) -> Unit) {
-    val items = buildList {
+    val items = if (meta.isCodexPack) {
+        // 通用图鉴包：资料目录由包内 entry_types 驱动，App 不硬编码任何游戏概念
+        meta.entryTypes.map { t ->
+            CategorySpec(t.type, AppIcons.Guide, t.label, "离线速查 · ${t.count} 条")
+        }
+    } else buildList {
         add(CategorySpec(WikiTypes.CHARACTER, AppIcons.Char, meta.unitLabel, "档案与培养 · ${meta.countCharacters} 位"))
         add(CategorySpec(WikiTypes.EQUIPMENT, AppIcons.LightCone, meta.equipLabel, "效果与适配 · ${meta.countEquipment} 件"))
         add(CategorySpec(WikiTypes.SET, AppIcons.Relic, meta.setLabel, "套装与词条 · ${meta.countSets} 套"))
@@ -351,7 +500,7 @@ private fun CategoryCard(spec: CategorySpec, modifier: Modifier = Modifier, onCl
 }
 
 @Composable
-private fun FeatureToolCard(onClick: () -> Unit) {
+private fun FeatureToolCard(spec: HomeToolSpec, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -385,13 +534,13 @@ private fun FeatureToolCard(onClick: () -> Unit) {
                     .border(1.dp, Color(0x3DFFFFFF), RoundedCornerShape(13.dp)),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(AppIcons.Tools, contentDescription = null, tint = Color(0xFFD9E8DF), modifier = Modifier.size(19.dp))
+                Icon(spec.icon, contentDescription = null, tint = Color(0xFFD9E8DF), modifier = Modifier.size(19.dp))
             }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text("角色面板计算", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Text(spec.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(3.dp))
-                Text("整合等级、行迹与装备属性", color = NavyMuted, fontSize = 10.sp)
+                Text(spec.desc, color = NavyMuted, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Text("→", color = Color(0xFFD6E5DF), fontSize = 18.sp)
         }

@@ -41,18 +41,72 @@ class WikiPackManager(private val context: Context) {
         availablePacks().firstOrNull { pkg in it.meta.packageNames }?.meta?.gameId
 
     /**
-     * 导入外部数据包（.db）：先写入临时文件校验，通过后落到 filesDir/wikipacks/<gameId>.db。
+     * 导入外部数据包：支持两种格式
+     * - 裸 .db（旧方式，直接校验导入）
+     * - 资源包 zip（与在线下载同构：db + wiki_icons/ 等，按文件头识别自动解包）
      * 失败抛带中文原因的异常。
      */
     fun importPack(uri: Uri): WikiMeta {
-        val tmp = File(context.cacheDir, "import_wiki_${System.currentTimeMillis()}.db")
+        val tmp = File(context.cacheDir, "import_wiki_${System.currentTimeMillis()}.bin")
         try {
             val input = context.contentResolver.openInputStream(uri) ?: throw IllegalArgumentException("无法读取所选文件")
             input.use { ins -> tmp.outputStream().use { ins.copyTo(it) } }
             if (tmp.length() == 0L) throw IllegalArgumentException("所选文件为空")
-            return importLocalFile(tmp)
+            return if (isZipFile(tmp)) importZip(tmp) else importLocalFile(tmp)
         } finally {
             if (tmp.exists()) tmp.delete()
+        }
+    }
+
+    /** ZIP 本地文件头：PK\x03\x04。 */
+    private fun isZipFile(f: File): Boolean =
+        runCatching {
+            f.inputStream().use { ins ->
+                val b = ByteArray(4)
+                val n = ins.read(b)
+                n == 4 && b[0] == 'P'.code.toByte() && b[1] == 'K'.code.toByte() && b[2] == 3.toByte() && b[3] == 4.toByte()
+            }
+        }.getOrDefault(false)
+
+    /** 解包资源包 zip：db 导入为 Wiki 数据包，其余文件（图标等）落到 filesDir/packs/<gameId>/。 */
+    private fun importZip(zipFile: File): WikiMeta {
+        val staging = File(context.cacheDir, "import_pack_${System.currentTimeMillis()}")
+        try {
+            staging.mkdirs()
+            java.util.zip.ZipInputStream(java.io.BufferedInputStream(zipFile.inputStream())).use { zis ->
+                var entry = zis.nextEntry
+                while (entry != null) {
+                    val name = entry.name
+                    // 只拒绝独立的 ".." 路径段（目录穿越）；"J.E.T..png" 这类多点文件名合法
+                    if (name.split('/', '\\').any { it == ".." }) throw IllegalArgumentException("资源包内容非法：$name")
+                    val out = File(staging, name)
+                    if (entry.isDirectory) {
+                        out.mkdirs()
+                    } else {
+                        out.parentFile?.mkdirs()
+                        java.io.FileOutputStream(out).use { fos -> zis.copyTo(fos) }
+                    }
+                    zis.closeEntry()
+                    entry = zis.nextEntry
+                }
+            }
+            val dbs = staging.walkTopDown().filter { it.isFile && it.name.endsWith(".db") }.toList()
+            if (dbs.isEmpty()) throw IllegalArgumentException("资源包 zip 中没有找到 .db 文件")
+            if (dbs.size > 1) throw IllegalArgumentException("资源包 zip 中含有多个 .db 文件，无法确定目标")
+            val meta = importLocalFile(dbs[0]) // db 被移入 wikipacks/<gameId>.db
+            // 其余文件（wiki_icons 等）落到 packs/<gameId>/，供 PackAssets 读取
+            val packDir = File(context.filesDir, "packs/${meta.gameId}")
+            packDir.mkdirs()
+            staging.walkTopDown().filter { it.isFile && !it.name.endsWith(".db") }.forEach { f ->
+                val rel = f.relativeTo(staging).invariantSeparatorsPath
+                val dst = File(packDir, rel)
+                dst.parentFile?.mkdirs()
+                f.copyTo(dst, overwrite = true)
+            }
+            com.gameshelper.app.pack.PackAssets.register(meta.gameId, packDir)
+            return meta
+        } finally {
+            staging.deleteRecursively()
         }
     }
 

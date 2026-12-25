@@ -71,7 +71,12 @@ fun SearchScreen(
     val q = query.trim()
     val cat = if (category.isBlank()) SEARCH_CATEGORY_ALL else category
 
-    val filters = buildList {
+    val filters = if (meta.isCodexPack) {
+        buildList {
+            add(SEARCH_CATEGORY_ALL to "全部")
+            meta.entryTypes.forEach { add(it.type to it.label) }
+        }
+    } else buildList {
         add(SEARCH_CATEGORY_ALL to "全部")
         add(WikiTypes.CHARACTER to meta.unitLabel)
         add(WikiTypes.EQUIPMENT to meta.equipLabel)
@@ -91,16 +96,28 @@ fun SearchScreen(
         else -> emptyList()
     }
     // 条目 id → 图标路径（与图鉴列表同一套图标）
-    val iconMap = remember(repo) {
+    val iconMap = remember(repo, meta.isCodexPack) {
         buildMap {
-            runCatching { repo.listCharacters() }.getOrDefault(emptyList()).forEach { put("${WikiTypes.CHARACTER}:${it.id}", it.icon) }
-            runCatching { repo.listEquipment() }.getOrDefault(emptyList()).forEach { put("${WikiTypes.EQUIPMENT}:${it.id}", it.icon) }
-            runCatching { repo.listSets() }.getOrDefault(emptyList()).forEach { put("${WikiTypes.SET}:${it.id}", it.icon) }
-            runCatching { repo.listMaterials() }.getOrDefault(emptyList()).forEach { put("${WikiTypes.MATERIAL}:${it.id}", it.icon) }
+            if (meta.isCodexPack) {
+                meta.entryTypes.forEach { t ->
+                    runCatching { repo.listEntries(t.type) }.getOrDefault(emptyList()).forEach { e ->
+                        put("${t.type}:${e.id}", e.icon)
+                    }
+                }
+            } else {
+                runCatching { repo.listCharacters() }.getOrDefault(emptyList()).forEach { put("${WikiTypes.CHARACTER}:${it.id}", it.icon) }
+                runCatching { repo.listEquipment() }.getOrDefault(emptyList()).forEach { put("${WikiTypes.EQUIPMENT}:${it.id}", it.icon) }
+                runCatching { repo.listSets() }.getOrDefault(emptyList()).forEach { put("${WikiTypes.SET}:${it.id}", it.icon) }
+                runCatching { repo.listMaterials() }.getOrDefault(emptyList()).forEach { put("${WikiTypes.MATERIAL}:${it.id}", it.icon) }
+            }
         }
     }
-    val tips = remember(repo) {
-        listOfNotNull(
+    val tips = remember(repo, meta.isCodexPack) {
+        if (meta.isCodexPack) {
+            meta.entryTypes.take(3).mapNotNull { t ->
+                runCatching { repo.listEntries(t.type) }.getOrDefault(emptyList()).firstOrNull()?.name
+            }
+        } else listOfNotNull(
             repo.listCharacters().firstOrNull()?.name,
             repo.listEquipment().firstOrNull()?.name,
             repo.listSets().firstOrNull()?.name,
@@ -202,49 +219,62 @@ fun SearchScreen(
     }
 }
 
-private fun fullCategoryHits(repo: WikiRepository, type: String): List<SearchHit> = when (type) {
-    WikiTypes.CHARACTER -> repo.listCharacters().map { c ->
-        SearchHit(
-            WikiTypes.CHARACTER,
-            c.id,
-            c.name,
-            listOf(c.path, c.element).filter { it.isNotBlank() }.joinToString(" · ")
-        )
+private fun fullCategoryHits(repo: WikiRepository, type: String): List<SearchHit> {
+    // 图鉴包类型在调用处已按 meta 解析；这里按 repo 能力兜底
+    return when (type) {
+        WikiTypes.CHARACTER -> repo.listCharacters().map { c ->
+            SearchHit(
+                WikiTypes.CHARACTER,
+                c.id,
+                c.name,
+                listOf(c.path, c.element).filter { it.isNotBlank() }.joinToString(" · ")
+            )
+        }
+        WikiTypes.EQUIPMENT -> repo.listEquipment().map { e ->
+            SearchHit(
+                WikiTypes.EQUIPMENT,
+                e.id,
+                e.name,
+                e.path.ifBlank { "" }
+            )
+        }
+        WikiTypes.SET -> repo.listSets().map { s ->
+            SearchHit(WikiTypes.SET, s.id, s.name, s.category.ifBlank { "套装" })
+        }
+        WikiTypes.MATERIAL -> repo.listMaterials().map { m ->
+            SearchHit(WikiTypes.MATERIAL, m.id, m.name, m.matType.ifBlank { "材料" })
+        }
+        WikiTypes.GUIDE -> repo.listGuides().map { g ->
+            SearchHit(WikiTypes.GUIDE, g.id, g.title.ifBlank { g.name }, g.source)
+        }
+        else -> repo.listEntries(type).map { e ->
+            SearchHit(e.type, e.id, e.name, e.subtitle.ifBlank { e.category })
+        }
     }
-    WikiTypes.EQUIPMENT -> repo.listEquipment().map { e ->
-        SearchHit(
-            WikiTypes.EQUIPMENT,
-            e.id,
-            e.name,
-            e.path.ifBlank { "" }
-        )
-    }
-    WikiTypes.SET -> repo.listSets().map { s ->
-        SearchHit(WikiTypes.SET, s.id, s.name, s.category.ifBlank { "套装" })
-    }
-    WikiTypes.MATERIAL -> repo.listMaterials().map { m ->
-        SearchHit(WikiTypes.MATERIAL, m.id, m.name, m.matType.ifBlank { "材料" })
-    }
-    WikiTypes.GUIDE -> repo.listGuides().map { g ->
-        SearchHit(WikiTypes.GUIDE, g.id, g.title.ifBlank { g.name }, g.source)
-    }
-    else -> emptyList()
 }
 
-private fun typeLabel(type: String, meta: WikiMeta): String = when (type) {
-    WikiTypes.CHARACTER -> meta.unitLabel
-    WikiTypes.EQUIPMENT -> meta.equipLabel
-    WikiTypes.SET -> meta.setLabel
-    WikiTypes.MATERIAL -> "材料"
-    else -> "攻略"
+private fun typeLabel(type: String, meta: WikiMeta): String {
+    if (meta.isCodexPack) {
+        return meta.entryTypes.firstOrNull { it.type == type }?.label ?: "条目"
+    }
+    return when (type) {
+        WikiTypes.CHARACTER -> meta.unitLabel
+        WikiTypes.EQUIPMENT -> meta.equipLabel
+        WikiTypes.SET -> meta.setLabel
+        WikiTypes.MATERIAL -> "材料"
+        else -> "攻略"
+    }
 }
 
-private fun iconFor(type: String): ImageVector = when (type) {
-    WikiTypes.CHARACTER -> AppIcons.Char
-    WikiTypes.EQUIPMENT -> AppIcons.LightCone
-    WikiTypes.SET -> AppIcons.Relic
-    WikiTypes.MATERIAL -> AppIcons.Material
-    else -> AppIcons.Guide
+private fun iconFor(type: String, meta: WikiMeta): ImageVector {
+    if (meta.isCodexPack) return AppIcons.Guide
+    return when (type) {
+        WikiTypes.CHARACTER -> AppIcons.Char
+        WikiTypes.EQUIPMENT -> AppIcons.LightCone
+        WikiTypes.SET -> AppIcons.Relic
+        WikiTypes.MATERIAL -> AppIcons.Material
+        else -> AppIcons.Guide
+    }
 }
 
 @Composable
@@ -271,7 +301,7 @@ private fun SearchHitRow(hit: SearchHit, meta: WikiMeta, iconPath: String, showD
                     path = iconPath, width = 34.dp, height = 34.dp,
                     placeholderText = hit.name, shape = RoundedCornerShape(8.dp), fit = true, contentDescription = hit.name
                 )
-                else -> SoftIcon(iconFor(hit.entityType), size = 36.dp)
+                else -> SoftIcon(iconFor(hit.entityType, meta), size = 36.dp)
             }
             Spacer(Modifier.width(11.dp))
             Column(Modifier.weight(1f)) {

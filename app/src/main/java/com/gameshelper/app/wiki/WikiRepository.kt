@@ -61,12 +61,16 @@ class WikiRepository private constructor(
 
     // ---------- 角色 ----------
 
+    /** HSR 专属查询：图鉴包（schema 101）没有这些表，直接返回空，避免跨包误查。 */
+    private val hsrOnly: Boolean get() = !meta.isCodexPack
+
     fun listCharacters(
         rarity: Int? = null,
         path: String? = null,
         element: String? = null,
         query: String = ""
     ): List<WikiCharacter> {
+        if (!hsrOnly) return emptyList()
         val where = ArrayList<String>()
         val args = ArrayList<String>()
         args += meta.gameId // JOIN 里的 game_id
@@ -100,11 +104,13 @@ class WikiRepository private constructor(
     }
 
     fun getCharacter(id: String): WikiCharacter? =
+        if (!hsrOnly) null else
         db.rawQuery("SELECT * FROM characters WHERE id = ?", arrayOf(id)).use { c ->
             if (c.moveToFirst()) c.toCharacter() else null
         }
 
     fun getEidolons(characterId: String): List<WikiEidolon> =
+        if (!hsrOnly) emptyList() else
         db.rawQuery("SELECT * FROM character_eidolons WHERE character_id = ? ORDER BY idx ASC", arrayOf(characterId)).use { c ->
             val out = ArrayList<WikiEidolon>(c.count)
             while (c.moveToNext()) {
@@ -120,21 +126,23 @@ class WikiRepository private constructor(
 
     /** 按名称取光锥图标资产路径（找不到返回空串）。 */
     fun equipmentIcon(name: String): String =
+        if (!hsrOnly) "" else
         db.rawQuery("SELECT icon FROM equipment WHERE name = ? LIMIT 1", arrayOf(name)).use { c ->
             if (c.moveToFirst()) c.getString(0) ?: "" else ""
         }
 
     /** 按角色名/ID 取头像图标资产路径（配队成员用，找不到返回空串）。 */
     fun characterIcon(name: String): String {
+        if (!hsrOnly) return ""
         val key = ICON_ALIASES[name] ?: name
         return db.rawQuery("SELECT icon FROM characters WHERE id = ? OR name = ? LIMIT 1", arrayOf(key, key)).use { c ->
             if (c.moveToFirst()) c.getString(0) ?: "" else ""
         }
     }
 
-    fun characterPaths(): List<String> = distinct("SELECT DISTINCT path FROM characters WHERE path != '' ORDER BY path")
+    fun characterPaths(): List<String> = if (!hsrOnly) emptyList() else distinct("SELECT DISTINCT path FROM characters WHERE path != '' ORDER BY path")
 
-    fun characterElements(): List<String> = distinct("SELECT DISTINCT element FROM characters WHERE element != '' ORDER BY element")
+    fun characterElements(): List<String> = if (!hsrOnly) emptyList() else distinct("SELECT DISTINCT element FROM characters WHERE element != '' ORDER BY element")
 
     // ---------- 装备（光锥等） ----------
 
@@ -143,6 +151,7 @@ class WikiRepository private constructor(
         path: String? = null,
         query: String = ""
     ): List<WikiEquipment> {
+        if (!hsrOnly) return emptyList()
         val where = ArrayList<String>()
         val args = ArrayList<String>()
         args += meta.gameId
@@ -172,15 +181,16 @@ class WikiRepository private constructor(
     }
 
     fun getEquipment(id: String): WikiEquipment? =
-        db.rawQuery("SELECT * FROM equipment WHERE id = ?", arrayOf(id)).use { c ->
+        if (!hsrOnly) null else db.rawQuery("SELECT * FROM equipment WHERE id = ?", arrayOf(id)).use { c ->
             if (c.moveToFirst()) c.toEquipment() else null
         }
 
-    fun equipmentPaths(): List<String> = distinct("SELECT DISTINCT path FROM equipment WHERE path != '' ORDER BY path")
+    fun equipmentPaths(): List<String> = if (!hsrOnly) emptyList() else distinct("SELECT DISTINCT path FROM equipment WHERE path != '' ORDER BY path")
 
     // ---------- 遗器套装 ----------
 
     fun listSets(category: String? = null, query: String = ""): List<WikiSet> {
+        if (!hsrOnly) return emptyList()
         val args = ArrayList<String>()
         args += meta.gameId
         val where = ArrayList<String>()
@@ -206,15 +216,16 @@ class WikiRepository private constructor(
     }
 
     fun getSet(id: String): WikiSet? =
-        db.rawQuery("SELECT * FROM sets WHERE id = ?", arrayOf(id)).use { c ->
+        if (!hsrOnly) null else db.rawQuery("SELECT * FROM sets WHERE id = ?", arrayOf(id)).use { c ->
             if (c.moveToFirst()) c.toSet() else null
         }
 
-    fun setCategories(): List<String> = distinct("SELECT DISTINCT category FROM sets WHERE category != '' ORDER BY category")
+    fun setCategories(): List<String> = if (!hsrOnly) emptyList() else distinct("SELECT DISTINCT category FROM sets WHERE category != '' ORDER BY category")
 
     // ---------- 材料 ----------
 
     fun listMaterials(matType: String? = null, rarity: Int? = null, query: String = ""): List<WikiMaterial> {
+        if (!hsrOnly) return emptyList()
         val args = ArrayList<String>()
         args += meta.gameId
         val where = ArrayList<String>()
@@ -244,13 +255,14 @@ class WikiRepository private constructor(
     }
 
     fun getMaterial(id: String): WikiMaterial? =
-        db.rawQuery("SELECT * FROM materials WHERE id = ?", arrayOf(id)).use { c ->
+        if (!hsrOnly) null else db.rawQuery("SELECT * FROM materials WHERE id = ?", arrayOf(id)).use { c ->
             if (c.moveToFirst()) c.toMaterial() else null
         }
 
-    fun materialTypes(): List<String> = distinct("SELECT DISTINCT mat_type FROM materials WHERE mat_type != '' ORDER BY mat_type")
+    fun materialTypes(): List<String> = if (!hsrOnly) emptyList() else distinct("SELECT DISTINCT mat_type FROM materials WHERE mat_type != '' ORDER BY mat_type")
 
     fun materialRarities(): List<Int> =
+        if (!hsrOnly) emptyList() else
         db.rawQuery("SELECT DISTINCT rarity FROM materials WHERE rarity > 0 ORDER BY rarity DESC", null).use { c ->
             val out = ArrayList<Int>(c.count)
             while (c.moveToNext()) out += c.getInt(0)
@@ -260,6 +272,7 @@ class WikiRepository private constructor(
     // ---------- 角色配装推荐（光锥 / 遗器 / 词条） ----------
 
     fun getBuilds(characterId: String): List<WikiBuild> {
+        if (!hsrOnly) return emptyList()
         val sql = "SELECT * FROM character_builds WHERE character_id = ? ORDER BY sort ASC, id ASC"
         return db.rawQuery(sql, arrayOf(characterId)).use { c ->
             val out = ArrayList<WikiBuild>(c.count)
@@ -269,6 +282,7 @@ class WikiRepository private constructor(
     }
 
     fun getLoadout(characterId: String): WikiLoadout? =
+        if (!hsrOnly) null else
         db.rawQuery("SELECT * FROM character_loadouts WHERE character_id = ?", arrayOf(characterId)).use { c ->
             if (c.moveToFirst()) c.toLoadout() else null
         }
@@ -276,6 +290,7 @@ class WikiRepository private constructor(
     // ---------- 攻略 ----------
 
     fun listGuides(query: String = ""): List<WikiGuide> {
+        if (!hsrOnly) return emptyList()
         val args = ArrayList<String>()
         args += meta.gameId
         val cond = searchCondition(
@@ -295,7 +310,7 @@ class WikiRepository private constructor(
     }
 
     fun getGuide(id: String): WikiGuide? =
-        db.rawQuery("SELECT * FROM guides WHERE id = ?", arrayOf(id)).use { c ->
+        if (!hsrOnly) null else db.rawQuery("SELECT * FROM guides WHERE id = ?", arrayOf(id)).use { c ->
             if (c.moveToFirst()) c.toGuide() else null
         }
 
@@ -478,8 +493,82 @@ class WikiRepository private constructor(
         source = s("source"), url = s("url"), description = s("description")
     )
 
+    // ---------- 通用图鉴（schema 101，多游戏聚合） ----------
+
+    /** 列出某类型全部条目（category 非空时按分类过滤，query 走 search_index + 文本列）。 */
+    fun listEntries(type: String, category: String = "", query: String = ""): List<WikiEntry> {
+        val where = ArrayList<String>()
+        val args = ArrayList<String>()
+        where += "e.type = ?"
+        args += type
+        if (category.isNotBlank()) {
+            where += "e.category = ?"
+            args += category
+        }
+        if (query.isNotBlank()) {
+            where += "(e.name LIKE ? ESCAPE '\\' OR e.subtitle LIKE ? ESCAPE '\\' OR e.tags LIKE ? ESCAPE '\\' " +
+                "OR i.pinyin LIKE ? ESCAPE '\\' OR i.pinyin_full LIKE ? ESCAPE '\\')"
+            val q = query.trim()
+            val esc = escapeLike(q)
+            val lower = escapeLike(q.lowercase())
+            args += "%$esc%"; args += "%$esc%"; args += "%$esc%"
+            args += "%$esc%"; args += "%$lower%"
+        }
+        val sql = "SELECT e.* FROM entries e " +
+            "LEFT JOIN search_index i ON i.game_id = ? AND i.entity_type = e.type AND i.entity_id = e.id " +
+            "WHERE ${where.joinToString(" AND ")} " +
+            "ORDER BY e.rarity DESC, e.category, e.name ASC"
+        val allArgs = ArrayList<String>()
+        allArgs += meta.gameId
+        allArgs += args
+        return db.rawQuery(sql, allArgs.toTypedArray()).use { c ->
+            val out = ArrayList<WikiEntry>(c.count)
+            while (c.moveToNext()) out += c.toEntry()
+            out
+        }
+    }
+
+    /** 单个条目详情。 */
+    fun getEntry(type: String, id: String): WikiEntry? =
+        db.rawQuery(
+            "SELECT * FROM entries WHERE type = ? AND id = ? LIMIT 1",
+            arrayOf(type, id)
+        ).use { c -> if (c.moveToNext()) c.toEntry() else null }
+
+    /** 某类型的分类清单（按数量排序）。 */
+    fun entryCategories(type: String): List<Pair<String, Int>> =
+        db.rawQuery(
+            "SELECT category, COUNT(*) FROM entries WHERE type = ? GROUP BY category ORDER BY COUNT(*) DESC",
+            arrayOf(type)
+        ).use { c ->
+            val out = ArrayList<Pair<String, Int>>()
+            while (c.moveToNext()) {
+                val cat = c.getString(0) ?: ""
+                if (cat.isNotBlank()) out += cat to c.getInt(1)
+            }
+            out
+        }
+
+    private fun Cursor.toEntry() = WikiEntry(
+        id = s("id"),
+        type = s("type"),
+        name = s("name"),
+        subtitle = s("subtitle"),
+        category = s("category"),
+        rarity = i("rarity"),
+        tags = s("tags"),
+        icon = s("icon"),
+        summary = s("summary"),
+        contentJson = s("content_json"),
+        sourceUrl = s("source_url")
+    )
+
     companion object {
         const val SUPPORTED_SCHEMA = 7
+
+        /** 通用图鉴 schema（多游戏聚合）：entries + search_index + meta，任何游戏都能装。 */
+        const val SUPPORTED_CODEX_SCHEMA = 101
+        private val REQUIRED_TABLES_CODEX = setOf("meta", "entries", "search_index")
         private val ICON_ALIASES = mapOf(
             "仙舟三月七" to "三月七•巡猎",
             "三月七" to "三月七•存护"
@@ -547,9 +636,28 @@ class WikiRepository private constructor(
             }
             val gameId = map["game_id"]?.takeIf { it.isNotBlank() } ?: throw IllegalStateException("数据包缺少 game_id")
             val schema = map["schema_version"]?.toIntOrNull() ?: throw IllegalStateException("数据包缺少 schema_version")
-            if (schema != SUPPORTED_SCHEMA) {
-                throw IllegalStateException("数据包版本不兼容：schemaVersion=$schema（当前支持 $SUPPORTED_SCHEMA），请更新 App 或数据包")
+            if (schema != SUPPORTED_SCHEMA && schema != SUPPORTED_CODEX_SCHEMA) {
+                throw IllegalStateException(
+                    "数据包版本不兼容：schemaVersion=$schema（当前支持 $SUPPORTED_SCHEMA / $SUPPORTED_CODEX_SCHEMA），请更新 App 或数据包"
+                )
             }
+            // 双 schema：7 = HSR 专属表；101 = 通用图鉴（entries 表，多游戏聚合）。缺表校验按 schema 分开。
+            val required = if (schema == SUPPORTED_CODEX_SCHEMA) REQUIRED_TABLES_CODEX else REQUIRED_TABLES
+            val missingTables = required - tables
+            if (missingTables.isNotEmpty()) {
+                throw IllegalStateException("不是有效的 Wiki 数据包（缺少表：${missingTables.joinToString()}）")
+            }
+            val entryTypes = runCatching {
+                val arr = org.json.JSONArray(map["entry_types"] ?: "[]")
+                (0 until arr.length()).map { i ->
+                    val o = arr.getJSONObject(i)
+                    EntryTypeSpec(
+                        type = o.optString("type"),
+                        label = o.optString("label"),
+                        count = o.optInt("count")
+                    )
+                }
+            }.getOrDefault(emptyList())
             return WikiMeta(
                 gameId = gameId,
                 gameName = map["game_name"]?.takeIf { it.isNotBlank() } ?: gameId,
@@ -571,7 +679,8 @@ class WikiRepository private constructor(
                 countGuides = map["count_guides"]?.toIntOrNull() ?: 0,
                 countBuilds = map["count_builds"]?.toIntOrNull() ?: 0,
                 countBuildChars = map["count_build_chars"]?.toIntOrNull() ?: 0,
-                countLoadouts = map["count_loadouts"]?.toIntOrNull() ?: 0
+                countLoadouts = map["count_loadouts"]?.toIntOrNull() ?: 0,
+                entryTypes = entryTypes
             )
         }
     }
