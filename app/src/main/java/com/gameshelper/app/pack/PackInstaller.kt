@@ -164,7 +164,8 @@ class PackInstaller(context: Context) {
             while (true) {
                 val entry = zis.nextEntry ?: break
                 val name = entry.name.replace('\\', '/')
-                if (name.startsWith("/") || name.contains("..")) {
+                // 只拒绝独立的 ".." 路径段（目录穿越）；"J.E.T..png" 这类多点文件名合法
+                if (name.startsWith("/") || name.split('/').any { it == ".." }) {
                     throw IllegalStateException("资源包内容非法：$name")
                 }
                 val outFile = File(targetDir, name)

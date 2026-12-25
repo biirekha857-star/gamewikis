@@ -40,10 +40,10 @@ object PackAssets {
         roots.remove(gameId)
     }
 
-    /** 相对路径规范化：去掉开头的 `/`，拒绝目录穿越。 */
+    /** 相对路径规范化：去掉开头的 `/`，拒绝目录穿越（只拦独立的 ".." 路径段，多点文件名合法）。 */
     private fun normalize(path: String): String? {
-        val p = path.trim().trimStart('/')
-        if (p.isEmpty() || p.contains("..")) return null
+        val p = path.trim().replace('\\', '/').trimStart('/')
+        if (p.isEmpty() || p.split('/').any { it == ".." }) return null
         return p
     }
 

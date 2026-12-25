@@ -628,8 +628,6 @@ class WikiRepository private constructor(
             db.rawQuery("SELECT name FROM sqlite_master WHERE type='table'", null).use { c ->
                 while (c.moveToNext()) tables += c.getString(0)
             }
-            val missing = REQUIRED_TABLES - tables
-            if (missing.isNotEmpty()) throw IllegalStateException("不是有效的 Wiki 数据包（缺少表：${missing.joinToString()}）")
             val map = HashMap<String, String>()
             db.rawQuery("SELECT key, value FROM meta", null).use { c ->
                 while (c.moveToNext()) map[c.getString(0)] = c.getString(1) ?: ""
