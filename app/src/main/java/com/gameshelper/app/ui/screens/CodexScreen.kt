@@ -72,6 +72,11 @@ fun CodexScreen(
     types: List<EntryTypeSpec>,
     onBack: (() -> Unit)? = null
 ) {
+    // 单个类型（Route.CodexType，首页分类直达）直接展示列表，不再经总览页
+    if (types.size == 1 && onBack != null) {
+        CodexTypeScreen(repo, types.first(), onBack)
+        return
+    }
     // 导航栈：entry 详情可沿关联继续跳（干员 → 武器 → 适配干员…），back 逐级返回
     var selectedType by rememberSaveable { mutableStateOf("") }
     var stack by remember { mutableStateOf<List<WikiEntry>>(emptyList()) }

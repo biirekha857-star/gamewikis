@@ -21,18 +21,18 @@
     {
       "gameId": "endfield",
       "gameName": "明日方舟：终末地",
-      "packVersion": "1.1.0",
-      "url": "https://gitee.com/miguan443/gamewikis/releases/download/pack-endfield-1.1.0/GameWIKIS-endfield-1.1.0.zip",
+      "packVersion": "1.2.0",
+      "url": "https://gitee.com/miguan443/gamewikis/releases/download/pack-endfield-1.2.0/GameWIKIS-endfield-1.2.0.zip",
       "mirrors": [
-        "https://github.com/biirekha857-star/gamewikis/releases/download/pack-endfield-1.1.0/GameWIKIS-endfield-1.1.0.zip"
+        "https://github.com/biirekha857-star/gamewikis/releases/download/pack-endfield-1.2.0/GameWIKIS-endfield-1.2.0.zip"
       ],
-      "size": 8468805,
-      "sha256": "08cf512a75e8c26de8ac0a1254d6d35e28571b3eac8f9304642c19eb6febeae1",
+      "size": 8491540,
+      "sha256": "466430607b1ba73b024dc278d06d1996ddf131eaa525bb141842b5f874dfd30e",
       "packages": [
         "com.hypergryph.endfield",
         "com.Hypergryph.Endfield"
       ],
-      "updatedAt": "2026-12-25"
+      "updatedAt": "2026-12-26"
     }
   ]
 }

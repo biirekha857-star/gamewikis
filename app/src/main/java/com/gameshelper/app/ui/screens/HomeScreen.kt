@@ -450,12 +450,24 @@ private data class CategorySpec(
     val subtitle: String
 )
 
+/** 图鉴类型 → 首页资料目录图标（未知类型回退书签）。 */
+private fun codexTypeIcon(type: String): ImageVector = when (type) {
+    "operator", "character" -> AppIcons.Char
+    "weapon", "lightcone", "equipment" -> AppIcons.LightCone
+    "gear", "set", "relic" -> AppIcons.Relic
+    "item", "material" -> AppIcons.Material
+    "enemy" -> AppIcons.Build
+    "pool" -> AppIcons.Chest
+    "dungeon", "guide" -> AppIcons.Quest
+    else -> AppIcons.Guide
+}
+
 @Composable
 private fun CategoryGrid(meta: WikiMeta, onOpenCategory: (String) -> Unit) {
     val items = if (meta.isCodexPack) {
         // 通用图鉴包：资料目录由包内 entry_types 驱动，App 不硬编码任何游戏概念
         meta.entryTypes.map { t ->
-            CategorySpec(t.type, AppIcons.Guide, t.label, "离线速查 · ${t.count} 条")
+            CategorySpec(t.type, codexTypeIcon(t.type), t.label, "离线速查 · ${t.count} 条")
         }
     } else buildList {
         add(CategorySpec(WikiTypes.CHARACTER, AppIcons.Char, meta.unitLabel, "档案与培养 · ${meta.countCharacters} 位"))

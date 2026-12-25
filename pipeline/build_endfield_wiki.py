@@ -13,7 +13,7 @@ DB_PATH = os.path.join(ASSETS, "endfield.db")
 GAME_ID = "endfield"
 GAME_NAME = "明日方舟：终末地"
 SCHEMA_VERSION = 101
-PACK_VERSION = "1.1.0"
+PACK_VERSION = "1.2.0"
 DATA_VERSION = "1.7"
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
@@ -37,13 +37,65 @@ def clean(v):
         return str(int(v)) if isinstance(v, float) and v == int(v) else str(v)
     return str(v).strip()
 
-PLACEHOLDER = re.compile(r"\{[a-zA-Z_]+(?::[^{}]*)?\}")
+PLACEHOLDER = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*(?:[+-]\d+(?:\.\d+)?)?)(?::([^{}]*))?\}")
+RTAG = re.compile(r"<[#@][^>]*>|</>")
+
+def _fmt_value(v, fmt):
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return clean(v)
+    if fmt and fmt.endswith("%"):
+        dec = len(fmt[:-1].split(".")[1]) if "." in fmt[:-1] else 0
+        return f"{f * 100:.{dec}f}%"
+    if fmt and "." in fmt:
+        dec = len(fmt.split(".")[1])
+        return f"{f:.{dec}f}"
+    return str(int(round(f))) if abs(f) < 1e12 else clean(v)
+
+def clean_rich(t, values=None):
+    """清理 fz 富文本：去掉 <@ba.key>…</> 富文本标签，占位符有 values 时填真值否则删除。"""
+    t = clean(t)
+    t = RTAG.sub("", t)
+    def sub(m):
+        name, fmt = m.group(1), m.group(2)
+        vals = values if isinstance(values, dict) else {}
+        if name in vals and vals[name] is not None:
+            return _fmt_value(vals[name], fmt)
+        if name.lower().startswith("1-") and name[2:] in vals:
+            return _fmt_value(1 - float(vals[name[2:]]), fmt or "0%")
+        m2 = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)([+-])(\d+(?:\.\d+)?)$", name)
+        if m2 and m2.group(1) in vals and vals[m2.group(1)] is not None:
+            num = float(vals[m2.group(1)]) + (1 if m2.group(2) == "+" else -1) * float(m2.group(3))
+            return _fmt_value(num, fmt)
+        return ""
+    t = PLACEHOLDER.sub(sub, t)
+    t = re.sub(r"[ \t]+\n", "\n", t)
+    return t.replace("：\n", "：").strip()
+
+def plain_md(t):
+    """yuanaruru markdown 文本转纯文本（保留段落换行，去引用符与链接）。"""
+    t = clean(t)
+    t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
+    t = t.replace("**", "").replace("\\\n", "\n")
+    t = re.sub(r"(?m)^\s*>\s?", "", t)
+    t = re.sub(r"(?m)^\s*---+\s*$", "", t)
+    t = re.sub(r"\n{3,}", "\n\n", t)
+    return t.strip()
+
+def md_table_to_rows(md):
+    rows = []
+    for line in clean(md).splitlines():
+        line = line.strip()
+        if not line.startswith("|") or re.match(r"^\|[\s:\-|]+\|$", line):
+            continue
+        cells = [plain_md(c).strip() for c in line.strip("|").split("|")]
+        rows.append(cells)
+    return rows
 
 def fix_text(t):
-    """清理 fz 文本里的 {poise:0} 之类占位符。"""
-    t = clean(t)
-    t = PLACEHOLDER.sub("", t)
-    return t.replace("：\n", "：").strip()
+    """清理 fz 文本里的 {poise:0} 之类占位符与富文本标签。"""
+    return clean_rich(t)
 
 def slug_of(name):
     return re.sub(r"[\s/]+", "_", name)
@@ -192,9 +244,11 @@ def build_operator(name, o):
     rowsb(blocks, "基础数值", stat_rows)
 
     # 技能：描述 + 12 级参数表（窄表：参数 | Lv1→M3 一行）
+    y_skills = y.get("skillsText") or {}
     for sk in (fz.get("skills") or []):
         title = clean(sk.get("name"))
-        desc = fix_text(sk.get("desc"))
+        yd = y_skills.get(title)
+        desc = plain_md(yd.get("text")) if isinstance(yd, dict) and yd.get("text") else clean_rich(sk.get("desc"))
         pt = sk.get("paramTable") or {}
         prows = []
         if isinstance(pt, dict) and pt.get("rows"):
@@ -216,19 +270,23 @@ def build_operator(name, o):
         if b["text"] or b["rows"]:
             blocks.append(b)
 
-    # 属性天赋（同名编号）
-    seen_tal = {}
-    for t in (fz.get("attributeTalents") or []):
-        if isinstance(t, dict) and t.get("name"):
-            seen_tal[t["name"]] = seen_tal.get(t["name"], 0) + 1
-            suffix = "" if seen_tal[t["name"]] == 1 else f" {seen_tal[t['name']]}"
-            textb(blocks, f"属性天赋 · {t['name']}{suffix}", t.get("desc"))
+    # 天赋：fz.talentsRaw 带 values，占位符填真值
+    for t in (fz.get("talentsRaw") or []):
+        if not isinstance(t, dict) or not t.get("name"):
+            continue
+        desc = clean_rich(t.get("desc"), t.get("values"))
+        if not desc:
+            continue
+        stage = t.get("unlockStage") or t.get("level") or ""
+        rowsb(blocks, f"天赋 · {t['name']}", [[f"精英化·{stage}" if stage else "效果", desc]])
 
     # 潜能
-    pot = fz.get("potentialsRaw") or []
-    if pot:
-        rowsb(blocks, "潜能", [[clean(p.get("idx", i + 1)), clean(p.get("name")), fix_text(p.get("desc"))]
-                              for i, p in enumerate(pot) if isinstance(p, dict)])
+    pot_rows = []
+    for p in (fz.get("potentialsRaw") or []):
+        if isinstance(p, dict) and p.get("name"):
+            pot_rows.append([clean(p.get("level") or p.get("idx") or len(pot_rows) + 1), clean(p.get("name")),
+                             clean_rich(p.get("desc"), p.get("values"))])
+    rowsb(blocks, "潜能", pot_rows)
 
     # 适配武器（关联 → 武器详情）
     fw = fz.get("fitWeapons") or {}
@@ -262,12 +320,16 @@ def build_operator(name, o):
                 seen.add(k); uniq.append(l)
         linksb(blocks, "培养材料", uniq)
 
-    logi = y.get("logisticsText")
-    if logi:
-        textb(blocks, "后勤技能", logi if isinstance(logi, str) else json.dumps(logi, ensure_ascii=False))
+    logi_table = y.get("logisticsTable")
+    if isinstance(logi_table, list) and len(logi_table) > 1:
+        rowsb(blocks, "后勤技能", logi_table[1:])
+    else:
+        logi = y.get("logisticsText")
+        if logi:
+            textb(blocks, "后勤技能", plain_md(logi if isinstance(logi, str) else json.dumps(logi, ensure_ascii=False)))
 
     bio = fz.get("bio")
-    bio_profile = bio.get("profile") if isinstance(bio, dict) else ""
+    bio_profile = bio.get("profile") if isinstance(bio, dict) else clean(bio)
     if bio_profile or y.get("quote"):
         textb(blocks, "档案简介", bio_profile or y.get("quote"))
     return blocks

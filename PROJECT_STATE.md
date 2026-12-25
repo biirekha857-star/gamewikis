@@ -15,13 +15,21 @@ GameWIKIS Android 应用（E:\gameshelper，Kotlin + Jetpack Compose，"Editoria
 - [2026-12-25 22:30] 修复手动导入三连 bug（详见决策记录 #2）：zip 魔术头识别 + importZip 暂存流程；`contains("..")` 误伤多点文件名 J.E.T..png → 改按路径段判断（WikiPackManager/PackInstaller/PackAssets 三处）；validate() 删除 schema 判断前过早执行的 HSR 专属表检查（commit 4be1a38）
 - [2026-12-25 23:45] 终末地 v1.1.0（用户反馈"乱码+要跨实体关联"后重做）：contentJson 改块结构（kv/text/rows/links）；修复 {poise:0} 等 192 种模板占位符乱码；跨实体关联全链路：干员→推荐武器(技能/属性适配)+培养材料、武器→适配干员（反向索引）、装备→同套组、卡池→UP 干员、材料→物品；技能参数表同值合并、异值压缩 Lv 序列；基础数值 Lv1→满级两列；CodexDetail 导航栈（关联可点，back 逐级返回），搜索命中入口同样支持（commit 3d26b07）；deploy 发布 pack-endfield-1.1.0（Gitee HTTP 200），packs.json 指向 1.1.0；GitHub main 同步 5c48eb1
 - [2026-12-25 23:50] 交付：GameWIKIS-debug-multigame-endfield.apk（23MB）+ endfield-pack-1.1.0.zip（8.08MB）到 WorkBuddy 会话目录
+- [2026-12-25 23:55] 收尾：PROJECT_STATE.md 建立（交接唯一事实源）+ 入库；.gitignore 加 dist/；endfield_merge_report.md 交付到 WorkBuddy 目录；commit bb1a717 push gitee，GitHub main 同步 9a1c3bf
+
+- [2026-12-26 00:50] 终末地 v1.2.0（修用户反馈：首页分类图标全是书签 + 关联区空白/跳转异常）：
+  - HomeScreen `codexTypeIcon(type)` 按类型映射图标（干员 Char / 武器 LightCone / 装备 Relic / 物品 Material / 敌人 Build / 卡池 Chest / 副本 Quest / 百科 Guide）
+  - CodexScreen：types.size==1 且有 onBack（Route.CodexType 首页分类直达）直接展示 CodexTypeScreen，不再先弹总览页
+  - pipeline clean_rich：去 `<@ba.key>`/`<#ba.return>` 富文本标签；占位符用 fz.values 填真值（含 `x+1`/`x-1`/`1-x` 表达式、`%`/小数格式）
+  - 干员：技能描述改 yuanaruru 纯文本（skillsText，数值已填）；天赋改用 fz.talentsRaw+values（每精英化一行）；潜能 fz.potentialsRaw+values；后勤技能 logisticsTable 行表；档案简介 fz.bio；全局残留标记 0
+  - PACK_VERSION 1.2.0；deploy pack-endfield-1.2.0 双发（Gitee/GitHub HTTP 200），packs.json 指向 1.2.0，Worker 重新部署
+  - APK：GameWIKIS-debug-multigame-endfield-v1.2.apk（23MB）+ endfield-pack-1.2.0.zip 交付 WorkBuddy 目录
 
 ## 进行中
-- 等待用户实测 v1.1.0：装新 APK → 导入 zip 或在线更新 → 检查乱码是否消失、干员页关联条目可跳转
+- 等待用户实测 v1.2.0：装新 APK → 导入 zip 或在线更新 → 检查首页分类图标是否区分、干员页关联区是否显示并可跳转、文本无残留标记
 
 ## 待办
-- 用户确认 v1.1.0 导入 + 关联跳转效果；若报错要错误原文
-- 低优先：gitignore 或删除 dist/（重复工作 zip）；_work/endfield 合并报告交付
+- 用户确认 v1.2.0 实测结果（分类图标 / 关联区显示与跳转 / 无残留标记）；若再报错要错误原文
 - 若用户再报 UI 问题：截图模型看不了，需文字描述现象/页面名
 
 ## 决策记录
@@ -41,5 +49,4 @@ GameWIKIS Android 应用（E:\gameshelper，Kotlin + Jetpack Compose，"Editoria
 
 ## 下一步
 1. 等用户反馈 v1.1.0：若导入/界面再报错，按错误原文定位（导入错误链已修三处：zip 识别 / 路径段判断 / schema 分支校验）
-2. 反馈通过后收尾：处理 dist/（gitignore）、可选交付 endfield_merge_report.md
-3. 后续版本迭代方向（用户未提，勿主动做）：HSR 包也迁移块结构、更多游戏接入只需 GameSpec 注册 + 包数据
+2. 反馈通过后本轮闭环；后续版本迭代方向（用户未提，勿主动做）：HSR 包也迁移块结构、更多游戏接入只需 GameSpec 注册 + 包数据
